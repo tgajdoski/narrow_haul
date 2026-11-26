@@ -330,8 +330,7 @@ abstract final class DeliveryBooker {
 
     // Mystery salvage: flying a curse home pays a little grit bonus.
     if (f.curses.isNotEmpty) {
-      final curse = f.curses.last;
-      combatLines.add(XpLine('Grit: ${_titleCase(curse.name)}', kSalvageGritXp * f.gritMul));
+      combatLines.add(gritXpLine(f.curses.last, mul: f.gritMul));
       currency += (kSalvageGritCoins * f.gritMul * currencyMul).round();
       unawaited(progress.incrementStat(ProgressService.statSalvageGrit));
     }
@@ -508,6 +507,13 @@ abstract final class DeliveryBooker {
     return unlocked;
   }
 }
+
+/// The Grit bonus line for flying [curse] home; a season's [mul] shows in
+/// the label ("Grit ×2: Spore Trip").
+XpLine gritXpLine(SalvageSpec curse, {int mul = 1}) => XpLine(
+  '${mul > 1 ? 'Grit ×$mul' : 'Grit'}: ${_titleCase(curse.name)}',
+  kSalvageGritXp * mul,
+);
 
 String _titleCase(String s) => s
     .toLowerCase()

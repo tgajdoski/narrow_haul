@@ -129,15 +129,16 @@ const kMidwinterAirlift = SalvageSeason(
 );
 
 /// The Xenar caves' hum peaks and the relics misbehave (the Grove's
-/// xenobiologist calls it in). More curses, double Grit.
+/// xenobiologist calls it in). More caches, more curses, double Grit.
 const kRelicStorm = SalvageSeason(
   id: 'relic_storm',
   name: 'Relic Storm',
   from: (10, 24),
   to: (11, 1),
-  blurb: 'Relics misbehave: more curses, double Grit pay.',
+  blurb: 'Relics misbehave: more caches, more curses, double Grit pay.',
   callsign: 'GROVE',
   line: 'The caves are humming hard. Relics are waking up wrong. Fly a curse home: grit pays double.',
+  cacheChance: 0.5,
   goodChance: 0.55,
   featured: {
     SalvageEffect.sporeTrip: 2.5,

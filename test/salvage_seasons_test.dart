@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
+import 'package:narrow_haul/game/run/delivery_booker.dart';
 import 'package:narrow_haul/game/salvage/salvage.dart';
 import 'package:narrow_haul/game/salvage/seasons.dart';
 import 'package:narrow_haul/game/services/analytics_service.dart';
@@ -125,6 +126,24 @@ void main() {
       expect(kMidwinterAirlift.cacheChance, greaterThan(NarrowHaulGame.kSalvageChance));
       expect(kMidwinterAirlift.quipFor(salvageSpec(SalvageEffect.lucky)), contains('+${2 * kLuckyCoins}'));
       expect(kRelicStorm.quipFor(salvageSpec(SalvageEffect.lucky)), salvageSpec(SalvageEffect.lucky).quip);
+    });
+
+    test('Relic Storm: more caches than year-round, fewer than Midwinter', () {
+      expect(kRelicStorm.cacheChance, 0.5);
+      expect(kMidwinterAirlift.cacheChance, 0.6);
+      expect(kRelicStorm.cacheChance, greaterThan(NarrowHaulGame.kSalvageChance));
+      expect(kRelicStorm.blurb, contains('more caches'));
+    });
+
+    test('the Grit line names a season\'s multiplier', () {
+      final spore = salvageSpec(SalvageEffect.sporeTrip);
+      final plain = gritXpLine(spore);
+      expect(plain.label, 'Grit: Spore Trip');
+      expect(plain.xp, kSalvageGritXp);
+      final storm = gritXpLine(spore, mul: kRelicStorm.gritMul);
+      expect(storm.label, 'Grit ×2: Spore Trip');
+      expect(storm.xp, 2 * kSalvageGritXp);
+      expect(gritXpLine(spore, mul: kMidwinterAirlift.gritMul).label, 'Grit: Spore Trip');
     });
 
     test('fairness holds in every season', () {
