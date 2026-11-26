@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:narrow_haul/game/salvage/seasons.dart';
+
 /// Mystery salvage: a "?" cache on cave levels. Flying through it rolls a
 /// surprise: mostly a boon, sometimes a (silly, never lethal) curse.
 /// Pure Dart: the picker and the timers are tested headless
@@ -364,6 +366,7 @@ class SalvageContext {
     this.lowFuel = false,
     this.themeId,
     this.chaos = false,
+    this.season,
   });
 
   /// A turret is still shooting (Stealth Field / Flare Beacon matter).
@@ -390,6 +393,12 @@ class SalvageContext {
   /// Chaos daily: 50/50 and no bad luck protection.
   final bool chaos;
 
+  /// A salvage season (`seasons.dart`): its boon share (not on a chaos
+  /// day) and featured effects.
+  final SalvageSeason? season;
+
+  double weightOf(SalvageSpec s) => s.weightIn(themeId) * (season?.weightFor(s.effect) ?? 1);
+
   bool allows(SalvageSpec s) =>
       (!s.needsTurrets || liveTurrets) &&
       (!s.needsTow || towing) &&
@@ -397,25 +406,25 @@ class SalvageContext {
       (!s.notOnLowFuel || !lowFuel);
 }
 
-/// Rolls a cache: 70% boon (85% after a curse, 50% on a chaos day); never a
-/// curse near the pad, nor twice in a row outside chaos; context-only
-/// effects only where they make sense.
+/// Rolls a cache: 70% boon (85% after a curse, 50% on a chaos day, the
+/// season's share in a season); never a curse near the pad, nor twice in a
+/// row outside chaos; context-only effects only where they make sense.
 SalvageSpec pickSalvage(math.Random rng, SalvageContext ctx) {
   final goodChance = ctx.chaos
       ? kSalvageChaosGoodChance
       : ctx.lastWasCurse
           ? kSalvageGoodAfterCurse
-          : kSalvageGoodChance;
+          : ctx.season?.goodChance ?? kSalvageGoodChance;
   final curseOk = !ctx.nearPad && (ctx.chaos || !ctx.lastWasCurse);
   final good = !curseOk || rng.nextDouble() < goodChance;
   final pool = [
     for (final s in kSalvage)
       if (s.good == good && ctx.allows(s)) s,
   ];
-  final total = pool.fold<double>(0, (a, s) => a + s.weightIn(ctx.themeId));
+  final total = pool.fold<double>(0, (a, s) => a + ctx.weightOf(s));
   var r = rng.nextDouble() * total;
   for (final s in pool) {
-    r -= s.weightIn(ctx.themeId);
+    r -= ctx.weightOf(s);
     if (r < 0) return s;
   }
   return pool.last;

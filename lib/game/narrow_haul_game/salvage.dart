@@ -9,6 +9,7 @@ extension GameSalvage on NarrowHaulGame {
   /// every turret's view.
   Future<void> _maybeSpawnSalvage(ShipSpec shipSpec) async {
     final def = currentLevelDef;
+    _flightSeason = null;
     if (def is! CaveLevelDef ||
         demoMode ||
         debugSkipHazards ||
@@ -16,12 +17,15 @@ extension GameSalvage on NarrowHaulGame {
         NarrowHaulGame._salvageDefine == 'never') {
       return;
     }
+    // A season covers the whole flight, even one that crosses 08:00 UTC.
+    final season = _flightSeason = NarrowHaulGame.salvageSeasonNow();
     final now = DateTime.now();
     final rng = _salvageRoll = isChallengeMode
         ? math.Random(now.year * 10000 + now.month * 100 + now.day)
         : salvageRng;
     final forced = NarrowHaulGame._salvageDefine.isNotEmpty || _chaosDay;
-    if (!forced && rng.nextDouble() >= NarrowHaulGame.kSalvageChance) return;
+    final chance = season?.cacheChance ?? NarrowHaulGame.kSalvageChance;
+    if (!forced && rng.nextDouble() >= chance) return;
     final crate = _crate?.pos;
     final spots = [
       for (final p in salvageSpots(def.spec, ship: shipSpec))
@@ -35,7 +39,12 @@ extension GameSalvage on NarrowHaulGame {
       placed.add(spot);
     }
     for (final spot in placed) {
-      final cache = SalvageCache(pos: spot, host: this, onCollected: _onSalvageCollected);
+      final cache = SalvageCache(
+        pos: spot,
+        host: this,
+        onCollected: _onSalvageCollected,
+        look: season?.look ?? CacheLook.standard,
+      );
       _salvageCaches.add(cache);
       _levelEntities.add(cache);
       await world.add(cache);
@@ -60,6 +69,7 @@ extension GameSalvage on NarrowHaulGame {
             lowFuel: s != null && s.fuel < 0.3 * s.maxFuel,
             themeId: currentLevel?.theme.id,
             chaos: _chaosDay,
+            season: _flightSeason,
           ),
         );
     _lastSalvageCurse = !spec.good;
@@ -70,7 +80,7 @@ extension GameSalvage on NarrowHaulGame {
     _salvageHud?.spin(spec);
     _salvageAura?.pop(cache.pos, Colors.white);
     _bookSalvageFind(spec);
-    Analytics.salvageOpened(spec.id, good: spec.good);
+    Analytics.salvageOpened(spec.id, good: spec.good, season: _flightSeason?.id);
     AudioService.playPickup();
     Haptics.light();
   }
@@ -110,7 +120,7 @@ extension GameSalvage on NarrowHaulGame {
       case SalvageEffect.topOff:
         s.fuel = math.min(s.maxFuel, s.fuel + kTopOffFraction * s.maxFuel);
       case SalvageEffect.lucky:
-        _luckyCoins += kLuckyCoins;
+        _luckyCoins += kLuckyCoins * (_flightSeason?.luckyMul ?? 1);
       case SalvageEffect.ammoCache:
         _giveSalvageAmmo(s);
       case SalvageEffect.hiccups:
@@ -131,7 +141,11 @@ extension GameSalvage on NarrowHaulGame {
     if (spec.effect == SalvageEffect.swarmSting) AudioService.playSizeUp();
     if (spec.effect == SalvageEffect.compactor) AudioService.playSizeDown();
     _comms?.say(
-      CommsLine(id: 'salvage_${spec.id}_$_salvageOpenedThisRun', callsign: spec.callsign, text: spec.quip),
+      CommsLine(
+        id: 'salvage_${spec.id}_$_salvageOpenedThisRun',
+        callsign: spec.callsign,
+        text: _flightSeason?.quipFor(spec) ?? spec.quip,
+      ),
       urgent: true,
     );
   }

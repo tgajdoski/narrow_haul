@@ -270,9 +270,16 @@ void main() {
       return game;
     }
 
-    tearDown(() => h.game
-      ..debugNoSalvage = true
-      ..salvageRng = math.Random());
+    // Outside every salvage season (seasons.dart), so the year-round odds
+    // and payouts hold whatever day the suite runs.
+    setUp(() => ProgressService.clock = () => DateTime.utc(2026, 3, 10, 12));
+
+    tearDown(() {
+      ProgressService.clock = DateTime.now;
+      h.game
+        ..debugNoSalvage = true
+        ..salvageRng = math.Random();
+    });
 
     test('a cache spawns on cave levels, opens with a roulette, then applies', () async {
       final game = await loadWithCache('mine_01');

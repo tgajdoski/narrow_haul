@@ -205,9 +205,10 @@ class Analytics {
   static void crateCollected(String weaponId) =>
       log('crate_collected', {'weapon': weaponId});
 
-  /// A mystery salvage cache opened: what it rolled.
-  static void salvageOpened(String effect, {required bool good}) =>
-      log('salvage_opened', {'effect': effect, 'good': good});
+  /// A mystery salvage cache opened: what it rolled, and the salvage
+  /// season's id (`none` outside one).
+  static void salvageOpened(String effect, {required bool good, String? season}) =>
+      log('salvage_opened', {'effect': effect, 'good': good, 'season': season ?? 'none'});
 
   // ── Reminders ─────────────────────────────────────────────────────────────
 

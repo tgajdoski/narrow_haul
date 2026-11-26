@@ -58,6 +58,7 @@ import 'package:narrow_haul/game/route/crash_streak.dart';
 import 'package:narrow_haul/game/route/flight_route.dart';
 import 'package:narrow_haul/game/route/route_repository.dart';
 import 'package:narrow_haul/game/salvage/salvage.dart';
+import 'package:narrow_haul/game/salvage/seasons.dart';
 import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/error_reporter.dart';
 import 'package:narrow_haul/game/services/games_service.dart';
@@ -342,6 +343,18 @@ class NarrowHaulGame extends Forge2DGame
 
   /// The effect running this flight (one at a time).
   final ActiveSalvage salvage = ActiveSalvage();
+
+  /// The salvage season today (`seasons.dart`, dispatch day, `SEASON=`),
+  /// for the hangar. Flights read [flightSeason].
+  static SalvageSeason? salvageSeasonNow() => seasonAt(ProgressService.clock());
+
+  /// The season this flight's caches follow, fixed at level load (null on
+  /// TMX levels, in demos and for the autopilot).
+  SalvageSeason? get flightSeason => _flightSeason;
+  SalvageSeason? _flightSeason;
+
+  /// The season's radio line went out this app session.
+  bool _seasonToldThisSession = false;
 
   /// The caches on the current level (three on a chaos day; tests).
   List<SalvageCache> get salvageCaches => _salvageCaches;
