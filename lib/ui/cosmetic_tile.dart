@@ -113,6 +113,25 @@ class CosmeticTile extends StatelessWidget {
           fontWeight: FontWeight.bold,
         ),
       );
+    } else if (item.earnHow case final how?) {
+      status = Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text(
+            '🔒 Earned',
+            style: TextStyle(
+              color: SpaceColors.gold,
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 150),
+            child: _small(how, Colors.white54),
+          ),
+        ],
+      );
     } else if (CosmeticsService.isRankLocked(item)) {
       final xpToGo = (item.requiredRank.minXp - CareerService.xp).clamp(0, 1 << 30);
       status = Column(

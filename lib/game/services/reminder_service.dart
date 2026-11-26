@@ -156,7 +156,7 @@ abstract final class ReminderService {
     String? name;
     var cost = 1 << 30;
     for (final i in snap.items) {
-      if (!isGear(i) || i.supporterOnly || snap.owned.contains(i.id)) continue;
+      if (!isGear(i) || i.notForSale || snap.owned.contains(i.id)) continue;
       if (i.rankRequired > snap.rankIndex || i.cost > snap.coins) continue;
       if (i.cost < cost) (name, cost) = (i.name, i.cost);
     }

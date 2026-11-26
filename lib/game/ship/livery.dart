@@ -24,6 +24,9 @@ const Map<String, Color> kLiveryTints = {
   'ship_ember': Color(0x88FF5A1F),
   'ship_orbit': Color(0x777B61FF),
   'ship_redoubt': Color(0x88556B2F),
+  // Dispatch gold over a dark hull: a deep amber that keeps the art's
+  // shading, darker and warmer than Golden Hauler.
+  kDispatchAceSkinId: Color(0xB8A8740A),
 };
 
 /// A plume's core, middle and outer colours at [time] s (the rainbow and

@@ -210,8 +210,8 @@ class _AboutSection extends StatelessWidget {
         ),
         child: const Text(
           'This erases your stars, times, rank, coins, achievements and Garage '
-          'items. Purchases (ad removal, Supporter Livery) and settings are '
-          'kept. This cannot be undone.',
+          'items. Purchases (ad removal, Supporter Livery), the Dispatch Ace '
+          'livery and settings are kept. This cannot be undone.',
           style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.35),
         ),
       ),
@@ -220,7 +220,7 @@ class _AboutSection extends StatelessWidget {
     await ProgressService.instance.resetProgress(
       keepCosmeticIds: {
         for (final item in CosmeticsService.all)
-          if (item.supporterOnly) item.id,
+          if (item.keptOnReset) item.id,
       },
     );
     CosmeticsService.clearTrials();
