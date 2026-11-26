@@ -166,7 +166,9 @@ class _GarageOverlayState extends State<GarageOverlay> {
   void _explainLocked(CosmeticItem item, int coins) {
     _showOnTurntable(item);
     final String message;
-    if (CosmeticsService.isRankLocked(item)) {
+    if (item.earnHow case final how?) {
+      message = '${item.name} can\'t be bought: $how to earn it.';
+    } else if (CosmeticsService.isRankLocked(item)) {
       final xp = (item.requiredRank.minXp - CareerService.xp).clamp(0, 1 << 30);
       message =
           '${item.name} is free at ${item.requiredRank.title} — $xp XP to go. '
@@ -185,7 +187,7 @@ class _GarageOverlayState extends State<GarageOverlay> {
 
   /// Sort: stock first, then owned, then for sale by price, then rank items.
   static int _order(CosmeticItem i) {
-    if (i.cost == 0 && i.rankRequired == 0 && !i.supporterOnly) return 0;
+    if (i.cost == 0 && i.rankRequired == 0 && !i.notForSale) return 0;
     if (CosmeticsService.isUnlocked(i)) return 1;
     if (CosmeticsService.isRankLocked(i)) return 3;
     return 2;
@@ -409,8 +411,11 @@ class _GarageOverlayState extends State<GarageOverlay> {
     final rankLocked = CosmeticsService.isRankLocked(item);
     final affordable = item.cost <= currency;
     // Coin items can be test-flown for one level via an ad.
-    final canTry = !unlocked && !trying && !item.supporterOnly && !rankLocked;
-    final locked = !unlocked && !item.supporterOnly && (rankLocked || !affordable);
+    final canTry = !unlocked && !trying && !item.notForSale && !rankLocked;
+    // Earned-only items say how to earn them on tap.
+    final locked = !unlocked &&
+        !item.supporterOnly &&
+        (item.earnedOnly || rankLocked || !affordable);
     var mark = _shownMarks[item.id] ?? snap.markFor(item);
     // Bought or fitted since the tab opened: the news is spent.
     if (mark == GarageMark.affordable && unlocked) mark = GarageMark.none;

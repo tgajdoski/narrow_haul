@@ -180,6 +180,10 @@ class Analytics {
   static void achievement(String id) =>
       log('unlock_achievement', {'achievement_id': id});
 
+  /// The Dispatch Ace livery won: top-10 [rank] on the [tier] daily board.
+  static void dispatchAce(String tier, int rank) =>
+      log('dispatch_ace', {'tier': tier, 'rank': rank});
+
   static void earnCoins(int amount, String source) => log(
     'earn_virtual_currency',
     {'virtual_currency_name': 'coins', 'value': amount, 'source': source},
