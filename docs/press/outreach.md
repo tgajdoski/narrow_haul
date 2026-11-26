@@ -7,8 +7,12 @@ Contacts and their status: `docs/press_contacts.csv` (checked 2026-11-26).
 
 1. **Make the codes first.** The game is free, so a code unlocks the
    **Full Game** (every Expedition, no ads between missions).
-   - iOS: App Store Connect → Narrow Haul → offer codes for the
-     `nh_full_game` in-app purchase (one-time-use codes).
+   - iOS: **done 2026-11-26.** Offer *Press - Full Game free* on
+     `nh_full_game`: 500 one-time codes, valid to 2027-03-31. Download the CSV
+     from App Store Connect → In-App Purchases → Full Game → Offer Codes →
+     Download. Send each as a one-tap link:
+     `https://apps.apple.com/redeem?ctx=offercodes&id=6820095954&code=CODE`.
+     Redeem one yourself first to check the game unlocks the Full Game.
    - Android: Play Console → Narrow Haul → Promo codes → `nh_full_game`.
    - One iOS and one Android code per email (Android only for the Android
      sites). Note which code went to whom in the CSV `notes` column.
@@ -16,8 +20,8 @@ Contacts and their status: `docs/press_contacts.csv` (checked 2026-11-26).
    kit, so replies match what writers see on the site.
 3. **Before sending:** open https://zafrk.com/narrow-haul/press and check the
    trailer, zip and screenshots load. The fact sheet there still says
-   *Release: Late 2026*; change it to "Out now on iOS and Android" and redeploy
-   (`website/deploy.sh`) first.
+   *Release: Late 2026* on the live site; the fix is committed (2026-11-26), so
+   run `website/deploy.sh` first.
 4. **Space the sends out:** one or two a day, news desks first (the Salvage
    Chaos weekend is Sat 5 – Sun 6 December; news needs a few days' lead).
    Suggested order: Pocket Gamer news (Mon 30 Nov), Android Authority +
