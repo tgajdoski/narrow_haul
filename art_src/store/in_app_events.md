@@ -4,6 +4,21 @@ Ready-to-paste texts. Limits are in brackets, then the measured count.
 Checked 2026-11-09 against Apple's *In-App Events* page and Google's
 *Promotional content* help page (sources at the bottom).
 
+## Calendar (updated 2026-11-26; 1.0.1 is live on both stores)
+
+| Event | Dates (start 08:00 UTC) | Submit by | Images (`art_src/store/events/`) |
+|---|---|---|---|
+| Daily Dispatch Boards | any 7 days, now | anytime | `daily_dispatch_*` |
+| Salvage Chaos Weekend | **2026-12-05 → 2026-12-07** | **2026-11-28** (Apple reviews events; promotion can start 7 days ahead) | `salvage_chaos_*` (alt: `salvage_chaos_spores_*`) |
+| Salvage Chaos Weekend | 2027-01-02 → 2027-01-04 | 2026-12-19 | same |
+| Salvage Chaos Weekend | 2027-02-06 → 2027-02-08 | 2027-01-23 | same |
+| The Long Night | only with an update that adds to the Expeditions (the launch window has passed) | — | `long_night_*` |
+
+The Chaos weekends are the first Saturday in days 1–7 and the Sunday after.
+Apple: create one event per weekend (an event can't repeat); duplicate the
+previous one and change the dates. Play: one card at a time, so submit the next
+weekend after the previous one ends.
+
 ## Read first: what each event needs from the game
 
 | Event | Works with today's game? |

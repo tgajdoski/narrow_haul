@@ -26,7 +26,9 @@ import 'package:integration_test/integration_test.dart';
 import 'package:narrow_haul/game/level/cave/level_validator.dart';
 import 'package:narrow_haul/game/level/level_def.dart';
 import 'package:narrow_haul/game/level/level_registry.dart';
+import 'package:narrow_haul/game/components/salvage_world_fx.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
+import 'package:narrow_haul/game/salvage/salvage.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
 import 'package:narrow_haul/game/ship/weapons.dart';
 import 'package:narrow_haul/main.dart' as app;
@@ -35,7 +37,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'capture_helpers.dart';
 
 class _Target {
-  const _Target(this.folder, this.logical, this.pixelWidth, this.zoom, {this.keyArt = false});
+  const _Target(this.folder, this.logical, this.pixelWidth, this.zoom,
+      {this.keyArt = false, this.events = false});
 
   final String folder;
   final Size logical;
@@ -47,6 +50,10 @@ class _Target {
 
   /// Flight scenes only, with the HUD hidden.
   final bool keyArt;
+
+  /// In-App Event art (no HUD, no text): only rendered when named in
+  /// STORE_TARGETS. tool/store/make_event_art.py crops it to the event sizes.
+  final bool events;
 }
 
 const _targets = [
@@ -62,6 +69,9 @@ const _targets = [
   _Target('key_art', Size(1311, 737.5), 5244, 66, keyArt: true),
   // Google Play phone/tablet, 16:9 (Play caps the aspect at 2:1).
   _Target('play_1080', Size(960, 540), 1920, 48),
+  // In-App Events / Play promotional content: 16:9 at 3840 px wide, tall
+  // enough for a 1080×1920 portrait crop. Opt-in only.
+  _Target('events', Size(960, 540), 3840, 58, events: true),
 ];
 
 /// Comma-separated target folders to render (default: all).
@@ -120,7 +130,7 @@ void main() {
 
     final targets = [
       for (final t in _targets)
-        if (_only.isEmpty || _only.split(',').contains(t.folder)) t,
+        if (_only.isEmpty ? !t.events : _only.split(',').contains(t.folder)) t,
     ];
     await binding.setSurfaceSize(targets.first.logical);
     app.main();
@@ -170,11 +180,69 @@ void main() {
       game.rotateAxis = 0;
     }
 
+    /// Holds the ship roughly in place for [seconds] (thrust on while it
+    /// sinks), ending with the plume lit.
+    Future<void> hover(double seconds) async {
+      final s = game.ship!;
+      final end = DateTime.now().add(Duration(milliseconds: (seconds * 1000).round()));
+      while (DateTime.now().isBefore(end) && game.runState == RunState.playing) {
+        if (game.isPaused) game.resumeGame();
+        game.thrustHeld = s.body.linearVelocity.y > -0.15;
+        game.rotateAxis = (-s.body.angle * 2).clamp(-1.0, 1.0) * 0.3;
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      game.thrustHeld = true;
+      game.rotateAxis = 0;
+    }
+
     for (final t in targets) {
       await binding.setSurfaceSize(t.logical);
       final dir = Directory('${root.path}/${t.folder}')..createSync(recursive: true);
       final cap = Capture(tester, dir);
       Future<void> shot(String name) => cap.shot(name, outputWidth: t.pixelWidth);
+
+      if (t.events) {
+        // Salvage Chaos: two "?" caches waiting on the route ahead.
+        await towPose(cap, 'alien_05', t.zoom, along: 0.4);
+        final def = LevelRegistry.flat[indexOf('alien_05')] as CaveLevelDef;
+        final route = analyzeFlight(def.spec, ship: LevelRegistry.shipFor(indexOf('alien_05')))!.towRoute;
+        final i = (route.length * 0.4).round();
+        final caches = [
+          for (final k in [i + 26, i + 46])
+            if (k < route.length)
+              SalvageCache(pos: Offset(route[k].x, route[k].y - 0.3), host: game, onCollected: (_) {}),
+        ];
+        for (final c in caches) {
+          await game.world.add(c);
+        }
+        await hover(0.3);
+        game.debugHideHud(true);
+        await shot('chaos_alien_05');
+        game.debugHideHud(false);
+        for (final c in caches) {
+          c.removeFromParent();
+        }
+        game.thrustHeld = false;
+
+        // A curse at work: Spore Trip in the alien caves.
+        await towPose(cap, 'alien_03', t.zoom, along: 0.5);
+        game.debugApplySalvage(salvageById('sporeTrip')!);
+        await hover(1.6);
+        game.debugHideHud(true);
+        await shot('spores_alien_03');
+        game.debugHideHud(false);
+        game.thrustHeld = false;
+
+        // The Long Night: a convoy tow through an Expedition cave.
+        for (final id in ['exp_03', 'exp_06']) {
+          await towPose(cap, id, t.zoom * 0.85, along: 0.45);
+          game.debugHideHud(true);
+          await shot('expedition_$id');
+          game.debugHideHud(false);
+          game.thrustHeld = false;
+        }
+        continue;
+      }
 
       if (t.keyArt) {
         for (final (n, id, along, fire) in _scenes) {

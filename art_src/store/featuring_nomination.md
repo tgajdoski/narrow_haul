@@ -7,6 +7,18 @@ Checked 2026-11-09 against Apple's *Nominations template* reference and
 Google's two Play forms (sources at the bottom). App Store Connect's own form
 may show limits the docs don't list. If a field cuts the text, trust the form.
 
+## Status 2026-11-26: what to send now
+
+1.0.1 is live (Play 2026-11-09, App Store 2026-11-12).
+
+| Nomination | Send? |
+|---|---|
+| Apple 1: App Launch | **Skip.** The launch was 2026-11-08; too late. |
+| Apple 2: App Enhancements 1.0.1 | **Send now** with a publish date ≥ 2 weeks out (e.g. 2026-12-14). The update is already live, which Apple allows; it just can't get pre-release placement. Pair it with the *Daily Dispatch Boards* event. |
+| Apple 3: New Content (seasonal salvage, next build) | Texts below. Send ≥ 2 weeks before the season starts, and only once the build carrying it has a release date. |
+| Play: Indie Games Corner | Send once the Play rating shows ≥ 3.8. |
+| Play: Featuring Nomination | Send **before ~2027-02-17** (120 days after the Play launch) as a new launch, English-speaking regions. |
+
 ## App Store Connect → Featuring → Nominations
 
 Where: App Store Connect → **Featuring** (top bar) → **Nominations** → **+**
@@ -34,7 +46,7 @@ App Launch
 #### Nomination Description [1000] (977)
 Narrow Haul is a physics cave flyer in the line of Thrust and Gravitar, rebuilt for touch. You fly a small cargo tug through narrow caves, hook a heavy pod on a line and land both on the pad while the pod swings behind you. Real physics, a thrust button and a turn stick, and every drop of fuel counts.
 
-There are 68 hand-built missions: 60 across seven worlds (low gravity, mine machinery, ice and wind, lava, gravity wells and zero-g, and a fortress that shoots back) plus 8 long multi-leg Expeditions. Six ships fly differently. The story plays out by radio: the jump gate has gone dark, and you haul rations, vaccine and coolant to cut-off settlements.
+There are 68 missions: 60 hand-built ones across seven worlds (low gravity, mine machinery, ice and wind, lava, gravity wells and zero-g, and a fortress that shoots back) plus 8 long multi-leg Expeditions. Six ships fly differently. The story plays out by radio: the jump gate has gone dark, and you haul rations, vaccine and coolant to cut-off settlements.
 
 It's made by one developer, and young test pilots sign off every build: they're credited on the first screen as "Approved by". The whole game plays offline, ads are light, and the Full Game is a single purchase. There's a Daily Challenge, up to 3 stars per mission, a route guide and demo flights for when you're stuck.
 
