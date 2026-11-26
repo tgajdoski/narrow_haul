@@ -225,6 +225,11 @@ class Analytics {
   /// mission).
   static void reminderOpened(String kind) => log('reminder_opened', {'kind': kind});
 
+  /// The app was opened by a `narrowhaul://` link (route name only: daily /
+  /// event / hangar).
+  static void deepLinkOpened(String target) =>
+      log('deep_link_opened', {'target': target});
+
   // ── Word of mouth ─────────────────────────────────────────────────────────
 
   /// The store's rating sheet was requested (the store may not show it).

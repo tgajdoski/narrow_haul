@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flame/flame.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:narrow_haul/app/deep_link_service.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
 import 'package:narrow_haul/game/perf/perf_monitor.dart';
 import 'package:narrow_haul/game/services/error_reporter.dart';
@@ -59,6 +60,8 @@ void main() async {
   // On the first launch it waits for the credits, so the consent form and
   // the iOS tracking prompt don't pop up over the kids' photos.
   startServicesAfterCredits(game);
+  // narrowhaul:// links (store events): opened once the hangar is up.
+  DeepLinkService.start(game);
   // Opt-in return reminders: reschedules from today's state.
   unawaited(ReminderService.init());
 }

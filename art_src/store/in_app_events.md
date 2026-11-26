@@ -39,7 +39,14 @@ Apple's rules that matter here:
 - Media: a card image 1920×1080 (16:9) and a details image 1080×1920 (9:16),
   JPG/PNG, or looping videos at the same sizes. No borders or gradients.
 - A deep link is optional. Without one, the event opens the app, which lands in
-  the hangar. That's fine for all three events.
+  the hangar. 1.0.1 has no URL scheme, so the Chaos weekend of 2026-12-05 used
+  `https://zafrk.com/narrow-haul/` as its *Event deep link*.
+- **From the build after 1.0.1** the app registers `narrowhaul://` (iOS
+  `CFBundleURLTypes`, Android intent filter): set every later event's *Event
+  deep link* (and Play promotional content's link) to `narrowhaul://event`,
+  which opens the Daily dispatch briefing over the hangar (`narrowhaul://daily`
+  does the same; `narrowhaul://hangar` just opens the app). Only use it on
+  events whose start is after that build is live.
 
 ## App Store Connect → Narrow Haul → In-App Events → +
 
@@ -138,6 +145,7 @@ the live app.
 - **Promotion start:** 7 days before (2026-12-11)
 - **Purchase requirement:** None
 - **Media:** card `midwinter_airlift_card_1920x1080.jpg`, details `midwinter_airlift_details_1080x1920.jpg`
+- **Event deep link:** `narrowhaul://event` (the scheme ships in the same build)
 
 #### Event name [30] (17)
 Midwinter Airlift
@@ -202,6 +210,7 @@ Open the Daily from the hangar to take part. Deliver after a curse to earn bonus
 - **Internal name:** Midwinter Airlift 2026
 - **Duration:** 2026-12-18 08:00 UTC → 2027-01-03 08:00 UTC
 - **Image:** `midwinter_airlift_card_1920x1080.jpg` (ship and caches sit in the middle, clear of the safe zone)
+- **Deep link** (if the form offers one): `narrowhaul://event`
 
 #### Tagline [80] (76)
 Midwinter Airlift — more relic caches and double lucky finds until 2 January

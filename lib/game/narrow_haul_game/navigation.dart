@@ -240,6 +240,28 @@ extension GameNavigation on NarrowHaulGame {
 
   void closeBriefing() => overlays.remove(OverlayIds.briefing);
 
+  /// A deep link may open now: the game is loaded, the credits / launch
+  /// intro are gone and the hangar is on screen (no flight, result screen or
+  /// sub-screen). Links arriving earlier wait (`DeepLinkInbox`).
+  bool get readyForDeepLink =>
+      isLoaded &&
+      !creditsVisible.value &&
+      !introVisible.value &&
+      runState == RunState.menu &&
+      !isPaused &&
+      overlays.isActive(OverlayIds.menu);
+
+  /// Opens a deep link's screen over the hangar ([readyForDeepLink] first).
+  /// A mission briefing already up gives way to the daily's.
+  void openDeepLink(DeepLinkTarget target) {
+    if (!target.opensDailyBriefing) return;
+    if (overlays.isActive(OverlayIds.briefing)) {
+      if (briefingDaily) return;
+      overlays.remove(OverlayIds.briefing);
+    }
+    openDailyBriefing();
+  }
+
   /// Android back / system back. Returns false only on the main menu, where
   /// the app may close; everywhere else it steps back one screen.
   bool handleBack() {
