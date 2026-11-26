@@ -34,6 +34,8 @@ EVENTS = {
     'daily_dispatch': ('key_art/01_alien_05.png', (0.5, 0.5), (0.5, 0.5), 1.0),
     'salvage_chaos': ('events/chaos_alien_05.png', (0.5, 0.5), (0.55, 0.5), 1.0),
     'salvage_chaos_spores': ('events/spores_alien_03.png', (0.5, 0.5), (0.7, 0.5), 1.0),
+    'midwinter_airlift': ('events/midwinter_ice_03.png', (0.5, 0.5), (0.55, 0.5), 1.0),
+    'relic_storm': ('events/relic_storm_alien_03.png', (0.5, 0.5), (0.55, 0.5), 1.0),
     'long_night': ('events/expedition_exp_03.png', (0.5, 0.5), (0.5, 0.5), 1.0),
     'long_night_alt': ('events/expedition_exp_06.png', (0.5, 0.5), (0.5, 0.5), 1.0),
 }

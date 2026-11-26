@@ -119,6 +119,39 @@ Same as nomination 1.
 #### Helpful Details [500] (370)
 The daily is the same draw for everyone: a mission and a modifier seeded from the date, with one board per career stage (Cadet, Line, Senior, Veteran) so the race is fair. Cloud save keeps only career data and merges by best result, so playing on two devices never loses progress. Still one developer, still offline-first: no account needed, and Game Center is optional.
 
+### Nomination 3: New Content (Midwinter Airlift, the build after 1.0.1)
+
+Send by **2026-12-04** (2 weeks before 2026-12-18), and only once the build
+carrying the seasons has a release date before 2026-12-18. If the build can't
+make it, skip this one and send it for Relic Storm next October instead.
+
+**Related Apps:** `6820095954`
+
+#### Nomination Name [60] (45)
+Narrow Haul: Midwinter Airlift seasonal event
+
+#### Nomination Type
+New Content
+
+#### Nomination Description [1000] (901)
+From 18 December to 2 January, Narrow Haul runs its first seasonal event, the Midwinter Airlift. Relief convoys fly through the holidays, and the caves fill with glowing "?" relic caches: six flights in ten find one, most of them boons such as an overshield, a fuel top-off or an afterburner, and a lucky find pays double. The caches wear frost while the airlift runs, and the radio calls it in.
+
+The same update makes runs easy to show off. Sharing a delivery now sends a picture card of the flight: the cave, the route flown with the pod in tow, the stars, time and fuel left. Daily Dispatch pilots who finish in the top 10 of their stage's Game Center board earn the Dispatch Ace livery.
+
+Narrow Haul is a Thrust-style cave flyer with a heavy pod swinging on a tow line: 68 missions, six ships, a story told by radio, made by one developer and approved by young test pilots. It plays fully offline.
+
+#### Publish Date (Start) / (End)
+Start: 2026-12-18. End: 2027-01-03.
+
+#### Do you intend to submit a new In-App Event for this nomination?
+Yes: *Midwinter Airlift* (`in_app_events.md`, event 4).
+
+#### Platforms / Localization / Supplemental Materials / pre-order
+Same as nomination 1.
+
+#### Helpful Details [500] (353)
+Seasons are built into the game by date, so they come back every year with no update: Midwinter Airlift in December and Relic Storm, a season of misbehaving relics, around Halloween. Monthly Salvage Chaos weekends run in between. Every season keeps the fairness rules: never two curses in a row, never near the landing pad, and stars are never affected.
+
 ## Google Play
 
 Google has two forms. Neither is in Play Console; both are support contact

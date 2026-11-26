@@ -29,6 +29,7 @@ import 'package:narrow_haul/game/level/level_registry.dart';
 import 'package:narrow_haul/game/components/salvage_world_fx.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
 import 'package:narrow_haul/game/salvage/salvage.dart';
+import 'package:narrow_haul/game/salvage/seasons.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
 import 'package:narrow_haul/game/ship/weapons.dart';
 import 'package:narrow_haul/main.dart' as app;
@@ -202,27 +203,41 @@ void main() {
       Future<void> shot(String name) => cap.shot(name, outputWidth: t.pixelWidth);
 
       if (t.events) {
-        // Salvage Chaos: two "?" caches waiting on the route ahead.
-        await towPose(cap, 'alien_05', t.zoom, along: 0.4);
-        final def = LevelRegistry.flat[indexOf('alien_05')] as CaveLevelDef;
-        final route = analyzeFlight(def.spec, ship: LevelRegistry.shipFor(indexOf('alien_05')))!.towRoute;
-        final i = (route.length * 0.4).round();
-        final caches = [
-          for (final k in [i + 26, i + 46])
-            if (k < route.length)
-              SalvageCache(pos: Offset(route[k].x, route[k].y - 0.3), host: game, onCollected: (_) {}),
-        ];
-        for (final c in caches) {
-          await game.world.add(c);
+        /// Two "?" caches waiting on the route ahead of a towing ship.
+        Future<void> cachesScene(String id, double along, CacheLook look, String name) async {
+          await towPose(cap, id, t.zoom, along: along);
+          final route = analyzeFlight(
+            (LevelRegistry.flat[indexOf(id)] as CaveLevelDef).spec,
+            ship: LevelRegistry.shipFor(indexOf(id)),
+          )!.towRoute;
+          final i = (route.length * along).round();
+          final caches = [
+            for (final k in [i + 26, i + 46])
+              if (k < route.length)
+                SalvageCache(
+                  pos: Offset(route[k].x, route[k].y - 0.3),
+                  host: game,
+                  onCollected: (_) {},
+                  look: look,
+                ),
+          ];
+          for (final c in caches) {
+            await game.world.add(c);
+          }
+          await hover(0.3);
+          game.debugHideHud(true);
+          await shot(name);
+          game.debugHideHud(false);
+          for (final c in caches) {
+            c.removeFromParent();
+          }
+          game.thrustHeld = false;
         }
-        await hover(0.3);
-        game.debugHideHud(true);
-        await shot('chaos_alien_05');
-        game.debugHideHud(false);
-        for (final c in caches) {
-          c.removeFromParent();
-        }
-        game.thrustHeld = false;
+
+        // Salvage Chaos, and the two salvage seasons (seasons.dart).
+        await cachesScene('alien_05', 0.4, CacheLook.standard, 'chaos_alien_05');
+        await cachesScene('ice_03', 0.45, CacheLook.frost, 'midwinter_ice_03');
+        await cachesScene('alien_03', 0.4, CacheLook.blight, 'relic_storm_alien_03');
 
         // A curse at work: Spore Trip in the alien caves.
         await towPose(cap, 'alien_03', t.zoom, along: 0.5);
