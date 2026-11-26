@@ -7,16 +7,27 @@ import 'package:narrow_haul/game/components/hud_holo.dart';
 import 'package:narrow_haul/game/components/salvage_glyphs.dart';
 import 'package:narrow_haul/game/components/ship_body.dart';
 import 'package:narrow_haul/game/salvage/salvage.dart';
+import 'package:narrow_haul/game/salvage/seasons.dart';
 
 /// Mystery salvage cache: a bobbing "?" capsule. Fly through it like a fuel
 /// canister; what's inside is rolled on pickup.
 class SalvageCache extends Component {
-  SalvageCache({required this.pos, required this.host, required this.onCollected})
-      : super(priority: 6);
+  SalvageCache({
+    required this.pos,
+    required this.host,
+    required this.onCollected,
+    this.look = CacheLook.standard,
+  }) : super(priority: 6);
 
   final Offset pos;
   final CombatHost host;
   final void Function(SalvageCache cache) onCollected;
+
+  /// A salvage season's look (`seasons.dart`): frost or blight extras.
+  final CacheLook look;
+
+  static const Color _frost = Color(0xFFBFEFFF);
+  static const Color _blight = Color(0xFF9BE15D);
 
   static const double pickupRadius = 0.9;
 
@@ -49,7 +60,24 @@ class SalvageCache extends Component {
     canvas.scale(1.6);
     // Gold ↔ purple: you can't tell which it'll be.
     final mix = 0.5 + 0.5 * math.sin(_t * 2.4);
-    final tint = Color.lerp(kSalvageGood, kSalvageBad, mix)!;
+    final base = Color.lerp(kSalvageGood, kSalvageBad, mix)!;
+    final tint = switch (look) {
+      CacheLook.standard => base,
+      CacheLook.frost => Color.lerp(base, _frost, 0.55)!,
+      CacheLook.blight => Color.lerp(base, _blight, 0.6)!,
+    };
+    if (look == CacheLook.blight) {
+      // A sickly pulse ring, swelling outward.
+      final k = (_t * 0.7) % 1;
+      canvas.drawCircle(
+        Offset.zero,
+        0.3 + 0.35 * k,
+        Paint()
+          ..color = _blight.withValues(alpha: 0.35 * (1 - k))
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.025,
+      );
+    }
     canvas.drawCircle(
       Offset.zero,
       0.5,
@@ -76,8 +104,38 @@ class SalvageCache extends Component {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.035,
     );
+    if (look == CacheLook.frost) _drawFrost(canvas);
     drawQuestionGlyph(canvas, Offset.zero, 0.26, Colors.white);
     canvas.restore();
+  }
+
+  /// A snow cap on the shell and a few twinkling ice sparkles.
+  void _drawFrost(Canvas canvas) {
+    // Along the two upper edges of the pointy-top hex (r 0.27).
+    final cap = Path()
+      ..moveTo(-0.234, -0.135)
+      ..lineTo(0, -0.27)
+      ..lineTo(0.234, -0.135)
+      ..quadraticBezierTo(0.19, -0.07, 0.12, -0.13)
+      ..quadraticBezierTo(0.06, -0.15, 0, -0.205)
+      ..quadraticBezierTo(-0.07, -0.13, -0.13, -0.12)
+      ..quadraticBezierTo(-0.2, -0.1, -0.234, -0.135)
+      ..close();
+    canvas.drawPath(cap, Paint()..color = const Color(0xF2F4FBFF));
+    final spark = Paint()
+      ..color = Colors.white
+      ..strokeWidth = 0.012
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 3; i++) {
+      final a = 0.9 + i * 2.1;
+      final tw = math.max(0.0, math.sin(_t * 3 + i * 2.2));
+      if (tw <= 0.05) continue;
+      final c = Offset(math.cos(a) * 0.42, math.sin(a) * 0.36);
+      final r = 0.05 * tw;
+      canvas
+        ..drawLine(c - Offset(r, 0), c + Offset(r, 0), spark)
+        ..drawLine(c - Offset(0, r), c + Offset(0, r), spark);
+    }
   }
 }
 
