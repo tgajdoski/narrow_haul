@@ -226,9 +226,13 @@ class Analytics {
   static void reviewAsked(String levelId, int ask) =>
       log('review_asked', {'level': levelId, 'ask': ask});
 
-  /// The result screen's Share was tapped; `daily` for a dispatch run.
-  static void runShared(String levelId, {required bool daily}) =>
-      log('run_shared', {'level': levelId, 'daily': daily});
+  /// The result screen's Share was tapped; `daily` for a dispatch run,
+  /// `image` when the share card went with the text.
+  static void runShared(
+    String levelId, {
+    required bool daily,
+    bool image = false,
+  }) => log('run_shared', {'level': levelId, 'daily': daily, 'image': image});
 
   // ── Ads & purchases ───────────────────────────────────────────────────────
 
