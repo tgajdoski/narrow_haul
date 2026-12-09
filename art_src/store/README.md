@@ -61,8 +61,8 @@ output is exactly its source's pixel size and RGB (no alpha).
 | `captioned/<lang>/ios_ipad13/` | App Store Connect → that localisation → **iPad 13" Display** |
 
 Spanish goes into both es-ES and es-419 (Play) / Spain and Mexico (App Store).
-Note: `10_level_complete` on `ios_69` shows the Full Game price row ($4.99);
-swap the source in `captions.json` if Review objects to a price.
+Slide 6 uses `08_missions`, not `10_level_complete`: the iPhone result shot shows
+the Full Game price row, and App Review can reject prices in screenshots.
 
 **Test before replacing.** Run the captioned set as an A/B test first, with
 the current raw screenshots as control and the captioned set as the variant:
