@@ -518,7 +518,9 @@ extension GameLevelLifecycle on NarrowHaulGame {
           : '${levelWorld.name} · ${indexInWorld + 1}/${levelWorld.levels.length}',
       accent: theme.uiAccent,
       note: [
-        if (!isChallengeMode) ?storyFor(currentLevelDef.saveId)?.cargo,
+        if (!isChallengeMode)
+          if (storyFor(currentLevelDef.saveId) case final story?)
+            storyCargo(currentLevelDef.saveId, story, lang: strings.localeName),
         _flightNote(shipSpec, g0 * gravityMul / baseGravityY()),
       ].join(' · '),
     );

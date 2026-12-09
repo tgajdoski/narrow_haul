@@ -6,7 +6,7 @@ import 'package:narrow_haul/game/narrow_haul_game.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/story/story.dart';
-import 'package:narrow_haul/game/story/story_act1.dart';
+import 'package:narrow_haul/game/story/l10n/story_text.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 
@@ -60,7 +60,12 @@ class Chapter {
           : s.storyChapter(n),
       title: world.name,
       byline: '${story.place} · ${story.contact}',
-      pages: [if (first) ...kPrologue, ...(outro ? story.outro : story.intro)],
+      pages: [
+        if (first) ...prologue(lang: strings?.localeName),
+        ...(outro
+            ? worldOutro(world.id, story, lang: strings?.localeName)
+            : worldIntro(world.id, story, lang: strings?.localeName)),
+      ],
       accent: (gameThemes[world.themeId] ?? tutorialTheme).uiAccent,
     );
   }

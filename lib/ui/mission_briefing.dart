@@ -14,6 +14,7 @@ import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/ship/fleet.dart';
 import 'package:narrow_haul/game/ship/loadout.dart';
 import 'package:narrow_haul/game/ship/ship_spec.dart';
+import 'package:narrow_haul/game/story/l10n/story_text.dart';
 import 'package:narrow_haul/game/story/story.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/career_widgets.dart';
@@ -219,7 +220,7 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
         header,
         if (story != null) ...[
           const SizedBox(height: 4),
-          _StoryLine(story: story, accent: accent),
+          _StoryLine(saveId: def.saveId, story: story, accent: accent),
         ],
         if (!daily && LevelRegistry.needsFullGame(index)) ...[
           const SizedBox(height: 4),
@@ -628,22 +629,29 @@ class _LoadoutLine extends StatelessWidget {
 
 /// The story line: the cargo, who briefs it, then the brief.
 class _StoryLine extends StatelessWidget {
-  const _StoryLine({required this.story, required this.accent});
+  const _StoryLine({
+    required this.saveId,
+    required this.story,
+    required this.accent,
+  });
 
+  final String saveId;
   final LevelStory story;
   final Color accent;
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.l10n.localeName;
     return Text.rich(
       TextSpan(
         children: [
           TextSpan(
-            text: '${story.cargo.toUpperCase()} · ${story.from}  ',
+            text:
+                '${storyCargo(saveId, story, lang: lang).toUpperCase()} · ${story.from}  ',
             style: hudLabel(10, color: accent, spacing: 1.4),
           ),
           TextSpan(
-            text: story.brief,
+            text: storyBrief(saveId, story, lang: lang),
             style: const TextStyle(
               color: Colors.white70,
               fontSize: 12,

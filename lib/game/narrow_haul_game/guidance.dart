@@ -216,7 +216,11 @@ extension GameGuidance on NarrowHaulGame {
     for (final (i, b) in story.beats.indexed) {
       if (b.cue != cue || (b.leg != null && b.leg != atLeg)) continue;
       comms.say(
-        CommsLine(id: 'story_$i', callsign: b.callsign, text: b.text),
+        CommsLine(
+          id: 'story_$i',
+          callsign: b.callsign,
+          text: storyBeatText(currentLevelDef.saveId, i, b, lang: strings.localeName),
+        ),
         delay: after + b.delay,
       );
     }

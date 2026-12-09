@@ -53,6 +53,7 @@ import 'package:narrow_haul/game/level/tiled_level_loader.dart';
 import 'package:narrow_haul/game/combat/intercept.dart';
 import 'package:narrow_haul/game/perf/perf_monitor.dart';
 import 'package:narrow_haul/game/physics_constants.dart';
+import 'package:narrow_haul/game/story/l10n/story_text.dart';
 import 'package:narrow_haul/game/story/story.dart';
 import 'package:narrow_haul/game/route/crash_streak.dart';
 import 'package:narrow_haul/game/route/flight_route.dart';

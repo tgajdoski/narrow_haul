@@ -10,6 +10,7 @@ import 'package:narrow_haul/game/services/error_reporter.dart';
 import 'package:narrow_haul/game/services/garage_notices.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/services/reminder_plan.dart';
+import 'package:narrow_haul/game/story/l10n/story_text.dart';
 import 'package:narrow_haul/game/story/story.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:narrow_haul/game/env.dart';
@@ -181,10 +182,11 @@ abstract final class ReminderService {
     final i = LevelRegistry.flat.indexWhere((d) => d.saveId == saveId);
     if (story == null || i < 0) return null;
     final world = worldStoryFor(LevelRegistry.worldOf(i).$1.id);
+    final lang = _strings.localeName;
     return MissionReminder(
       from: story.from,
-      cargo: story.cargo,
-      brief: story.brief,
+      cargo: storyCargo(saveId, story, lang: lang),
+      brief: storyBrief(saveId, story, lang: lang),
       place: world?.place ?? '',
       contact: world?.contact ?? '',
     );
@@ -209,7 +211,11 @@ abstract final class ReminderService {
       if (ProgressService.instance.storySeen('intro_${w.id}')) continue;
       final story = worldStoryFor(w.id);
       if (story == null || story.intro.isEmpty) continue;
-      return WorldReminder(contact: story.contact, place: story.place, teaser: story.intro.first);
+      return WorldReminder(
+        contact: story.contact,
+        place: story.place,
+        teaser: worldIntro(w.id, story, lang: _strings.localeName).first,
+      );
     }
     return null;
   }

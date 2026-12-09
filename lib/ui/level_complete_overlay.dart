@@ -20,6 +20,7 @@ import 'package:narrow_haul/ui/share_card.dart';
 import 'package:narrow_haul/ui/share_run.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/ui/store_feedback.dart';
+import 'package:narrow_haul/game/story/l10n/story_text.dart';
 import 'package:narrow_haul/game/story/story.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
 
@@ -220,7 +221,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
               Text(
                 isChallengeMode
                     ? game.activeChallengeConfig?.descIn(s) ?? ''
-                    : storyFor(game.currentLevelDef.saveId)?.debrief ??
+                    : _debrief(s) ??
                           s.resultDelivered(game.currentLevelDef.name),
                 // The story's debrief gets a second line where there's room.
                 maxLines: MediaQuery.sizeOf(context).height < 400 ? 1 : 2,
@@ -502,6 +503,13 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
     );
   }
 
+  /// The mission's story debrief in [s]' language, if it has one.
+  String? _debrief(AppLocalizations s) {
+    final id = widget.game.currentLevelDef.saveId;
+    final story = storyFor(id);
+    return story == null ? null : storyDebrief(id, story, lang: s.localeName);
+  }
+
   String _shareText() {
     final game = widget.game;
     final def = game.currentLevelDef;
@@ -511,7 +519,16 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
       stars: game.lastLevelStars,
       time: formatFlightTime(game.lastLevelTimeSeconds),
       fuelPct: (game.lastLevelFuelFraction * 100).round(),
-      cargo: game.isChallengeMode ? null : storyFor(def.saveId)?.cargo,
+      cargo: game.isChallengeMode
+          ? null
+          : switch (storyFor(def.saveId)) {
+              final story? => storyCargo(
+                def.saveId,
+                story,
+                lang: context.l10n.localeName,
+              ),
+              null => null,
+            },
       badge: _badge(game.lastRunReward, context.l10n),
       dailyTier: game.isChallengeMode
           ? NarrowHaulGame.dispatchTier().title
