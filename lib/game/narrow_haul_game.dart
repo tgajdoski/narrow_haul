@@ -58,6 +58,7 @@ import 'package:narrow_haul/game/route/crash_streak.dart';
 import 'package:narrow_haul/game/route/flight_route.dart';
 import 'package:narrow_haul/game/route/route_repository.dart';
 import 'package:narrow_haul/game/salvage/salvage.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/error_reporter.dart';
 import 'package:narrow_haul/game/services/games_service.dart';
@@ -781,6 +782,15 @@ class NarrowHaulGame extends Forge2DGame
     AchievementService.announced.removeListener(_onAchievementAnnounced);
     super.onRemove();
   }
+
+  /// HUD, coach-mark and radio strings in the app's language (no
+  /// `BuildContext` in the game). The app sets it whenever the locale
+  /// changes; English until then, and in headless tests. Components read it
+  /// when they draw or queue a line, never cache it.
+  final GameStrings text = GameStrings();
+
+  /// Shorthand for `text.s`.
+  AppLocalizations get strings => text.s;
 
   /// Screen insets (notch / Dynamic Island / home indicator) the HUD keeps
   /// clear of; the world itself still draws edge to edge. Set by the host

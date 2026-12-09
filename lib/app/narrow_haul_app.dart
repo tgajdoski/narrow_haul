@@ -2,6 +2,7 @@ import 'package:flame/game.dart';
 import 'package:flutter/gestures.dart' show PointerScrollEvent;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/ui/career_overlays.dart';
@@ -26,10 +27,24 @@ class NarrowHaulApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Rebuilds with the language picked in Settings (null = the phone's).
+    return ValueListenableBuilder<String?>(
+      valueListenable: appLanguage,
+      builder: (context, language, _) => _buildApp(language),
+    );
+  }
+
+  Widget _buildApp(String? language) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
+      locale: localeForCode(language),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localeListResolutionCallback: (locales, _) => resolveAppLocale(locales),
       builder: (context, child) {
+        // The Flame HUD and radio lines read their strings from the game.
+        game.text.setLocale(Localizations.localeOf(context));
         final mq = MediaQuery.of(context);
         // The HUD (drawn by Flame) keeps clear of the notch / home indicator.
         game.setSafeInsets(mq.viewPadding);

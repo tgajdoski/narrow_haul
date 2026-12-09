@@ -117,6 +117,7 @@ class ProgressService {
     _leftHanded.key,
     _minimapEnabled.key,
     _raceGhost.key,
+    _uiLanguage.key,
     _Keys.steerMode,
     _Keys.cameraMode,
     _Keys.cameraZoom,

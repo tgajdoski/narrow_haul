@@ -88,6 +88,18 @@ extension ProgressSettings on ProgressService {
   bool get raceGhostOn => _read(_raceGhost);
   Future<void> setRaceGhostOn(bool v) => _write(_raceGhost, v);
 
+  /// The menu language the player picked (`en`, `de`, `fr`, `es`,
+  /// `pt_BR`), or null to follow the phone. Kept on reset, never synced.
+  String? get uiLanguage {
+    final v = _read(_uiLanguage);
+    return v.isEmpty ? null : v;
+  }
+
+  Future<void> setUiLanguage(String? code) {
+    _settingChanged('language', uiLanguage ?? 'system', code ?? 'system');
+    return _write(_uiLanguage, code ?? '');
+  }
+
   bool get minimapEnabled => _read(_minimapEnabled);
   Future<void> setMinimapEnabled(bool v) {
     _settingChanged('minimap', minimapEnabled, v);

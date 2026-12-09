@@ -1,0 +1,25 @@
+{
+  "@@locale": "en",
+  "commonBack": "Back",
+  "commonClose": "Close",
+  "commonCancel": "Cancel",
+  "commonOk": "OK",
+  "commonHangar": "Hangar",
+  "commonPause": "Pause",
+  "commonSettings": "Settings",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "System",
+  "@settingsLanguageSystem": {
+    "description": "Language setting: follow the phone's language."
+  },
+  "settingsLanguageBlurb": "Menus, controls and guidance. The story stays in English.",
+  "settingsLanguageBlurbSystem": "Follows the phone: {language}",
+  "@settingsLanguageBlurbSystem": {
+    "description": "Shown when the language follows the phone; {language} is the language's own name, e.g. Deutsch.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  }
+}

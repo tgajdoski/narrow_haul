@@ -13,6 +13,7 @@ import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/services/reminder_service.dart';
 import 'package:narrow_haul/game/ship/flight_tuning.dart';
 import 'package:narrow_haul/game/ship/tilt_steer.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/feedback_mail.dart';
 import 'package:narrow_haul/ui/licenses_screen.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
@@ -50,10 +51,14 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
     } else if (!await ReminderService.enable(where: 'settings')) {
       messenger
         ?..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(
-          content: Text("Notifications are off for Narrow Haul. Turn them on in the phone's Settings."),
-          behavior: SnackBarBehavior.floating,
-        ));
+        ..showSnackBar(
+          const SnackBar(
+            content: Text(
+              "Notifications are off for Narrow Haul. Turn them on in the phone's Settings.",
+            ),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
     }
     if (mounted) setState(() {});
   }
@@ -70,11 +75,37 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
     widget.game.closeSettings();
   }
 
+  /// Language row: System, then each language in its own name.
+  Widget _languageRow(BuildContext context) {
+    final l = context.l10n;
+    return _PresetRow<String?>(
+      icon: Icons.translate_rounded,
+      title: l.settingsLanguage,
+      values: const [null, ...kAppLanguages],
+      value: _p.uiLanguage,
+      label: (c) => c == null ? l.settingsLanguageSystem : kLanguageNames[c]!,
+      blurb: (c) => c == null
+          ? l.settingsLanguageBlurbSystem(
+              kLanguageNames[codeForLocale(
+                    Localizations.maybeLocaleOf(context) ?? const Locale('en'),
+                  )] ??
+                  kLanguageNames['en']!,
+            )
+          : l.settingsLanguageBlurb,
+      onChanged: (c) async {
+        await _p.setUiLanguage(c);
+        appLanguage.value = c;
+        if (mounted) setState(() {});
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final toggles = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        _languageRow(context),
         HoloToggle(
           icon: Icons.volume_up_rounded,
           title: 'Sound effects',

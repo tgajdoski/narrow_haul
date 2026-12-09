@@ -1,3 +1,4 @@
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'dart:async';
 
 import 'package:flame/flame.dart';
@@ -28,6 +29,7 @@ void main() async {
   // Point the global Flame image cache at assets/ (not the default assets/images/).
   Flame.images.prefix = 'assets/';
   await ProgressService.init();
+  appLanguage.value = ProgressService.instance.uiLanguage;
   await firebase;
   PerfMonitor.mark('firebase + save');
   FlightTuning.load(
@@ -40,19 +42,23 @@ void main() async {
   );
   // The joystick steers by default; tilt is opt-in in Settings, and only
   // offered where the phone has an accelerometer.
-  unawaited(MotionInput.probe().then((ok) {
-    if (!ok) FlightTuning.tilt = false;
-  }));
+  unawaited(
+    MotionInput.probe().then((ok) {
+      if (!ok) FlightTuning.tilt = false;
+    }),
+  );
   try {
     await CareerService.migrateIfNeeded();
   } catch (e, st) {
     // A failed XP backfill must not keep the game from starting.
     ErrorReporter.report(e, st, context: 'save_v3 migration');
   }
-  unawaited(SystemChrome.setPreferredOrientations([
-    DeviceOrientation.landscapeLeft,
-    DeviceOrientation.landscapeRight,
-  ]));
+  unawaited(
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]),
+  );
   unawaited(applyImmersiveMode());
   final game = NarrowHaulGame();
   PerfMonitor.mark('runApp');

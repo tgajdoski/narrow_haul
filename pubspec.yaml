@@ -30,6 +30,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: 0.20.2
   flame: ^1.36.0
   flame_forge2d: ^0.19.2+5
   forge2d: ^0.14.2+1
@@ -75,6 +78,8 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # Menus, HUD and guidance strings: lib/l10n/app_*.arb (l10n.yaml).
+  generate: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
