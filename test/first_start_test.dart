@@ -183,7 +183,7 @@ void main() {
     test('a fresh install waits for the first delivery', () async {
       await freshSave();
       final fake = _FakeBackend();
-      await startGamesService(backend: fake);
+      await startGamesService(backend: fake, signInShowsSheet: true);
       expect(fake.signIns, 0);
       expect(GamesService.initDeferredPending, isTrue);
       expect(GamesService.signedIn.value, isFalse);
@@ -201,7 +201,15 @@ void main() {
       await freshSave();
       await GamesService.releaseDeferredInit();
       final fake = _FakeBackend();
-      await startGamesService(backend: fake);
+      await startGamesService(backend: fake, signInShowsSheet: true);
+      expect(fake.signIns, 1);
+      expect(GamesService.initDeferredPending, isFalse);
+    });
+
+    test('Android (no sign-in sheet) signs a fresh install in at once', () async {
+      await freshSave();
+      final fake = _FakeBackend();
+      await startGamesService(backend: fake, signInShowsSheet: false);
       expect(fake.signIns, 1);
       expect(GamesService.initDeferredPending, isFalse);
     });
@@ -209,7 +217,7 @@ void main() {
     test('a returning pilot signs in right away', () async {
       await freshSave({'stars2_${LevelRegistry.defAt(0).saveId}': 3});
       final fake = _FakeBackend();
-      await startGamesService(backend: fake);
+      await startGamesService(backend: fake, signInShowsSheet: true);
       expect(fake.signIns, 1);
       expect(GamesService.signedIn.value, isTrue);
     });
@@ -223,7 +231,7 @@ void main() {
 
     test('opening Settings starts it', () async {
       final fake = _FakeBackend();
-      await startGamesService(backend: fake);
+      await startGamesService(backend: fake, signInShowsSheet: true);
       expect(fake.signIns, 0);
       h.game.overlays.add(OverlayIds.menu);
       h.game.openScreen(OverlayIds.settings);
@@ -234,7 +242,7 @@ void main() {
 
     test('the first delivery starts it', () async {
       final fake = _FakeBackend();
-      await startGamesService(backend: fake);
+      await startGamesService(backend: fake, signInShowsSheet: true);
       await h.loadLevel(0);
       expect(fake.signIns, 0);
       await h.game.debugDeliver();

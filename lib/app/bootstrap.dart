@@ -71,12 +71,19 @@ void startServicesAfterCredits(NarrowHaulGame game) {
 }
 
 /// Play Games / Game Center sign-in: now for a returning pilot, after the
-/// first delivery or Settings on a fresh career ([FirstStart]). [backend]
-/// is for tests.
-Future<void> startGamesService({GamesBackend? backend}) =>
-    FirstStart.isFreshCareer()
-    ? GamesService.initDeferred(backend: backend)
-    : GamesService.init(backend: backend);
+/// first delivery or Settings on a fresh career ([FirstStart]). Only Game
+/// Center puts a sheet on screen; Play Games v2 signs in silently, so Android
+/// always signs in now (a reinstall gets its cloud save back at once).
+/// [backend] and [signInShowsSheet] are for tests.
+Future<void> startGamesService({
+  GamesBackend? backend,
+  bool? signInShowsSheet,
+}) {
+  final sheet = signInShowsSheet ?? (!kIsWeb && Platform.isIOS);
+  return sheet && FirstStart.isFreshCareer()
+      ? GamesService.initDeferred(backend: backend)
+      : GamesService.init(backend: backend);
+}
 
 /// Firebase (Android / iOS only). Crashlytics: native crashes are captured by
 /// the SDK, Dart errors arrive through [ErrorReporter.sink]. Analytics:
