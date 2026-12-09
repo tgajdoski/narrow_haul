@@ -22,6 +22,7 @@ import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/ui/store_feedback.dart';
 import 'package:narrow_haul/game/overlay_ids.dart';
 import 'package:narrow_haul/ui/rewarded_button.dart';
+import 'package:narrow_haul/l10n/data_labels.dart';
 
 part 'cosmetic_tile.dart';
 
@@ -182,8 +183,8 @@ class _GarageOverlayState extends State<GarageOverlay> {
     _showOnTurntable(item);
     final l = context.l10n;
     final String message;
-    if (item.earnHow case final how?) {
-      message = '${item.name} can\'t be bought: $how to earn it.';
+    if (earnHow(l, item) case final how?) {
+      message = l.garageEarnOnlyLocked(item.name, how);
     } else if (CosmeticsService.isRankLocked(item)) {
       final xp = (item.requiredRank.minXp - CareerService.xp).clamp(0, 1 << 30);
       message = l.garageRankLocked(item.name, item.requiredRank.title, xp);

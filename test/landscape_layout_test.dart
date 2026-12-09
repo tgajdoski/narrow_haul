@@ -660,212 +660,232 @@ void main() {
 
   // German runs ~30% longer than English: every screen again in `de` on the
   // phone sizes, with the same no-overflow / no-scroll rules.
-  group('German', () {
-    setUp(() {
-      locale = const Locale('de');
-      sizes = const [Size(844, 390), Size(667, 375), Size(568, 320)];
-    });
-    tearDown(() {
-      locale = const Locale('en');
-      sizes = _sizes;
-    });
+  for (final (name, loc) in const [
+    ('German', Locale('de')),
+    ('Japanese', Locale('ja')),
+    ('Korean', Locale('ko')),
+  ]) {
+    group(name, () {
+      setUp(() {
+        locale = loc;
+        sizes = const [Size(844, 390), Size(667, 375), Size(568, 320)];
+      });
+      tearDown(() {
+        locale = const Locale('en');
+        sizes = _sizes;
+      });
 
-    testWidgets('hangar, pause and settings', (tester) async {
-      await each(tester, 'de menu', () => MenuOverlay(game: NarrowHaulGame()));
-      expect(find.text('LAUNCH'), findsNothing, reason: 'in German');
-      await each(
-        tester,
-        'de pause',
-        () => PauseOverlay(game: NarrowHaulGame()),
-      );
-      await each(
-        tester,
-        'de settings',
-        () => SettingsOverlay(game: NarrowHaulGame()),
-        mustNotScroll: false,
-      );
-      FlightTuning.tilt = true;
-      addTearDown(() => FlightTuning.tilt = false);
-      await each(
-        tester,
-        'de settings tilt',
-        () => SettingsOverlay(game: NarrowHaulGame()),
-        mustNotScroll: false,
-      );
-    });
-
-    testWidgets('story chapter card chrome', (tester) async {
-      final t = lookupAppLocalizations(locale);
-      final first = LevelRegistry.worlds.first;
-      final last = LevelRegistry.worlds.last;
-      for (final c in [
-        Chapter.intro(first, strings: t)!,
-        Chapter.outro(first, strings: t)!,
-        Chapter.outro(last, strings: t)!,
-      ]) {
-        await each(tester, 'de ${c.key}', () => ChapterCard(chapter: c, onDone: () {}));
-      }
-      expect(Chapter.outro(last, strings: t)!.kicker, 'Akt II abgeschlossen');
-    });
-
-    testWidgets('crash and result screens', (tester) async {
-      final caveIndex = LevelRegistry.flat.indexWhere((d) => d is CaveLevelDef);
-      final def = LevelRegistry.defAt(caveIndex);
-      final json =
-          jsonDecode(
-                File('assets/routes/${def.saveId}.json').readAsStringSync(),
-              )
-              as Map<String, dynamic>;
-      NarrowHaulGame crashed() {
-        final g = NarrowHaulGame()
-          ..levelIndex = caveIndex
-          ..runState = RunState.gameOver
-          ..lastCrashKind = CrashKind.noseDown
-          ..currentRoute = FlightRoute.fromJson(json);
-        g.text.setLocale(locale);
-        for (var i = 0; i < 3; i++) {
-          g.crashStreak.onCrash(def.saveId);
-        }
-        return g;
-      }
-
-      await each(tester, 'de gameOver', () => GameOverOverlay(game: crashed()));
-      final t = lookupAppLocalizations(locale);
-      NarrowHaulGame won() => NarrowHaulGame()
-        ..levelIndex = 3
-        ..runState = RunState.won
-        ..lastLevelStars = 2
-        ..lastLevelTimeSeconds = 74.2
-        ..lastLevelFuelFraction = 0.31
-        ..lastRunReward = RunReward(
-          xp: XpBreakdown([
-            XpLine(t.xpFirstDelivery, 60),
-            XpLine(t.xpNewStars(2), 60),
-            XpLine(t.xpCleanFlight, 15),
-            XpLine(t.xpPersonalBest, 20),
-            XpLine(t.xpAchievement('First Flight'), 100),
-            XpLine(t.xpAchievement('First Delivery'), 100),
-          ]),
-          xpBefore: 6000,
-          xpAfter: 6355,
-          currency: 45,
-          newAchievements: [AchievementService.all.first],
-          personalBest: true,
-          previousBestTime: 81.9,
-          newFlawless: true,
+      testWidgets('hangar, pause and settings', (tester) async {
+        await each(
+          tester,
+          '${loc.languageCode} menu',
+          () => MenuOverlay(game: NarrowHaulGame()),
         );
-      await each(
-        tester,
-        'de levelComplete',
-        () => LevelCompleteOverlay(game: won()),
-      );
-      await ProgressService.instance.setXp(2600);
-      await each(
-        tester,
-        'de rankUp',
-        () => RankUpOverlay(
-          game: NarrowHaulGame()
-            ..lastRunReward = RunReward(
-              xp: XpBreakdown([XpLine(t.xpFirstDelivery, 200)]),
-              xpBefore: 2400,
-              xpAfter: 2600,
-              currency: 50,
-              newAchievements: const [],
-            ),
-        ),
-      );
-    });
+        expect(find.text('LAUNCH'), findsNothing, reason: 'in $name');
+        await each(
+          tester,
+          '${loc.languageCode} pause',
+          () => PauseOverlay(game: NarrowHaulGame()),
+        );
+        await each(
+          tester,
+          '${loc.languageCode} settings',
+          () => SettingsOverlay(game: NarrowHaulGame()),
+          mustNotScroll: false,
+        );
+        FlightTuning.tilt = true;
+        addTearDown(() => FlightTuning.tilt = false);
+        await each(
+          tester,
+          '${loc.languageCode} settings tilt',
+          () => SettingsOverlay(game: NarrowHaulGame()),
+          mustNotScroll: false,
+        );
+      });
 
-    testWidgets('briefings', (tester) async {
-      var busiest = 0;
-      for (var i = 0; i < LevelRegistry.totalLevels; i++) {
-        if (briefingFacts(i).length > briefingFacts(busiest).length) {
-          busiest = i;
-        }
-      }
-      final def = LevelRegistry.defAt(busiest);
-      await ProgressService.instance.setRouteUnlocked(def.saveId);
-      await ProgressService.instance.saveStarsById(def.saveId, 2);
-      await each(
-        tester,
-        'de briefing',
-        () => MissionBriefingOverlay(
-          game: NarrowHaulGame()..briefingLevel = busiest,
-        ),
-      );
-      await each(
-        tester,
-        'de daily briefing',
-        () => MissionBriefingOverlay(
-          game: NarrowHaulGame()
-            ..briefingDaily = true
-            ..briefingLevel = DailyChallengeConfig.peekToday(
-              NarrowHaulGame.dailyLevelIndices(),
-            ).$1,
-        ),
-      );
-      final paid = [
-        for (var i = 0; i < LevelRegistry.totalLevels; i++)
-          if (LevelRegistry.needsFullGame(i)) i,
-      ];
-      await ProgressService.instance.markStorySeen('intro_expeditions');
-      await each(
-        tester,
-        'de briefing (Full Game)',
-        () => MissionBriefingOverlay(
-          game: NarrowHaulGame()..briefingLevel = paid.first,
-        ),
-      );
-    });
-
-    testWidgets('full-screen menus and every Garage tab', (tester) async {
-      await each(
-        tester,
-        'de levelSelect',
-        () => LevelSelectOverlay(game: NarrowHaulGame()),
-      );
-      await each(
-        tester,
-        'de achievements',
-        () => AchievementsOverlay(game: NarrowHaulGame()),
-        mustNotScroll: false,
-      );
-      await each(
-        tester,
-        'de logbook',
-        () => PilotLogbookOverlay(game: NarrowHaulGame()),
-        mustNotScroll: false,
-      );
-      for (final size in sizes) {
-        for (final scale in [1.0, 1.3]) {
-          await pump(
+      testWidgets('story chapter card chrome', (tester) async {
+        final t = lookupAppLocalizations(locale);
+        final first = LevelRegistry.worlds.first;
+        final last = LevelRegistry.worlds.last;
+        for (final c in [
+          Chapter.intro(first, strings: t)!,
+          Chapter.outro(first, strings: t)!,
+          Chapter.outro(last, strings: t)!,
+        ]) {
+          await each(
             tester,
-            size,
-            scale,
-            GarageOverlay(game: NarrowHaulGame()),
+            '${loc.languageCode} ${c.key}',
+            () => ChapterCard(chapter: c, onDone: () {}),
           );
-          expect(
-            tester.takeException(),
-            isNull,
-            reason: 'de garage at $size ×$scale',
+        }
+        expect(Chapter.outro(last, strings: t)!.kicker, t.storyActTwoComplete);
+      });
+
+      testWidgets('crash and result screens', (tester) async {
+        final caveIndex = LevelRegistry.flat.indexWhere(
+          (d) => d is CaveLevelDef,
+        );
+        final def = LevelRegistry.defAt(caveIndex);
+        final json =
+            jsonDecode(
+                  File('assets/routes/${def.saveId}.json').readAsStringSync(),
+                )
+                as Map<String, dynamic>;
+        NarrowHaulGame crashed() {
+          final g = NarrowHaulGame()
+            ..levelIndex = caveIndex
+            ..runState = RunState.gameOver
+            ..lastCrashKind = CrashKind.noseDown
+            ..currentRoute = FlightRoute.fromJson(json);
+          g.text.setLocale(locale);
+          for (var i = 0; i < 3; i++) {
+            g.crashStreak.onCrash(def.saveId);
+          }
+          return g;
+        }
+
+        await each(
+          tester,
+          '${loc.languageCode} gameOver',
+          () => GameOverOverlay(game: crashed()),
+        );
+        final t = lookupAppLocalizations(locale);
+        NarrowHaulGame won() => NarrowHaulGame()
+          ..levelIndex = 3
+          ..runState = RunState.won
+          ..lastLevelStars = 2
+          ..lastLevelTimeSeconds = 74.2
+          ..lastLevelFuelFraction = 0.31
+          ..lastRunReward = RunReward(
+            xp: XpBreakdown([
+              XpLine(t.xpFirstDelivery, 60),
+              XpLine(t.xpNewStars(2), 60),
+              XpLine(t.xpCleanFlight, 15),
+              XpLine(t.xpPersonalBest, 20),
+              XpLine(t.xpAchievement('First Flight'), 100),
+              XpLine(t.xpAchievement('First Delivery'), 100),
+            ]),
+            xpBefore: 6000,
+            xpAfter: 6355,
+            currency: 45,
+            newAchievements: [AchievementService.all.first],
+            personalBest: true,
+            previousBestTime: 81.9,
+            newFlawless: true,
           );
-          for (final icon in const [
-            Icons.flight_rounded,
-            Icons.link_rounded,
-            Icons.tune_rounded,
-            Icons.local_fire_department_outlined,
-            Icons.gps_fixed_rounded,
-          ]) {
-            await tester.tap(find.byIcon(icon).first);
-            await tester.pump(const Duration(milliseconds: 400));
+        await each(
+          tester,
+          '${loc.languageCode} levelComplete',
+          () => LevelCompleteOverlay(game: won()),
+        );
+        await ProgressService.instance.setXp(2600);
+        await each(
+          tester,
+          '${loc.languageCode} rankUp',
+          () => RankUpOverlay(
+            game: NarrowHaulGame()
+              ..lastRunReward = RunReward(
+                xp: XpBreakdown([XpLine(t.xpFirstDelivery, 200)]),
+                xpBefore: 2400,
+                xpAfter: 2600,
+                currency: 50,
+                newAchievements: const [],
+              ),
+          ),
+        );
+      });
+
+      testWidgets('briefings', (tester) async {
+        var busiest = 0;
+        for (var i = 0; i < LevelRegistry.totalLevels; i++) {
+          if (briefingFacts(i).length > briefingFacts(busiest).length) {
+            busiest = i;
+          }
+        }
+        final def = LevelRegistry.defAt(busiest);
+        await ProgressService.instance.setRouteUnlocked(def.saveId);
+        await ProgressService.instance.saveStarsById(def.saveId, 2);
+        await each(
+          tester,
+          '${loc.languageCode} briefing',
+          () => MissionBriefingOverlay(
+            game: NarrowHaulGame()..briefingLevel = busiest,
+          ),
+        );
+        await each(
+          tester,
+          '${loc.languageCode} daily briefing',
+          () => MissionBriefingOverlay(
+            game: NarrowHaulGame()
+              ..briefingDaily = true
+              ..briefingLevel = DailyChallengeConfig.peekToday(
+                NarrowHaulGame.dailyLevelIndices(),
+              ).$1,
+          ),
+        );
+        final paid = [
+          for (var i = 0; i < LevelRegistry.totalLevels; i++)
+            if (LevelRegistry.needsFullGame(i)) i,
+        ];
+        await ProgressService.instance.markStorySeen('intro_expeditions');
+        await each(
+          tester,
+          '${loc.languageCode} briefing (Full Game)',
+          () => MissionBriefingOverlay(
+            game: NarrowHaulGame()..briefingLevel = paid.first,
+          ),
+        );
+      });
+
+      testWidgets('full-screen menus and every Garage tab', (tester) async {
+        await each(
+          tester,
+          '${loc.languageCode} levelSelect',
+          () => LevelSelectOverlay(game: NarrowHaulGame()),
+        );
+        await each(
+          tester,
+          '${loc.languageCode} achievements',
+          () => AchievementsOverlay(game: NarrowHaulGame()),
+          mustNotScroll: false,
+        );
+        await each(
+          tester,
+          '${loc.languageCode} logbook',
+          () => PilotLogbookOverlay(game: NarrowHaulGame()),
+          mustNotScroll: false,
+        );
+        for (final size in sizes) {
+          for (final scale in [1.0, 1.3]) {
+            await pump(
+              tester,
+              size,
+              scale,
+              GarageOverlay(game: NarrowHaulGame()),
+            );
             expect(
               tester.takeException(),
               isNull,
-              reason: 'de garage $icon at $size ×$scale',
+              reason: '${loc.languageCode} garage at $size ×$scale',
             );
+            for (final icon in const [
+              Icons.flight_rounded,
+              Icons.link_rounded,
+              Icons.tune_rounded,
+              Icons.local_fire_department_outlined,
+              Icons.gps_fixed_rounded,
+            ]) {
+              await tester.tap(find.byIcon(icon).first);
+              await tester.pump(const Duration(milliseconds: 400));
+              expect(
+                tester.takeException(),
+                isNull,
+                reason: '${loc.languageCode} garage $icon at $size ×$scale',
+              );
+            }
           }
         }
-      }
+      });
     });
-  });
+  }
 }

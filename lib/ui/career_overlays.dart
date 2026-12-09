@@ -15,6 +15,7 @@ import 'package:narrow_haul/ui/career_widgets.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/ui/story_card.dart';
 import 'package:narrow_haul/game/overlay_ids.dart';
+import 'package:narrow_haul/l10n/data_labels.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Awards
@@ -103,7 +104,7 @@ class _AchievementTile extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    meta.description,
+                    achievementDescription(context.l10n, meta),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: Colors.white54, fontSize: 11),
@@ -334,7 +335,7 @@ class _PilotLogbookOverlayState extends State<PilotLogbookOverlay> {
                                 ),
                               ),
                               Text(
-                                r.perk,
+                                rankPerk(context.l10n, r),
                                 style: const TextStyle(
                                   color: Colors.white38,
                                   fontSize: 11,
@@ -394,7 +395,7 @@ class _TypeRatingRow extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  ship.blurb,
+                  shipBlurb(context.l10n, ship),
                   style: const TextStyle(color: Colors.white38, fontSize: 11),
                 ),
               ],
@@ -511,7 +512,7 @@ class _SalvageLogRow extends StatelessWidget {
                 ),
                 Text(
                   known
-                      ? spec.blurb
+                      ? salvageBlurb(context.l10n, spec)
                       : (spec.good
                             ? context.l10n.logbookUndiscoveredBoon
                             : context.l10n.logbookUndiscoveredCurse),

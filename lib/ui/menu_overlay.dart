@@ -21,6 +21,7 @@ import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/ui/tow_art.dart';
 import 'package:narrow_haul/game/overlay_ids.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
+import 'package:narrow_haul/l10n/data_labels.dart';
 
 /// Main menu ('menu' overlay): the hangar. LAUNCH flies the next mission,
 /// the tile rail opens every other screen, and the top bar carries the
@@ -645,7 +646,7 @@ class _SeasonChip extends StatelessWidget {
     final days = season.daysLeft(dispatchDay(ProgressService.clock()));
     final frost = season.look == CacheLook.frost;
     return Tooltip(
-      message: season.blurb,
+      message: seasonBlurb(context.l10n, season),
       child: HoloChip(
         icon: frost ? Icons.ac_unit_rounded : Icons.auto_awesome_rounded,
         label: '${season.name.toUpperCase()}${days > 0 ? ' · ${days}D' : ''}',

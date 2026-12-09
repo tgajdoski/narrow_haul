@@ -2124,7 +2124,7 @@
   },
   "commsShipIntro": "You're flying the {ship}. {blurb}",
   "@commsShipIntro": {
-    "description": "Radio line from dispatch (OPS) on a ship's first flight. {ship} is the ship's name and {blurb} one English sentence about how it handles (both stay English).",
+    "description": "Radio line from dispatch (OPS) on a ship's first flight. {ship} is the ship's name (stays English) and {blurb} its translated blurb (shipBlurb…).",
     "placeholders": {
       "ship": {
         "type": "String",
@@ -2593,7 +2593,7 @@
   },
   "dailyTestFlightDesc": "Fly the {ship} today.",
   "@dailyTestFlightDesc": {
-    "description": "Test Flight daily description; {ship} is a ship name (stays English). The ship's blurb follows.",
+    "description": "Test Flight daily description; {ship} is a ship name (stays English). The ship's translated blurb (shipBlurb…) follows.",
     "placeholders": {
       "ship": {
         "type": "String"
@@ -2607,5 +2607,565 @@
   "dailySalvageChaosDesc": "Three mystery caches. Boon or curse: 50/50.",
   "@dailySalvageChaosDesc": {
     "description": "Daily challenge modifier description. Boon/curse as in hudSalvageBoon/hudSalvageCurse."
+  },
+  "shipBlurbKestrel": "Standard hauler. Balanced and forgiving.",
+  "@shipBlurbKestrel": {
+    "description": "Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Kestrel (baseline ship) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "shipBlurbHopper": "Light scout. Quick turns, small tank.",
+  "@shipBlurbHopper": {
+    "description": "Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Hopper (light ship) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "shipBlurbMule": "Heavy lifter. Big engine and tank, slow to turn.",
+  "@shipBlurbMule": {
+    "description": "Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Mule (heavy lifter) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "shipBlurbSkate": "Stabilised. Rights itself when you let go.",
+  "@shipBlurbSkate": {
+    "description": "Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Skate (levels itself when the controls are released) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "shipBlurbVector": "Fly-by-wire. Cancels gravity while thrusting.",
+  "@shipBlurbVector": {
+    "description": "Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Vector (hover assist cancels gravity while thrusting) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "shipBlurbTalon": "Armed escort. Nose cannon, shots cost fuel.",
+  "@shipBlurbTalon": {
+    "description": "Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Talon (armed: nose cannon) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "gearBlurbRopeCable": "Rigid and predictable. The baseline.",
+  "@gearBlurbRopeCable": {
+    "description": "Garage blurb of the stock tow cable \"Steel Winch Cable\" (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "gearBlurbRopeChain": "Heavy links calm the swing, but add weight to the load.",
+  "@gearBlurbRopeChain": {
+    "description": "Garage blurb of the \"Tow Chain\" (damps the pod's swing, heavier pod) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "gearBlurbRopeBraided": "Grabs a little further and gives on hard stops; swings wider.",
+  "@gearBlurbRopeBraided": {
+    "description": "Garage blurb of the \"Long Line\" tow (longer reach, a little stretch) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "gearBlurbRopeEnergy": "Grabs the pod from a hover. Springy: it bounces on stops.",
+  "@gearBlurbRopeEnergy": {
+    "description": "Garage blurb of the \"Magnetic Grapple\" (catches the pod from a hover, springy) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "gearBlurbRopeNeon": "Very elastic: soaks up bumps, slingshots the pod. Imprecise.",
+  "@gearBlurbRopeNeon": {
+    "description": "Garage blurb of the \"Shock Cord\" (very elastic tow) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "gearBlurbRopeTractor": "Locks on from range, no line. Burns fuel; rock breaks the beam.",
+  "@gearBlurbRopeTractor": {
+    "description": "Garage blurb of the \"Tractor Beam\" (tows with a beam, costs fuel) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "gearBlurbKitNone": "The ship as delivered.",
+  "@gearBlurbKitNone": {
+    "description": "Garage blurb of the stock handling kit \"Standard Fit\" (no kit fitted) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "gearBlurbKitGyro": "Rights the ship when you let go. Burns 6% more fuel.",
+  "@gearBlurbKitGyro": {
+    "description": "Garage blurb of the \"Gyro Stabiliser\" kit (keep the numbers as they are) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "gearBlurbKitVerniers": "Turns 25% faster. Tank 10% smaller.",
+  "@gearBlurbKitVerniers": {
+    "description": "Garage blurb of the \"Vernier Thrusters\" kit (keep the numbers as they are) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "gearBlurbKitDampers": "Drift dies away: easy stops and hovers. Slower, 8% more fuel.",
+  "@gearBlurbKitDampers": {
+    "description": "Garage blurb of the \"Inertial Dampers\" kit (keep the numbers as they are) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "weaponBlurbCannon": "The Talon's nose gun. Each round costs fuel; it knocks out turrets and shoots down their shells, but bounces off rock and machinery.",
+  "@weaponBlurbCannon": {
+    "description": "Armory blurb of the Talon's built-in cannon (\"Autocannon\"). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "weaponBlurbDemoCharge": "A shockwave around the ship: wrecks every obstacle and turret in reach, swats incoming fire and blows a hole in the rock. Your hull is shielded; the pod gets shoved.",
+  "@weaponBlurbDemoCharge": {
+    "description": "Armory blurb of the \"Demolition Charge\" (a blast around the ship). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "weaponBlurbGravityBomb": "Released from the belly and left to fall: it follows the local pull (wind and wells bend it) and bursts on contact.",
+  "@weaponBlurbGravityBomb": {
+    "description": "Armory blurb of the \"Gravity Bomb\" (dropped, falls under local gravity; wells = gravity wells). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "weaponBlurbMiningLaser": "Hold to cut. A short beam from the nose that tunnels through rock, slices machinery and burns shells that cross it. Ammo is seconds of beam.",
+  "@weaponBlurbMiningLaser": {
+    "description": "Armory blurb of the \"Mining Laser\" (held beam). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "weaponBlurbSeeker": "Locks on to the nearest turret, reactor or obstacle in sight and steers itself there.",
+  "@weaponBlurbSeeker": {
+    "description": "Armory blurb of the \"Seeker Missile\" (homing). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "weaponBlurbFlak": "Five pellets in a fan. Short work of pendulums and limpet guns, no use against rock.",
+  "@weaponBlurbFlak": {
+    "description": "Armory blurb of the \"Flak Burst\" (five pellets in a fan; limpet guns = small wall-mounted turrets). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipOvershield": "Overshield up. It takes one hit for you.",
+  "@salvageQuipOvershield": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Overshield boon. Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbOvershield": "The next crash or shell within 10 s just bounces off.",
+  "@salvageBlurbOvershield": {
+    "description": "Pilot Logbook relic catalogue: what the Overshield boon does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipTopOff": "Spare fuel in that one. Tank topped off.",
+  "@salvageQuipTopOff": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Top-off boon (refuel). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbTopOff": "A third of a tank, on the spot.",
+  "@salvageBlurbTopOff": {
+    "description": "Pilot Logbook relic catalogue: what the Top-off boon (refuel) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipAfterburner": "Afterburner kit. Extra push, same fuel.",
+  "@salvageQuipAfterburner": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Afterburner boon (more thrust). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbAfterburner": "40% more thrust for 8 s, no extra fuel.",
+  "@salvageBlurbAfterburner": {
+    "description": "Pilot Logbook relic catalogue: what the Afterburner boon (more thrust) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipFuelSaver": "Fuel saver online. Burn all you like.",
+  "@salvageQuipFuelSaver": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Fuel Saver boon (no fuel burn). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbFuelSaver": "The engine burns nothing for 10 s.",
+  "@salvageBlurbFuelSaver": {
+    "description": "Pilot Logbook relic catalogue: what the Fuel Saver boon (no fuel burn) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipStealth": "Stealth field. The guns can't see you.",
+  "@salvageQuipStealth": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Stealth Field boon (turrets can't lock on). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbStealth": "Turrets can't lock on for 8 s.",
+  "@salvageBlurbStealth": {
+    "description": "Pilot Logbook relic catalogue: what the Stealth Field boon (turrets can't lock on) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipCompactor": "Compactor! You're pocket-sized. Squeeze through while it lasts.",
+  "@salvageQuipCompactor": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Compactor boon (the ship shrinks). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbCompactor": "The ship shrinks to 70% for 15 s. It grows back when there's room.",
+  "@salvageBlurbCompactor": {
+    "description": "Pilot Logbook relic catalogue: what the Compactor boon (the ship shrinks) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipChrono": "Chrono field. Everything slows down. Take your time.",
+  "@salvageQuipChrono": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Chrono boon (slow motion). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbChrono": "The cave runs at 60% speed for 6 s.",
+  "@salvageBlurbChrono": {
+    "description": "Pilot Logbook relic catalogue: what the Chrono boon (slow motion) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipAntiGrav": "Anti-grav bubble. Light as a feather.",
+  "@salvageQuipAntiGrav": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Anti-grav boon (half gravity). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbAntiGrav": "Half the pull on ship and pod for 10 s.",
+  "@salvageBlurbAntiGrav": {
+    "description": "Pilot Logbook relic catalogue: what the Anti-grav boon (half gravity) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipLucky": "Valuables! Bring them home: +{coins} coins on delivery.",
+  "@salvageQuipLucky": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Lucky Salvage boon (bonus coins on delivery; {coins} is the amount). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.",
+    "placeholders": {
+      "coins": {
+        "type": "int",
+        "example": "60"
+      }
+    }
+  },
+  "salvageBlurbLucky": "+{coins} coins, paid if you deliver.",
+  "@salvageBlurbLucky": {
+    "description": "Pilot Logbook relic catalogue: what the Lucky Salvage boon (bonus coins on delivery; {coins} is the amount) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.",
+    "placeholders": {
+      "coins": {
+        "type": "int",
+        "example": "60"
+      }
+    }
+  },
+  "salvageQuipAmmoCache": "Ordnance in there. Check your FIRE button.",
+  "@salvageQuipAmmoCache": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Ammo Cache boon (FIRE = the fire button's label, hudFire). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbAmmoCache": "A random weapon's ammo for this flight.",
+  "@salvageBlurbAmmoCache": {
+    "description": "Pilot Logbook relic catalogue: what the Ammo Cache boon (FIRE = the fire button's label, hudFire) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipSwarmSting": "That was a hive. You're swelling up. Spin to shake it off!",
+  "@salvageQuipSwarmSting": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Swarm Sting curse (a bee makes the hull swell; spinning shakes it off). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbSwarmSting": "A bee stings the hull: it swells for 10 s. Spinning shakes it off.",
+  "@salvageBlurbSwarmSting": {
+    "description": "Pilot Logbook relic catalogue: what the Swarm Sting curse (a bee makes the hull swell; spinning shakes it off) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipFuelLeak": "Booby trap! You're leaking fuel. Set down to patch it.",
+  "@salvageQuipFuelLeak": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Fuel Leak curse (double fuel burn until a touchdown). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbFuelLeak": "Double fuel burn for 8 s. A touchdown patches it.",
+  "@salvageBlurbFuelLeak": {
+    "description": "Pilot Logbook relic catalogue: what the Fuel Leak curse (double fuel burn until a touchdown) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipSporeTrip": "Those were spores. Things may look… wobbly. Trust your gauges.",
+  "@salvageQuipSporeTrip": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Spore Trip curse (the screen wobbles). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbSporeTrip": "Alien spores: the cave wobbles and shimmers for 8 s.",
+  "@salvageBlurbSporeTrip": {
+    "description": "Pilot Logbook relic catalogue: what the Spore Trip curse (the screen wobbles) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipCrossedWires": "Short circuit! Left is right and right is left. Easy now.",
+  "@salvageQuipCrossedWires": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Crossed Wires curse (steering swaps sides). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbCrossedWires": "Steering swaps sides for 5 s (never near the pad).",
+  "@salvageBlurbCrossedWires": {
+    "description": "Pilot Logbook relic catalogue: what the Crossed Wires curse (steering swaps sides) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipSputter": "Dirty fuel. The engine's coughing.",
+  "@salvageQuipSputter": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Sputter curse (the engine cuts out briefly). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbSputter": "The engine cuts out for a blink every second, for 6 s.",
+  "@salvageBlurbSputter": {
+    "description": "Pilot Logbook relic catalogue: what the Sputter curse (the engine cuts out briefly) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipBlackout": "Lights out! Headlamp only. Use the minimap.",
+  "@salvageQuipBlackout": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Blackout curse (only a headlamp lights the cave). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbBlackout": "Only the headlamp lights the cave for 8 s.",
+  "@salvageBlurbBlackout": {
+    "description": "Pilot Logbook relic catalogue: what the Blackout curse (only a headlamp lights the cave) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipHiccups": "Gyro hiccups. Hold on… hic!",
+  "@salvageQuipHiccups": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Hiccups curse (the gyro kicks the nose around). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbHiccups": "The gyro kicks the nose about for 6 s.",
+  "@salvageBlurbHiccups": {
+    "description": "Pilot Logbook relic catalogue: what the Hiccups curse (the gyro kicks the nose around) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipHeavyHeart": "Something crawled into the pod. It's heavier now.",
+  "@salvageQuipHeavyHeart": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Heavy Heart curse (the towed pod gets heavier). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbHeavyHeart": "The towed pod weighs 40% more for 10 s.",
+  "@salvageBlurbHeavyHeart": {
+    "description": "Pilot Logbook relic catalogue: what the Heavy Heart curse (the towed pod gets heavier) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageQuipFlareBeacon": "A flare's stuck to your hull. Every gun knows where you are!",
+  "@salvageQuipFlareBeacon": {
+    "description": "Radio line (comms HUD) when a mystery salvage cache turns out to be the Flare Beacon curse (turrets reload faster). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "salvageBlurbFlareBeacon": "Turrets reload 50% faster for 6 s.",
+  "@salvageBlurbFlareBeacon": {
+    "description": "Pilot Logbook relic catalogue: what the Flare Beacon curse (turrets reload faster) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "seasonBlurbMidwinterAirlift": "More relic caches, more boons, lucky finds pay double.",
+  "@seasonBlurbMidwinterAirlift": {
+    "description": "Hangar chip tooltip for the \"Midwinter Airlift\" salvage season (December event: more mystery caches, kinder ones, Lucky Salvage pays double). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "seasonLineMidwinterAirlift": "Midwinter Airlift is on. More relic caches out there, and lucky finds pay double.",
+  "@seasonLineMidwinterAirlift": {
+    "description": "Radio line (OPS) once a session during the \"Midwinter Airlift\" salvage season. At most ~110 characters. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "seasonBlurbRelicStorm": "Relics misbehave: more caches, more curses, double Grit pay.",
+  "@seasonBlurbRelicStorm": {
+    "description": "Hangar chip tooltip for the \"Relic Storm\" salvage season (late October: more caches, more curses, Grit pay doubled; Grit as in xpGrit). Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "seasonLineRelicStorm": "The caves are humming hard. Relics are waking up wrong. Fly a curse home: grit pays double.",
+  "@seasonLineRelicStorm": {
+    "description": "Radio line (GROVE, a xenobiologist) once a session during the \"Relic Storm\" salvage season. At most ~110 characters. Grit as in xpGrit."
+  },
+  "achDescFirstHaul": "Complete your first mission.",
+  "@achDescFirstHaul": {
+    "description": "Achievement description (Awards screen) for \"First Haul\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescFuelMiser": "Complete a level with 85% or more fuel remaining.",
+  "@achDescFuelMiser": {
+    "description": "Achievement description (Awards screen) for \"Fuel Miser\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescSpeedHauler": "Complete any level in under 30 seconds.",
+  "@achDescSpeedHauler": {
+    "description": "Achievement description (Awards screen) for \"Speed Hauler\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescNoScratch": "Complete 5 levels in a row without retrying.",
+  "@achDescNoScratch": {
+    "description": "Achievement description (Awards screen) for \"No Scratch\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescPerfectPilot": "Earn 3 stars on every level.",
+  "@achDescPerfectPilot": {
+    "description": "Achievement description (Awards screen) for \"Perfect Pilot\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescLevel10": "Reach Mission 10.",
+  "@achDescLevel10": {
+    "description": "Achievement description (Awards screen) for \"Mission 10\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescLevel20": "Complete every mission.",
+  "@achDescLevel20": {
+    "description": "Achievement description (Awards screen) for \"every mission\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescDailyPilot": "Complete a daily challenge.",
+  "@achDescDailyPilot": {
+    "description": "Achievement description (Awards screen) for \"Daily Pilot\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescCargoSwinger": "Attach rope and swing cargo 360° before landing.",
+  "@achDescCargoSwinger": {
+    "description": "Achievement description (Awards screen) for \"Cargo Swinger\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescRankCommercial": "Earn your Commercial Pilot licence.",
+  "@achDescRankCommercial": {
+    "description": "Achievement description (Awards screen) for \"Commercial Pilot rank\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescRankCaptain": "Make Captain.",
+  "@achDescRankCaptain": {
+    "description": "Achievement description (Awards screen) for \"Captain rank\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescRankChief": "Reach the top of the pilot career.",
+  "@achDescRankChief": {
+    "description": "Achievement description (Awards screen) for \"top rank\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescFullManifest": "Complete all of a day's contracts.",
+  "@achDescFullManifest": {
+    "description": "Achievement description (Awards screen) for \"Full Manifest (contracts = relief requests, menuReliefRequests)\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescWeekOnDuty": "Complete the daily challenge 7 days in a row.",
+  "@achDescWeekOnDuty": {
+    "description": "Achievement description (Awards screen) for \"Week on Duty\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescCenturyHauler": "Deliver 100 cargos.",
+  "@achDescCenturyHauler": {
+    "description": "Achievement description (Awards screen) for \"Century Hauler\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescFleetQualified": "Hold a type rating for every ship.",
+  "@achDescFleetQualified": {
+    "description": "Achievement description (Awards screen) for \"Fleet Qualified\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescOffType": "Earn 3 stars on a mission in a ship other than its own.",
+  "@achDescOffType": {
+    "description": "Achievement description (Awards screen) for \"Off Type\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescStormRider": "Earn 3 stars on a mission with wind.",
+  "@achDescStormRider": {
+    "description": "Achievement description (Awards screen) for \"Storm Rider\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescOrbitalMechanic": "Earn 3 stars on a mission with a gravity well.",
+  "@achDescOrbitalMechanic": {
+    "description": "Achievement description (Awards screen) for \"Orbital Mechanic\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescHeavyLifter": "Deliver cargo at 1.5 g or more.",
+  "@achDescHeavyLifter": {
+    "description": "Achievement description (Awards screen) for \"Heavy Lifter\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescTestPilot": "Complete a Test Flight daily challenge.",
+  "@achDescTestPilot": {
+    "description": "Achievement description (Awards screen) for \"Test Pilot (\"Test Flight\" is the daily modifier's name, dailyTestFlight)\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescWeaponsHot": "Destroy your first defence turret.",
+  "@achDescWeaponsHot": {
+    "description": "Achievement description (Awards screen) for \"Weapons Hot\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescMeltdownEscape": "Destroy a reactor core and deliver before it blows.",
+  "@achDescMeltdownEscape": {
+    "description": "Achievement description (Awards screen) for \"Meltdown Escape\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescHoldFire": "Deliver on a defended mission in an armed ship without firing a shot.",
+  "@achDescHoldFire": {
+    "description": "Achievement description (Awards screen) for \"Hold Fire\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescHotRefuel": "Collect 10 fuel canisters in flight.",
+  "@achDescHotRefuel": {
+    "description": "Achievement description (Awards screen) for \"Hot Refuel\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescOpenedTheBox": "Open your first mystery salvage cache.",
+  "@achDescOpenedTheBox": {
+    "description": "Achievement description (Awards screen) for \"Opened the Box\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescGambler": "Open 50 mystery salvage caches.",
+  "@achDescGambler": {
+    "description": "Achievement description (Awards screen) for \"Gambler\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescGhostProtocol": "Fly through a turret's sights under a Stealth Field.",
+  "@achDescGhostProtocol": {
+    "description": "Achievement description (Awards screen) for \"Ghost Protocol\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescBeeLieveIt": "Deliver while still swollen from a Swarm Sting.",
+  "@achDescBeeLieveIt": {
+    "description": "Achievement description (Awards screen) for \"Bee-lieve It\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescBadTrip": "Deliver during a Spore Trip.",
+  "@achDescBadTrip": {
+    "description": "Achievement description (Awards screen) for \"Bad Trip, Good Landing\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescShakeItOff": "Spin a Swarm Sting's bee off before it wears off.",
+  "@achDescShakeItOff": {
+    "description": "Achievement description (Awards screen) for \"Shake It Off\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescClover": "Open three boons in a row.",
+  "@achDescClover": {
+    "description": "Achievement description (Awards screen) for \"Four-Leaf Clover (boon as in hudSalvageBoon)\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescSalvageCollector": "Find every mystery salvage effect (see the Logbook).",
+  "@achDescSalvageCollector": {
+    "description": "Achievement description (Awards screen) for \"Salvage Collector (Logbook = logbookTitle)\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "achDescFlawlessWorld": "Fly every mission of one world flawless: 3 stars and not one scrape.",
+  "@achDescFlawlessWorld": {
+    "description": "Achievement description (Awards screen) for \"Flawless World\". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English."
+  },
+  "rankPerkStudent": "Welcome aboard",
+  "@rankPerkStudent": {
+    "description": "Rank perk (rank-up card, logbook) for the first (Student Pilot) rank. Keep any Garage item name in English, exactly: none."
+  },
+  "rankPerkPrivate": "Silver wings",
+  "@rankPerkPrivate": {
+    "description": "Rank perk (rank-up card, logbook) for the Private Pilot (new insignia: silver wings) rank. Keep any Garage item name in English, exactly: none."
+  },
+  "rankPerkCommercial": "+5% currency · Daily contracts",
+  "@rankPerkCommercial": {
+    "description": "Rank perk (rank-up card, logbook) for the Commercial Pilot (more coins from payouts; daily contracts = menuReliefRequests) rank. Keep any Garage item name in English, exactly: none."
+  },
+  "rankPerkSecondOfficer": "Long Line tow gear",
+  "@rankPerkSecondOfficer": {
+    "description": "Rank perk (rank-up card, logbook) for the Second Officer rank. Keep any Garage item name in English, exactly: \"Long Line\" (tow gear)."
+  },
+  "rankPerkFirstOfficer": "+10% currency · Carbon livery",
+  "@rankPerkFirstOfficer": {
+    "description": "Rank perk (rank-up card, logbook) for the First Officer rank. Keep any Garage item name in English, exactly: \"Carbon\" (a livery)."
+  },
+  "rankPerkSeniorFirstOfficer": "Afterburner plume",
+  "@rankPerkSeniorFirstOfficer": {
+    "description": "Rank perk (rank-up card, logbook) for the Senior First Officer rank. Keep any Garage item name in English, exactly: \"Afterburner\" (a plume)."
+  },
+  "rankPerkCaptain": "+15% currency · Captain's Gold Trim livery",
+  "@rankPerkCaptain": {
+    "description": "Rank perk (rank-up card, logbook) for the Captain rank. Keep any Garage item name in English, exactly: \"Captain's Gold Trim\" (a livery)."
+  },
+  "rankPerkSeniorCaptain": "Command star",
+  "@rankPerkSeniorCaptain": {
+    "description": "Rank perk (rank-up card, logbook) for the Senior Captain (new insignia: a command star) rank. Keep any Garage item name in English, exactly: none."
+  },
+  "rankPerkTrainingCaptain": "Instructor laurels",
+  "@rankPerkTrainingCaptain": {
+    "description": "Rank perk (rank-up card, logbook) for the Training Captain (new insignia: instructor laurels) rank. Keep any Garage item name in English, exactly: none."
+  },
+  "rankPerkChiefPilot": "+20% currency · Aurora plume",
+  "@rankPerkChiefPilot": {
+    "description": "Rank perk (rank-up card, logbook) for the Chief Pilot (top rank) rank. Keep any Garage item name in English, exactly: \"Aurora\" (a plume)."
+  },
+  "looksEarnHowDispatchAce": "Finish top 10 on a Daily dispatch board",
+  "@looksEarnHowDispatchAce": {
+    "description": "How to earn the \"Dispatch Ace\" livery (never sold): finish in the top 10 of a Daily dispatch leaderboard. No final full stop (it is used inside garageEarnOnlyLocked)."
+  },
+  "garageEarnOnlyLocked": "{item} can't be bought: {how} to earn it.",
+  "@garageEarnOnlyLocked": {
+    "description": "Garage SnackBar when an earned-only item is tapped. {item} is its English name, {how} how to earn it (looksEarnHow…).",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "how": {
+        "type": "String"
+      }
+    }
+  },
+  "shareResult": "{time} · {fuel}% fuel left",
+  "@shareResult": {
+    "description": "Share text: the run's result. {time} is formatted (e.g. 0:42.3), {fuel} the fuel left in percent.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "fuel": {
+        "type": "int"
+      }
+    }
+  },
+  "shareDailyText": "Today's Narrow Haul dispatch ({tier} pilots): delivered in {result}.{extra} Can you beat it? {url}",
+  "@shareDailyText": {
+    "description": "Share text after a daily dispatch. {tier} is the dispatch tier (English, e.g. Line), {result} is shareResult (maybe with stars), {extra} is empty or \" BADGE.\" (leading space), {url} the website. \"Narrow Haul\" is the game's name.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      },
+      "extra": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDelivered": "Delivered through \"{mission}\" ({world}) in Narrow Haul: {result}.{extra} {url}",
+  "@shareDelivered": {
+    "description": "Share text after a career mission without a named cargo. {mission} and {world} are English names; {result}, {extra}, {url} as in shareDailyText.",
+    "placeholders": {
+      "mission": {
+        "type": "String"
+      },
+      "world": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      },
+      "extra": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "shareHauled": "Hauled {cargo} through \"{mission}\" ({world}) in Narrow Haul: {result}.{extra} {url}",
+  "@shareHauled": {
+    "description": "Share text after a career mission. {cargo} is the story cargo in English, lower case (e.g. \"water filters\"); the rest as in shareDelivered.",
+    "placeholders": {
+      "cargo": {
+        "type": "String"
+      },
+      "mission": {
+        "type": "String"
+      },
+      "world": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      },
+      "extra": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "shareCardDailyHeader": "Daily dispatch · {tier} pilots",
+  "@shareCardDailyHeader": {
+    "description": "Share card header after a daily (drawn in capitals). {tier} is the dispatch tier (English). Daily dispatch as in hudDailyDispatch.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "shareCardTime": "TIME",
+  "@shareCardTime": {
+    "description": "Share card stat label: flight time. All caps, very short."
+  },
+  "shareCardFuelLeft": "FUEL LEFT",
+  "@shareCardFuelLeft": {
+    "description": "Share card stat label: fuel left in the tank. All caps, short."
+  },
+  "shareCardTagline": "Can you beat it?",
+  "@shareCardTagline": {
+    "description": "Share card tagline under a daily's result: a dare to friends."
+  },
+  "shareCardStart": "START",
+  "@shareCardStart": {
+    "description": "Share card map label where the flight started. All caps, very short."
   }
 }

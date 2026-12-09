@@ -12,6 +12,7 @@ import 'package:narrow_haul/game/services/garage_notices.dart';
 import 'package:narrow_haul/game/services/monetization_service.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/ship/fleet.dart';
+import 'package:narrow_haul/game/ship/loadout.dart';
 import 'package:narrow_haul/game/ship/ship_spec.dart';
 import 'package:narrow_haul/game/story/story.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
@@ -24,6 +25,7 @@ import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/ui/store_feedback.dart';
 import 'package:narrow_haul/ui/story_card.dart';
 import 'package:narrow_haul/ui/briefing_facts.dart';
+import 'package:narrow_haul/l10n/data_labels.dart';
 
 export 'package:narrow_haul/ui/briefing_facts.dart';
 
@@ -141,7 +143,7 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
     final note = daily
         ? (testFlight ? s.briefingTestFlightNote : config!.descIn(s))
         : newShip
-        ? ship.blurb
+        ? shipBlurb(s, ship)
         : null;
 
     final header = Row(
@@ -593,8 +595,8 @@ class _LoadoutLine extends StatelessWidget {
             children: [
               MarqueeText(
                 s.briefingLoadout(
-                  rope?.name ?? 'Steel Winch Cable',
-                  kit?.name ?? 'Standard Fit',
+                  rope?.name ?? kStockRope.name,
+                  kit?.name ?? kStockKit.name,
                 ),
                 style: const TextStyle(color: Colors.white70, fontSize: 12),
               ),

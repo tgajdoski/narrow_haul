@@ -5,7 +5,7 @@ export 'package:narrow_haul/l10n/app_localizations.dart';
 
 /// Menu languages the player can pick in Settings, as stored in
 /// `ui_language` (null = follow the phone).
-const kAppLanguages = ['en', 'de', 'fr', 'es', 'pt_BR'];
+const kAppLanguages = ['en', 'de', 'fr', 'es', 'pt_BR', 'ja', 'ko'];
 
 /// Each language's name in itself (never translated).
 const kLanguageNames = {
@@ -14,6 +14,8 @@ const kLanguageNames = {
   'fr': 'Français',
   'es': 'Español',
   'pt_BR': 'Português (BR)',
+  'ja': '日本語',
+  'ko': '한국어',
 };
 
 /// English strings: the default before the widget tree has a locale, in
@@ -42,7 +44,7 @@ String codeForLocale(Locale locale) =>
 Locale resolveAppLocale(List<Locale>? locales) {
   for (final l in locales ?? const <Locale>[]) {
     switch (l.languageCode) {
-      case 'en' || 'de' || 'fr' || 'es':
+      case 'en' || 'de' || 'fr' || 'es' || 'ja' || 'ko':
         return Locale(l.languageCode);
       case 'pt':
         return const Locale('pt', 'BR');

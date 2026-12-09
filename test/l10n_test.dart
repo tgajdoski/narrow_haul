@@ -98,6 +98,8 @@ void main() {
       'app_es.arb',
       'app_pt.arb',
       'app_pt_BR.arb',
+      'app_ja.arb',
+      'app_ko.arb',
     });
     expect(keys.length, greaterThan(300));
   });
@@ -162,10 +164,12 @@ void main() {
       const Locale('pt', 'BR'),
     );
     expect(
-      resolveAppLocale(const [Locale('ja'), Locale('fr', 'CA')]),
+      resolveAppLocale(const [Locale('it'), Locale('fr', 'CA')]),
       const Locale('fr'),
     );
-    expect(resolveAppLocale(const [Locale('ja')]), const Locale('en'));
+    expect(resolveAppLocale(const [Locale('ja', 'JP')]), const Locale('ja'));
+    expect(resolveAppLocale(const [Locale('ko', 'KR')]), const Locale('ko'));
+    expect(resolveAppLocale(const [Locale('it')]), const Locale('en'));
     expect(resolveAppLocale(null), const Locale('en'));
     expect(localeForCode(null), isNull);
     expect(localeForCode('pt_BR'), const Locale('pt', 'BR'));

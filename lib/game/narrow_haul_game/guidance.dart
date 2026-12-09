@@ -167,7 +167,7 @@ extension GameGuidance on NarrowHaulGame {
     if (season != null && !_tutorialHints && !_seasonToldThisSession) {
       _seasonToldThisSession = true;
       comms.say(
-        CommsLine(id: 'season_${season.id}', callsign: season.callsign, text: season.line),
+        CommsLine(id: 'season_${season.id}', callsign: season.callsign, text: seasonLine(strings, season)),
         delay: afterIntro,
       );
     }
@@ -344,7 +344,7 @@ extension GameGuidance on NarrowHaulGame {
   String? _shipHint() {
     final spec = ship?.spec;
     if (spec == null || demoMode || !LevelRegistry.isShipNew(spec.id)) return null;
-    return strings.commsShipIntro(spec.name, spec.blurb);
+    return strings.commsShipIntro(spec.name, shipBlurb(strings, spec));
   }
 
   /// Until the first canister ever is collected, on levels that have one.

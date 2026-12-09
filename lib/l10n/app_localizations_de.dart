@@ -1937,4 +1937,455 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get dailySalvageChaosDesc =>
       'Drei Rätselbehälter. Segen oder Fluch: 50/50.';
+
+  @override
+  String get shipBlurbKestrel => 'Standard-Frachter. Ausgewogen und gutmütig.';
+
+  @override
+  String get shipBlurbHopper => 'Leichter Späher. Wendig, kleiner Tank.';
+
+  @override
+  String get shipBlurbMule => 'Schwerlaster. Viel Schub und Tank, dreht träge.';
+
+  @override
+  String get shipBlurbSkate =>
+      'Stabilisiert. Richtet sich auf, wenn du loslässt.';
+
+  @override
+  String get shipBlurbVector =>
+      'Fly-by-Wire. Hebt beim Schub die Schwerkraft auf.';
+
+  @override
+  String get shipBlurbTalon =>
+      'Bewaffneter Geleitschutz. Bugkanone, Schüsse kosten Sprit.';
+
+  @override
+  String get gearBlurbRopeCable => 'Starr und berechenbar. Der Maßstab.';
+
+  @override
+  String get gearBlurbRopeChain =>
+      'Schwere Glieder dämpfen das Pendeln, machen die Last aber schwerer.';
+
+  @override
+  String get gearBlurbRopeBraided =>
+      'Greift etwas weiter und gibt bei harten Stopps nach; pendelt weiter aus.';
+
+  @override
+  String get gearBlurbRopeEnergy =>
+      'Greift die Kapsel im Schweben. Federnd: prallt bei Stopps nach.';
+
+  @override
+  String get gearBlurbRopeNeon =>
+      'Sehr elastisch: schluckt Stöße, schleudert die Kapsel. Ungenau.';
+
+  @override
+  String get gearBlurbRopeTractor =>
+      'Erfasst aus der Ferne, ohne Leine. Kostet Sprit; Fels unterbricht den Strahl.';
+
+  @override
+  String get gearBlurbKitNone => 'Das Schiff ab Werk.';
+
+  @override
+  String get gearBlurbKitGyro =>
+      'Richtet das Schiff auf, wenn du loslässt. 6% mehr Sprit.';
+
+  @override
+  String get gearBlurbKitVerniers => 'Dreht 25% schneller. Tank 10% kleiner.';
+
+  @override
+  String get gearBlurbKitDampers =>
+      'Driften verebbt: leichtes Stoppen und Schweben. Langsamer, 8% mehr Sprit.';
+
+  @override
+  String get weaponBlurbCannon =>
+      'Die Bugkanone der Talon. Jeder Schuss kostet Sprit; sie schaltet Türme aus und holt ihre Granaten herunter, prallt aber an Fels und Maschinen ab.';
+
+  @override
+  String get weaponBlurbDemoCharge =>
+      'Eine Druckwelle rund ums Schiff: zerlegt jedes Hindernis und jeden Turm in Reichweite, fegt Beschuss weg und sprengt ein Loch in den Fels. Dein Rumpf ist geschützt; die Kapsel wird weggestoßen.';
+
+  @override
+  String get weaponBlurbGravityBomb =>
+      'Aus dem Bauch ausgeklinkt, fällt sie frei: Sie folgt der örtlichen Schwerkraft (Wind und Schwerkraftbrunnen lenken sie ab) und platzt bei Kontakt.';
+
+  @override
+  String get weaponBlurbMiningLaser =>
+      'Halten zum Schneiden. Ein kurzer Strahl aus der Nase, der sich durch Fels frisst, Maschinen zerschneidet und kreuzende Granaten verbrennt. Munition sind Sekunden Strahl.';
+
+  @override
+  String get weaponBlurbSeeker =>
+      'Erfasst den nächsten sichtbaren Turm, Reaktor oder ein Hindernis und steuert selbst dorthin.';
+
+  @override
+  String get weaponBlurbFlak =>
+      'Fünf Kugeln im Fächer. Macht kurzen Prozess mit Pendeln und Haftgeschützen, nutzlos gegen Fels.';
+
+  @override
+  String get salvageQuipOvershield =>
+      'Überschild aktiv. Er steckt einen Treffer für dich ein.';
+
+  @override
+  String get salvageBlurbOvershield =>
+      'Der nächste Crash oder Treffer in 10 s prallt einfach ab.';
+
+  @override
+  String get salvageQuipTopOff => 'Da war Reservesprit drin. Tank aufgefüllt.';
+
+  @override
+  String get salvageBlurbTopOff => 'Ein Drittel Tank, sofort.';
+
+  @override
+  String get salvageQuipAfterburner =>
+      'Nachbrenner-Kit. Mehr Schub, gleicher Verbrauch.';
+
+  @override
+  String get salvageBlurbAfterburner =>
+      '40% mehr Schub für 8 s, ohne Mehrverbrauch.';
+
+  @override
+  String get salvageQuipFuelSaver =>
+      'Spritsparer an. Gib Schub, so viel du willst.';
+
+  @override
+  String get salvageBlurbFuelSaver =>
+      'Das Triebwerk verbraucht 10 s lang nichts.';
+
+  @override
+  String get salvageQuipStealth => 'Tarnfeld. Die Geschütze sehen dich nicht.';
+
+  @override
+  String get salvageBlurbStealth =>
+      'Türme können dich 8 s lang nicht erfassen.';
+
+  @override
+  String get salvageQuipCompactor =>
+      'Kompaktor! Du bist im Taschenformat. Quetsch dich durch, solange es hält.';
+
+  @override
+  String get salvageBlurbCompactor =>
+      'Das Schiff schrumpft 15 s lang auf 70%. Es wächst zurück, sobald Platz ist.';
+
+  @override
+  String get salvageQuipChrono =>
+      'Chronofeld. Alles wird langsamer. Lass dir Zeit.';
+
+  @override
+  String get salvageBlurbChrono => 'Die Höhle läuft 6 s lang mit 60% Tempo.';
+
+  @override
+  String get salvageQuipAntiGrav => 'Antigrav-Blase. Leicht wie eine Feder.';
+
+  @override
+  String get salvageBlurbAntiGrav =>
+      'Halbe Schwerkraft auf Schiff und Kapsel für 10 s.';
+
+  @override
+  String salvageQuipLucky(int coins) {
+    return 'Wertsachen! Bring sie heim: +$coins Münzen bei Lieferung.';
+  }
+
+  @override
+  String salvageBlurbLucky(int coins) {
+    return '+$coins Münzen, ausgezahlt bei Lieferung.';
+  }
+
+  @override
+  String get salvageQuipAmmoCache =>
+      'Munition da drin. Schau auf deinen FEUER-Knopf.';
+
+  @override
+  String get salvageBlurbAmmoCache =>
+      'Munition für eine zufällige Waffe, nur für diesen Flug.';
+
+  @override
+  String get salvageQuipSwarmSting =>
+      'Das war ein Nest. Du schwillst an. Dreh dich, um sie abzuschütteln!';
+
+  @override
+  String get salvageBlurbSwarmSting =>
+      'Eine Biene sticht den Rumpf: Er schwillt 10 s lang an. Drehen schüttelt sie ab.';
+
+  @override
+  String get salvageQuipFuelLeak =>
+      'Sprengfalle! Du verlierst Sprit. Setz auf, um das Leck zu flicken.';
+
+  @override
+  String get salvageBlurbFuelLeak =>
+      'Doppelter Spritverbrauch für 8 s. Ein Aufsetzen flickt das Leck.';
+
+  @override
+  String get salvageQuipSporeTrip =>
+      'Das waren Sporen. Gleich wird alles… wackelig. Trau deinen Anzeigen.';
+
+  @override
+  String get salvageBlurbSporeTrip =>
+      'Fremde Sporen: Die Höhle wabert und flimmert 8 s lang.';
+
+  @override
+  String get salvageQuipCrossedWires =>
+      'Kurzschluss! Links ist rechts und rechts ist links. Ganz ruhig.';
+
+  @override
+  String get salvageBlurbCrossedWires =>
+      'Die Lenkung ist 5 s lang vertauscht (nie nahe am Landefeld).';
+
+  @override
+  String get salvageQuipSputter => 'Dreckiger Sprit. Das Triebwerk hustet.';
+
+  @override
+  String get salvageBlurbSputter =>
+      'Das Triebwerk setzt 6 s lang jede Sekunde kurz aus.';
+
+  @override
+  String get salvageQuipBlackout =>
+      'Licht aus! Nur noch der Scheinwerfer. Nutz die Minikarte.';
+
+  @override
+  String get salvageBlurbBlackout =>
+      '8 s lang leuchtet nur der Scheinwerfer die Höhle aus.';
+
+  @override
+  String get salvageQuipHiccups =>
+      'Der Kreisel hat Schluckauf. Festhalten… hicks!';
+
+  @override
+  String get salvageBlurbHiccups =>
+      'Der Kreisel wirft 6 s lang die Nase herum.';
+
+  @override
+  String get salvageQuipHeavyHeart =>
+      'Da ist was in die Kapsel gekrochen. Sie ist jetzt schwerer.';
+
+  @override
+  String get salvageBlurbHeavyHeart =>
+      'Die geschleppte Kapsel wiegt 10 s lang 40% mehr.';
+
+  @override
+  String get salvageQuipFlareBeacon =>
+      'Eine Leuchtfackel klebt am Rumpf. Jedes Geschütz weiß, wo du bist!';
+
+  @override
+  String get salvageBlurbFlareBeacon =>
+      'Türme laden 6 s lang 50% schneller nach.';
+
+  @override
+  String get seasonBlurbMidwinterAirlift =>
+      'Mehr Rätselbehälter, mehr Segen, Glücksfunde zahlen doppelt.';
+
+  @override
+  String get seasonLineMidwinterAirlift =>
+      'Midwinter Airlift läuft. Mehr Rätselbehälter da draußen, und Glücksfunde zahlen doppelt.';
+
+  @override
+  String get seasonBlurbRelicStorm =>
+      'Relikte spielen verrückt: mehr Behälter, mehr Flüche, doppelter Biss-Lohn.';
+
+  @override
+  String get seasonLineRelicStorm =>
+      'Die Höhlen brummen heftig. Die Relikte wachen falsch auf. Bring einen Fluch heim: Biss zahlt doppelt.';
+
+  @override
+  String get achDescFirstHaul => 'Schließe deine erste Mission ab.';
+
+  @override
+  String get achDescFuelMiser =>
+      'Schließe eine Mission mit mindestens 85% Sprit im Tank ab.';
+
+  @override
+  String get achDescSpeedHauler =>
+      'Schließe eine Mission in unter 30 Sekunden ab.';
+
+  @override
+  String get achDescNoScratch => 'Schaff 5 Missionen in Folge ohne Neustart.';
+
+  @override
+  String get achDescPerfectPilot => 'Hol 3 Sterne in jeder Mission.';
+
+  @override
+  String get achDescLevel10 => 'Erreiche Mission 10.';
+
+  @override
+  String get achDescLevel20 => 'Schließe jede Mission ab.';
+
+  @override
+  String get achDescDailyPilot => 'Schaff einen Tageseinsatz.';
+
+  @override
+  String get achDescCargoSwinger =>
+      'Häng die Fracht an und schwing sie vor der Landung um 360°.';
+
+  @override
+  String get achDescRankCommercial =>
+      'Erwirb deine Lizenz als Commercial Pilot.';
+
+  @override
+  String get achDescRankCaptain => 'Werde Captain.';
+
+  @override
+  String get achDescRankChief => 'Erreiche die Spitze der Pilotenkarriere.';
+
+  @override
+  String get achDescFullManifest => 'Erledige alle Hilfsgesuche eines Tages.';
+
+  @override
+  String get achDescWeekOnDuty => 'Schaff den Tageseinsatz 7 Tage in Folge.';
+
+  @override
+  String get achDescCenturyHauler => 'Liefere 100 Frachten.';
+
+  @override
+  String get achDescFleetQualified =>
+      'Besitze eine Musterberechtigung für jedes Schiff.';
+
+  @override
+  String get achDescOffType =>
+      'Hol 3 Sterne in einer Mission mit einem fremden Schiff.';
+
+  @override
+  String get achDescStormRider => 'Hol 3 Sterne in einer Mission mit Wind.';
+
+  @override
+  String get achDescOrbitalMechanic =>
+      'Hol 3 Sterne in einer Mission mit Schwerkraftbrunnen.';
+
+  @override
+  String get achDescHeavyLifter => 'Liefere Fracht bei 1,5 g oder mehr.';
+
+  @override
+  String get achDescTestPilot => 'Schaff einen Tageseinsatz mit Test Flight.';
+
+  @override
+  String get achDescWeaponsHot => 'Zerstöre deinen ersten Verteidigungsturm.';
+
+  @override
+  String get achDescMeltdownEscape =>
+      'Zerstöre einen Reaktorkern und liefere, bevor er hochgeht.';
+
+  @override
+  String get achDescHoldFire =>
+      'Liefere in einer verteidigten Mission mit bewaffnetem Schiff, ohne einen Schuss abzugeben.';
+
+  @override
+  String get achDescHotRefuel => 'Sammle im Flug 10 Treibstoffkanister.';
+
+  @override
+  String get achDescOpenedTheBox => 'Öffne deinen ersten Rätselbehälter.';
+
+  @override
+  String get achDescGambler => 'Öffne 50 Rätselbehälter.';
+
+  @override
+  String get achDescGhostProtocol =>
+      'Flieg unter einem Stealth Field durch das Visier eines Turms.';
+
+  @override
+  String get achDescBeeLieveIt =>
+      'Liefere, solange du vom Swarm Sting noch geschwollen bist.';
+
+  @override
+  String get achDescBadTrip => 'Liefere während eines Spore Trip.';
+
+  @override
+  String get achDescShakeItOff =>
+      'Schüttel die Biene eines Swarm Sting ab, bevor er nachlässt.';
+
+  @override
+  String get achDescClover => 'Öffne drei Segen in Folge.';
+
+  @override
+  String get achDescSalvageCollector =>
+      'Finde jeden Bergegut-Effekt (siehe Pilotenlogbuch).';
+
+  @override
+  String get achDescFlawlessWorld =>
+      'Flieg alle Missionen einer Welt makellos: 3 Sterne und kein einziger Kratzer.';
+
+  @override
+  String get rankPerkStudent => 'Willkommen an Bord';
+
+  @override
+  String get rankPerkPrivate => 'Silberne Schwingen';
+
+  @override
+  String get rankPerkCommercial => '+5% Münzen · Hilfsgesuche';
+
+  @override
+  String get rankPerkSecondOfficer => 'Schleppausrüstung Long Line';
+
+  @override
+  String get rankPerkFirstOfficer => '+10% Münzen · Lackierung Carbon';
+
+  @override
+  String get rankPerkSeniorFirstOfficer => 'Flamme Afterburner';
+
+  @override
+  String get rankPerkCaptain => '+15% Münzen · Lackierung Captain\'s Gold Trim';
+
+  @override
+  String get rankPerkSeniorCaptain => 'Kommandostern';
+
+  @override
+  String get rankPerkTrainingCaptain => 'Ausbilder-Lorbeeren';
+
+  @override
+  String get rankPerkChiefPilot => '+20% Münzen · Flamme Aurora';
+
+  @override
+  String get looksEarnHowDispatchAce =>
+      'Werde Top 10 auf einer Tageseinsatz-Bestenliste';
+
+  @override
+  String garageEarnOnlyLocked(String item, String how) {
+    return '$item kann man nicht kaufen. So verdienst du es: $how.';
+  }
+
+  @override
+  String shareResult(String time, int fuel) {
+    return '$time · $fuel% Sprit übrig';
+  }
+
+  @override
+  String shareDailyText(String tier, String result, String extra, String url) {
+    return 'Heutiger Narrow-Haul-Tageseinsatz ($tier-Piloten): geliefert in $result.$extra Schaffst du das besser? $url';
+  }
+
+  @override
+  String shareDelivered(
+    String mission,
+    String world,
+    String result,
+    String extra,
+    String url,
+  ) {
+    return 'Geliefert durch „$mission“ ($world) in Narrow Haul: $result.$extra $url';
+  }
+
+  @override
+  String shareHauled(
+    String cargo,
+    String mission,
+    String world,
+    String result,
+    String extra,
+    String url,
+  ) {
+    return 'Fracht: $cargo, durch „$mission“ ($world) in Narrow Haul: $result.$extra $url';
+  }
+
+  @override
+  String shareCardDailyHeader(String tier) {
+    return 'Tageseinsatz · $tier-Piloten';
+  }
+
+  @override
+  String get shareCardTime => 'ZEIT';
+
+  @override
+  String get shareCardFuelLeft => 'SPRIT ÜBRIG';
+
+  @override
+  String get shareCardTagline => 'Schaffst du das besser?';
+
+  @override
+  String get shareCardStart => 'START';
 }

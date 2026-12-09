@@ -13,6 +13,7 @@ import 'package:narrow_haul/game/level/cave/geom.dart';
 import 'package:narrow_haul/game/level/level_data.dart';
 import 'package:narrow_haul/game/level/theme_spec.dart';
 import 'package:narrow_haul/game/route/flight_route.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/fonts.dart';
 import 'package:narrow_haul/ui/kit/shapes.dart';
 import 'package:narrow_haul/ui/kit/tokens.dart';
@@ -194,8 +195,14 @@ class ShareCardLayout {
 
 /// Lays out the card: texts, and a fit of the route (plus spawn, pods and
 /// pads, padded) into [kShareMapRect], grown to the plate's aspect and kept
-/// inside the world where it can be.
-ShareCardLayout layoutShareCard(ShareCardInfo info, ShareCardScene scene) {
+/// inside the world where it can be. Labels are in [strings]' language
+/// (English by default).
+ShareCardLayout layoutShareCard(
+  ShareCardInfo info,
+  ShareCardScene scene, {
+  AppLocalizations? strings,
+}) {
+  final s = strings ?? kEnglishStrings;
   final daily = info.dailyTier != null;
   final title = info.mission.toUpperCase();
   final titleSize = title.length <= 12
@@ -254,27 +261,29 @@ ShareCardLayout layoutShareCard(ShareCardInfo info, ShareCardScene scene) {
   final multi = scene.isExpedition;
   return ShareCardLayout(
     header: daily
-        ? 'DAILY DISPATCH · ${info.dailyTier!.toUpperCase()} PILOTS'
+        ? s.shareCardDailyHeader(info.dailyTier!).toUpperCase()
         : info.world.toUpperCase(),
     title: title,
     titleSize: titleSize,
     stars: info.stars.clamp(0, 3),
-    stats: [('TIME', info.time), ('FUEL LEFT', '${info.fuelPct}%')],
+    stats: [(s.shareCardTime, info.time), (s.shareCardFuelLeft, '${info.fuelPct}%')],
     badge: info.badge,
-    tagline: daily ? 'Can you beat it?' : null,
+    tagline: daily ? s.shareCardTagline : null,
     footer: kShareCardFooter,
     scale: scale,
     origin: origin,
-    spawn: (at: at(scene.spawn), label: 'START'),
+    spawn: (at: at(scene.spawn), label: s.shareCardStart),
     pods: [
       for (final (i, p) in scene.pods.indexed)
-        (at: at(p), label: multi ? 'POD ${i + 1}' : 'POD'),
+        (at: at(p), label: multi ? '${s.markerPod} ${i + 1}' : s.markerPod),
     ],
     pads: [
       for (final (i, r) in scene.pads.indexed)
         (
           at: at(Pt(r.center.dx, r.bottom)),
-          label: multi ? 'PAD ${String.fromCharCode(65 + i)}' : 'PAD',
+          label: multi
+              ? '${s.markerPad} ${String.fromCharCode(65 + i)}'
+              : s.markerPad,
         ),
     ],
   );
@@ -297,8 +306,9 @@ Future<Uint8List> renderShareCard(
   ShareCardInfo info,
   ShareCardScene scene, {
   ui.Image? ship,
+  AppLocalizations? strings,
 }) async {
-  final layout = layoutShareCard(info, scene);
+  final layout = layoutShareCard(info, scene, strings: strings);
   final rec = ui.PictureRecorder();
   final canvas = Canvas(rec, const Rect.fromLTWH(0, 0, kShareCardW, kShareCardH));
   _paintCard(canvas, layout, scene, ship);

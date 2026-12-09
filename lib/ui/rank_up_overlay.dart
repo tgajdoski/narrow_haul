@@ -10,6 +10,7 @@ import 'package:narrow_haul/game/services/rank_service.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/career_widgets.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
+import 'package:narrow_haul/l10n/data_labels.dart';
 
 /// 'rankUp' overlay, pushed over the results when a run crossed a rank.
 class RankUpOverlay extends StatefulWidget {
@@ -166,7 +167,7 @@ class _RankUpOverlayState extends State<RankUpOverlay>
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    rank.perk,
+                    rankPerk(s, rank),
                     style: const TextStyle(color: Colors.white70, fontSize: 13),
                   ),
                   if (rankUpBonus(rank) > 0) ...[

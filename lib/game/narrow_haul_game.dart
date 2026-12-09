@@ -58,6 +58,7 @@ import 'package:narrow_haul/game/route/crash_streak.dart';
 import 'package:narrow_haul/game/route/flight_route.dart';
 import 'package:narrow_haul/game/route/route_repository.dart';
 import 'package:narrow_haul/game/salvage/salvage.dart';
+import 'package:narrow_haul/l10n/data_labels.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/l10n/tuning_labels.dart';
 import 'package:narrow_haul/game/salvage/seasons.dart';

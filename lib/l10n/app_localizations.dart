@@ -9,6 +9,8 @@ import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
 import 'app_localizations_pt.dart';
 
 // ignore_for_file: type=lint
@@ -101,6 +103,8 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('es'),
     Locale('fr'),
+    Locale('ja'),
+    Locale('ko'),
     Locale('pt'),
     Locale('pt', 'BR'),
   ];
@@ -2595,7 +2599,7 @@ abstract class AppLocalizations {
   /// **'Stars: ★ deliver, ★★ save fuel, ★★★ save more and beat the clock. Your target is under the fuel bar.'**
   String get commsStarRules;
 
-  /// Radio line from dispatch (OPS) on a ship's first flight. {ship} is the ship's name and {blurb} one English sentence about how it handles (both stay English).
+  /// Radio line from dispatch (OPS) on a ship's first flight. {ship} is the ship's name (stays English) and {blurb} its translated blurb (shipBlurb…).
   ///
   /// In en, this message translates to:
   /// **'You\'re flying the {ship}. {blurb}'**
@@ -3069,7 +3073,7 @@ abstract class AppLocalizations {
   /// **'Test Flight'**
   String get dailyTestFlight;
 
-  /// Test Flight daily description; {ship} is a ship name (stays English). The ship's blurb follows.
+  /// Test Flight daily description; {ship} is a ship name (stays English). The ship's translated blurb (shipBlurb…) follows.
   ///
   /// In en, this message translates to:
   /// **'Fly the {ship} today.'**
@@ -3086,6 +3090,733 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Three mystery caches. Boon or curse: 50/50.'**
   String get dailySalvageChaosDesc;
+
+  /// Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Kestrel (baseline ship) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard hauler. Balanced and forgiving.'**
+  String get shipBlurbKestrel;
+
+  /// Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Hopper (light ship) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Light scout. Quick turns, small tank.'**
+  String get shipBlurbHopper;
+
+  /// Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Mule (heavy lifter) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy lifter. Big engine and tank, slow to turn.'**
+  String get shipBlurbMule;
+
+  /// Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Skate (levels itself when the controls are released) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Stabilised. Rights itself when you let go.'**
+  String get shipBlurbSkate;
+
+  /// Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Vector (hover assist cancels gravity while thrusting) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly-by-wire. Cancels gravity while thrusting.'**
+  String get shipBlurbVector;
+
+  /// Ship blurb (Garage, briefing, OPS radio intro): one or two short sentences on how the Talon (armed: nose cannon) handles. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Armed escort. Nose cannon, shots cost fuel.'**
+  String get shipBlurbTalon;
+
+  /// Garage blurb of the stock tow cable "Steel Winch Cable" (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Rigid and predictable. The baseline.'**
+  String get gearBlurbRopeCable;
+
+  /// Garage blurb of the "Tow Chain" (damps the pod's swing, heavier pod) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy links calm the swing, but add weight to the load.'**
+  String get gearBlurbRopeChain;
+
+  /// Garage blurb of the "Long Line" tow (longer reach, a little stretch) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Grabs a little further and gives on hard stops; swings wider.'**
+  String get gearBlurbRopeBraided;
+
+  /// Garage blurb of the "Magnetic Grapple" (catches the pod from a hover, springy) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Grabs the pod from a hover. Springy: it bounces on stops.'**
+  String get gearBlurbRopeEnergy;
+
+  /// Garage blurb of the "Shock Cord" (very elastic tow) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Very elastic: soaks up bumps, slingshots the pod. Imprecise.'**
+  String get gearBlurbRopeNeon;
+
+  /// Garage blurb of the "Tractor Beam" (tows with a beam, costs fuel) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks on from range, no line. Burns fuel; rock breaks the beam.'**
+  String get gearBlurbRopeTractor;
+
+  /// Garage blurb of the stock handling kit "Standard Fit" (no kit fitted) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'The ship as delivered.'**
+  String get gearBlurbKitNone;
+
+  /// Garage blurb of the "Gyro Stabiliser" kit (keep the numbers as they are) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Rights the ship when you let go. Burns 6% more fuel.'**
+  String get gearBlurbKitGyro;
+
+  /// Garage blurb of the "Vernier Thrusters" kit (keep the numbers as they are) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns 25% faster. Tank 10% smaller.'**
+  String get gearBlurbKitVerniers;
+
+  /// Garage blurb of the "Inertial Dampers" kit (keep the numbers as they are) (one line under its name). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Drift dies away: easy stops and hovers. Slower, 8% more fuel.'**
+  String get gearBlurbKitDampers;
+
+  /// Armory blurb of the Talon's built-in cannon ("Autocannon"). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'The Talon\'s nose gun. Each round costs fuel; it knocks out turrets and shoots down their shells, but bounces off rock and machinery.'**
+  String get weaponBlurbCannon;
+
+  /// Armory blurb of the "Demolition Charge" (a blast around the ship). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'A shockwave around the ship: wrecks every obstacle and turret in reach, swats incoming fire and blows a hole in the rock. Your hull is shielded; the pod gets shoved.'**
+  String get weaponBlurbDemoCharge;
+
+  /// Armory blurb of the "Gravity Bomb" (dropped, falls under local gravity; wells = gravity wells). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Released from the belly and left to fall: it follows the local pull (wind and wells bend it) and bursts on contact.'**
+  String get weaponBlurbGravityBomb;
+
+  /// Armory blurb of the "Mining Laser" (held beam). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to cut. A short beam from the nose that tunnels through rock, slices machinery and burns shells that cross it. Ammo is seconds of beam.'**
+  String get weaponBlurbMiningLaser;
+
+  /// Armory blurb of the "Seeker Missile" (homing). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks on to the nearest turret, reactor or obstacle in sight and steers itself there.'**
+  String get weaponBlurbSeeker;
+
+  /// Armory blurb of the "Flak Burst" (five pellets in a fan; limpet guns = small wall-mounted turrets). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Five pellets in a fan. Short work of pendulums and limpet guns, no use against rock.'**
+  String get weaponBlurbFlak;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Overshield boon. Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Overshield up. It takes one hit for you.'**
+  String get salvageQuipOvershield;
+
+  /// Pilot Logbook relic catalogue: what the Overshield boon does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'The next crash or shell within 10 s just bounces off.'**
+  String get salvageBlurbOvershield;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Top-off boon (refuel). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Spare fuel in that one. Tank topped off.'**
+  String get salvageQuipTopOff;
+
+  /// Pilot Logbook relic catalogue: what the Top-off boon (refuel) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'A third of a tank, on the spot.'**
+  String get salvageBlurbTopOff;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Afterburner boon (more thrust). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Afterburner kit. Extra push, same fuel.'**
+  String get salvageQuipAfterburner;
+
+  /// Pilot Logbook relic catalogue: what the Afterburner boon (more thrust) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'40% more thrust for 8 s, no extra fuel.'**
+  String get salvageBlurbAfterburner;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Fuel Saver boon (no fuel burn). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel saver online. Burn all you like.'**
+  String get salvageQuipFuelSaver;
+
+  /// Pilot Logbook relic catalogue: what the Fuel Saver boon (no fuel burn) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'The engine burns nothing for 10 s.'**
+  String get salvageBlurbFuelSaver;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Stealth Field boon (turrets can't lock on). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth field. The guns can\'t see you.'**
+  String get salvageQuipStealth;
+
+  /// Pilot Logbook relic catalogue: what the Stealth Field boon (turrets can't lock on) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Turrets can\'t lock on for 8 s.'**
+  String get salvageBlurbStealth;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Compactor boon (the ship shrinks). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Compactor! You\'re pocket-sized. Squeeze through while it lasts.'**
+  String get salvageQuipCompactor;
+
+  /// Pilot Logbook relic catalogue: what the Compactor boon (the ship shrinks) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'The ship shrinks to 70% for 15 s. It grows back when there\'s room.'**
+  String get salvageBlurbCompactor;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Chrono boon (slow motion). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Chrono field. Everything slows down. Take your time.'**
+  String get salvageQuipChrono;
+
+  /// Pilot Logbook relic catalogue: what the Chrono boon (slow motion) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'The cave runs at 60% speed for 6 s.'**
+  String get salvageBlurbChrono;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Anti-grav boon (half gravity). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Anti-grav bubble. Light as a feather.'**
+  String get salvageQuipAntiGrav;
+
+  /// Pilot Logbook relic catalogue: what the Anti-grav boon (half gravity) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Half the pull on ship and pod for 10 s.'**
+  String get salvageBlurbAntiGrav;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Lucky Salvage boon (bonus coins on delivery; {coins} is the amount). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Valuables! Bring them home: +{coins} coins on delivery.'**
+  String salvageQuipLucky(int coins);
+
+  /// Pilot Logbook relic catalogue: what the Lucky Salvage boon (bonus coins on delivery; {coins} is the amount) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} coins, paid if you deliver.'**
+  String salvageBlurbLucky(int coins);
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Ammo Cache boon (FIRE = the fire button's label, hudFire). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordnance in there. Check your FIRE button.'**
+  String get salvageQuipAmmoCache;
+
+  /// Pilot Logbook relic catalogue: what the Ammo Cache boon (FIRE = the fire button's label, hudFire) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'A random weapon\'s ammo for this flight.'**
+  String get salvageBlurbAmmoCache;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Swarm Sting curse (a bee makes the hull swell; spinning shakes it off). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'That was a hive. You\'re swelling up. Spin to shake it off!'**
+  String get salvageQuipSwarmSting;
+
+  /// Pilot Logbook relic catalogue: what the Swarm Sting curse (a bee makes the hull swell; spinning shakes it off) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'A bee stings the hull: it swells for 10 s. Spinning shakes it off.'**
+  String get salvageBlurbSwarmSting;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Fuel Leak curse (double fuel burn until a touchdown). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Booby trap! You\'re leaking fuel. Set down to patch it.'**
+  String get salvageQuipFuelLeak;
+
+  /// Pilot Logbook relic catalogue: what the Fuel Leak curse (double fuel burn until a touchdown) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Double fuel burn for 8 s. A touchdown patches it.'**
+  String get salvageBlurbFuelLeak;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Spore Trip curse (the screen wobbles). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Those were spores. Things may look… wobbly. Trust your gauges.'**
+  String get salvageQuipSporeTrip;
+
+  /// Pilot Logbook relic catalogue: what the Spore Trip curse (the screen wobbles) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Alien spores: the cave wobbles and shimmers for 8 s.'**
+  String get salvageBlurbSporeTrip;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Crossed Wires curse (steering swaps sides). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Short circuit! Left is right and right is left. Easy now.'**
+  String get salvageQuipCrossedWires;
+
+  /// Pilot Logbook relic catalogue: what the Crossed Wires curse (steering swaps sides) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Steering swaps sides for 5 s (never near the pad).'**
+  String get salvageBlurbCrossedWires;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Sputter curse (the engine cuts out briefly). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Dirty fuel. The engine\'s coughing.'**
+  String get salvageQuipSputter;
+
+  /// Pilot Logbook relic catalogue: what the Sputter curse (the engine cuts out briefly) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'The engine cuts out for a blink every second, for 6 s.'**
+  String get salvageBlurbSputter;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Blackout curse (only a headlamp lights the cave). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Lights out! Headlamp only. Use the minimap.'**
+  String get salvageQuipBlackout;
+
+  /// Pilot Logbook relic catalogue: what the Blackout curse (only a headlamp lights the cave) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the headlamp lights the cave for 8 s.'**
+  String get salvageBlurbBlackout;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Hiccups curse (the gyro kicks the nose around). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Gyro hiccups. Hold on… hic!'**
+  String get salvageQuipHiccups;
+
+  /// Pilot Logbook relic catalogue: what the Hiccups curse (the gyro kicks the nose around) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'The gyro kicks the nose about for 6 s.'**
+  String get salvageBlurbHiccups;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Heavy Heart curse (the towed pod gets heavier). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Something crawled into the pod. It\'s heavier now.'**
+  String get salvageQuipHeavyHeart;
+
+  /// Pilot Logbook relic catalogue: what the Heavy Heart curse (the towed pod gets heavier) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'The towed pod weighs 40% more for 10 s.'**
+  String get salvageBlurbHeavyHeart;
+
+  /// Radio line (comms HUD) when a mystery salvage cache turns out to be the Flare Beacon curse (turrets reload faster). Keep it short (it is read in flight). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'A flare\'s stuck to your hull. Every gun knows where you are!'**
+  String get salvageQuipFlareBeacon;
+
+  /// Pilot Logbook relic catalogue: what the Flare Beacon curse (turrets reload faster) does. Keep the numbers. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Turrets reload 50% faster for 6 s.'**
+  String get salvageBlurbFlareBeacon;
+
+  /// Hangar chip tooltip for the "Midwinter Airlift" salvage season (December event: more mystery caches, kinder ones, Lucky Salvage pays double). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'More relic caches, more boons, lucky finds pay double.'**
+  String get seasonBlurbMidwinterAirlift;
+
+  /// Radio line (OPS) once a session during the "Midwinter Airlift" salvage season. At most ~110 characters. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Midwinter Airlift is on. More relic caches out there, and lucky finds pay double.'**
+  String get seasonLineMidwinterAirlift;
+
+  /// Hangar chip tooltip for the "Relic Storm" salvage season (late October: more caches, more curses, Grit pay doubled; Grit as in xpGrit). Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Relics misbehave: more caches, more curses, double Grit pay.'**
+  String get seasonBlurbRelicStorm;
+
+  /// Radio line (GROVE, a xenobiologist) once a session during the "Relic Storm" salvage season. At most ~110 characters. Grit as in xpGrit.
+  ///
+  /// In en, this message translates to:
+  /// **'The caves are humming hard. Relics are waking up wrong. Fly a curse home: grit pays double.'**
+  String get seasonLineRelicStorm;
+
+  /// Achievement description (Awards screen) for "First Haul". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your first mission.'**
+  String get achDescFirstHaul;
+
+  /// Achievement description (Awards screen) for "Fuel Miser". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a level with 85% or more fuel remaining.'**
+  String get achDescFuelMiser;
+
+  /// Achievement description (Awards screen) for "Speed Hauler". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete any level in under 30 seconds.'**
+  String get achDescSpeedHauler;
+
+  /// Achievement description (Awards screen) for "No Scratch". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 5 levels in a row without retrying.'**
+  String get achDescNoScratch;
+
+  /// Achievement description (Awards screen) for "Perfect Pilot". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn 3 stars on every level.'**
+  String get achDescPerfectPilot;
+
+  /// Achievement description (Awards screen) for "Mission 10". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach Mission 10.'**
+  String get achDescLevel10;
+
+  /// Achievement description (Awards screen) for "every mission". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete every mission.'**
+  String get achDescLevel20;
+
+  /// Achievement description (Awards screen) for "Daily Pilot". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a daily challenge.'**
+  String get achDescDailyPilot;
+
+  /// Achievement description (Awards screen) for "Cargo Swinger". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach rope and swing cargo 360° before landing.'**
+  String get achDescCargoSwinger;
+
+  /// Achievement description (Awards screen) for "Commercial Pilot rank". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn your Commercial Pilot licence.'**
+  String get achDescRankCommercial;
+
+  /// Achievement description (Awards screen) for "Captain rank". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Make Captain.'**
+  String get achDescRankCaptain;
+
+  /// Achievement description (Awards screen) for "top rank". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the top of the pilot career.'**
+  String get achDescRankChief;
+
+  /// Achievement description (Awards screen) for "Full Manifest (contracts = relief requests, menuReliefRequests)". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete all of a day\'s contracts.'**
+  String get achDescFullManifest;
+
+  /// Achievement description (Awards screen) for "Week on Duty". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the daily challenge 7 days in a row.'**
+  String get achDescWeekOnDuty;
+
+  /// Achievement description (Awards screen) for "Century Hauler". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver 100 cargos.'**
+  String get achDescCenturyHauler;
+
+  /// Achievement description (Awards screen) for "Fleet Qualified". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold a type rating for every ship.'**
+  String get achDescFleetQualified;
+
+  /// Achievement description (Awards screen) for "Off Type". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn 3 stars on a mission in a ship other than its own.'**
+  String get achDescOffType;
+
+  /// Achievement description (Awards screen) for "Storm Rider". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn 3 stars on a mission with wind.'**
+  String get achDescStormRider;
+
+  /// Achievement description (Awards screen) for "Orbital Mechanic". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn 3 stars on a mission with a gravity well.'**
+  String get achDescOrbitalMechanic;
+
+  /// Achievement description (Awards screen) for "Heavy Lifter". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver cargo at 1.5 g or more.'**
+  String get achDescHeavyLifter;
+
+  /// Achievement description (Awards screen) for "Test Pilot ("Test Flight" is the daily modifier's name, dailyTestFlight)". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a Test Flight daily challenge.'**
+  String get achDescTestPilot;
+
+  /// Achievement description (Awards screen) for "Weapons Hot". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Destroy your first defence turret.'**
+  String get achDescWeaponsHot;
+
+  /// Achievement description (Awards screen) for "Meltdown Escape". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Destroy a reactor core and deliver before it blows.'**
+  String get achDescMeltdownEscape;
+
+  /// Achievement description (Awards screen) for "Hold Fire". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver on a defended mission in an armed ship without firing a shot.'**
+  String get achDescHoldFire;
+
+  /// Achievement description (Awards screen) for "Hot Refuel". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect 10 fuel canisters in flight.'**
+  String get achDescHotRefuel;
+
+  /// Achievement description (Awards screen) for "Opened the Box". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your first mystery salvage cache.'**
+  String get achDescOpenedTheBox;
+
+  /// Achievement description (Awards screen) for "Gambler". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Open 50 mystery salvage caches.'**
+  String get achDescGambler;
+
+  /// Achievement description (Awards screen) for "Ghost Protocol". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly through a turret\'s sights under a Stealth Field.'**
+  String get achDescGhostProtocol;
+
+  /// Achievement description (Awards screen) for "Bee-lieve It". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver while still swollen from a Swarm Sting.'**
+  String get achDescBeeLieveIt;
+
+  /// Achievement description (Awards screen) for "Bad Trip, Good Landing". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver during a Spore Trip.'**
+  String get achDescBadTrip;
+
+  /// Achievement description (Awards screen) for "Shake It Off". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin a Swarm Sting\'s bee off before it wears off.'**
+  String get achDescShakeItOff;
+
+  /// Achievement description (Awards screen) for "Four-Leaf Clover (boon as in hudSalvageBoon)". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Open three boons in a row.'**
+  String get achDescClover;
+
+  /// Achievement description (Awards screen) for "Salvage Collector (Logbook = logbookTitle)". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Find every mystery salvage effect (see the Logbook).'**
+  String get achDescSalvageCollector;
+
+  /// Achievement description (Awards screen) for "Flawless World". The title stays English. Names (ships, gear, weapons, salvage effects, ranks) stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly every mission of one world flawless: 3 stars and not one scrape.'**
+  String get achDescFlawlessWorld;
+
+  /// Rank perk (rank-up card, logbook) for the first (Student Pilot) rank. Keep any Garage item name in English, exactly: none.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome aboard'**
+  String get rankPerkStudent;
+
+  /// Rank perk (rank-up card, logbook) for the Private Pilot (new insignia: silver wings) rank. Keep any Garage item name in English, exactly: none.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver wings'**
+  String get rankPerkPrivate;
+
+  /// Rank perk (rank-up card, logbook) for the Commercial Pilot (more coins from payouts; daily contracts = menuReliefRequests) rank. Keep any Garage item name in English, exactly: none.
+  ///
+  /// In en, this message translates to:
+  /// **'+5% currency · Daily contracts'**
+  String get rankPerkCommercial;
+
+  /// Rank perk (rank-up card, logbook) for the Second Officer rank. Keep any Garage item name in English, exactly: "Long Line" (tow gear).
+  ///
+  /// In en, this message translates to:
+  /// **'Long Line tow gear'**
+  String get rankPerkSecondOfficer;
+
+  /// Rank perk (rank-up card, logbook) for the First Officer rank. Keep any Garage item name in English, exactly: "Carbon" (a livery).
+  ///
+  /// In en, this message translates to:
+  /// **'+10% currency · Carbon livery'**
+  String get rankPerkFirstOfficer;
+
+  /// Rank perk (rank-up card, logbook) for the Senior First Officer rank. Keep any Garage item name in English, exactly: "Afterburner" (a plume).
+  ///
+  /// In en, this message translates to:
+  /// **'Afterburner plume'**
+  String get rankPerkSeniorFirstOfficer;
+
+  /// Rank perk (rank-up card, logbook) for the Captain rank. Keep any Garage item name in English, exactly: "Captain's Gold Trim" (a livery).
+  ///
+  /// In en, this message translates to:
+  /// **'+15% currency · Captain\'s Gold Trim livery'**
+  String get rankPerkCaptain;
+
+  /// Rank perk (rank-up card, logbook) for the Senior Captain (new insignia: a command star) rank. Keep any Garage item name in English, exactly: none.
+  ///
+  /// In en, this message translates to:
+  /// **'Command star'**
+  String get rankPerkSeniorCaptain;
+
+  /// Rank perk (rank-up card, logbook) for the Training Captain (new insignia: instructor laurels) rank. Keep any Garage item name in English, exactly: none.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructor laurels'**
+  String get rankPerkTrainingCaptain;
+
+  /// Rank perk (rank-up card, logbook) for the Chief Pilot (top rank) rank. Keep any Garage item name in English, exactly: "Aurora" (a plume).
+  ///
+  /// In en, this message translates to:
+  /// **'+20% currency · Aurora plume'**
+  String get rankPerkChiefPilot;
+
+  /// How to earn the "Dispatch Ace" livery (never sold): finish in the top 10 of a Daily dispatch leaderboard. No final full stop (it is used inside garageEarnOnlyLocked).
+  ///
+  /// In en, this message translates to:
+  /// **'Finish top 10 on a Daily dispatch board'**
+  String get looksEarnHowDispatchAce;
+
+  /// Garage SnackBar when an earned-only item is tapped. {item} is its English name, {how} how to earn it (looksEarnHow…).
+  ///
+  /// In en, this message translates to:
+  /// **'{item} can\'t be bought: {how} to earn it.'**
+  String garageEarnOnlyLocked(String item, String how);
+
+  /// Share text: the run's result. {time} is formatted (e.g. 0:42.3), {fuel} the fuel left in percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {fuel}% fuel left'**
+  String shareResult(String time, int fuel);
+
+  /// Share text after a daily dispatch. {tier} is the dispatch tier (English, e.g. Line), {result} is shareResult (maybe with stars), {extra} is empty or " BADGE." (leading space), {url} the website. "Narrow Haul" is the game's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Narrow Haul dispatch ({tier} pilots): delivered in {result}.{extra} Can you beat it? {url}'**
+  String shareDailyText(String tier, String result, String extra, String url);
+
+  /// Share text after a career mission without a named cargo. {mission} and {world} are English names; {result}, {extra}, {url} as in shareDailyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered through \"{mission}\" ({world}) in Narrow Haul: {result}.{extra} {url}'**
+  String shareDelivered(
+    String mission,
+    String world,
+    String result,
+    String extra,
+    String url,
+  );
+
+  /// Share text after a career mission. {cargo} is the story cargo in English, lower case (e.g. "water filters"); the rest as in shareDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Hauled {cargo} through \"{mission}\" ({world}) in Narrow Haul: {result}.{extra} {url}'**
+  String shareHauled(
+    String cargo,
+    String mission,
+    String world,
+    String result,
+    String extra,
+    String url,
+  );
+
+  /// Share card header after a daily (drawn in capitals). {tier} is the dispatch tier (English). Daily dispatch as in hudDailyDispatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily dispatch · {tier} pilots'**
+  String shareCardDailyHeader(String tier);
+
+  /// Share card stat label: flight time. All caps, very short.
+  ///
+  /// In en, this message translates to:
+  /// **'TIME'**
+  String get shareCardTime;
+
+  /// Share card stat label: fuel left in the tank. All caps, short.
+  ///
+  /// In en, this message translates to:
+  /// **'FUEL LEFT'**
+  String get shareCardFuelLeft;
+
+  /// Share card tagline under a daily's result: a dare to friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Can you beat it?'**
+  String get shareCardTagline;
+
+  /// Share card map label where the flight started. All caps, very short.
+  ///
+  /// In en, this message translates to:
+  /// **'START'**
+  String get shareCardStart;
 }
 
 class _AppLocalizationsDelegate
@@ -3098,8 +3829,15 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['de', 'en', 'es', 'fr', 'pt'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'ja',
+    'ko',
+    'pt',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3128,6 +3866,10 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEs();
     case 'fr':
       return AppLocalizationsFr();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
     case 'pt':
       return AppLocalizationsPt();
   }

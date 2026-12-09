@@ -13,7 +13,8 @@ const kShareUrl = 'https://zafrk.com/narrow-haul/';
 
 /// What the pilot sends a friend after a delivery. A daily names the tier's
 /// shared board ("every Line pilot flies this one today"), so it reads as a
-/// challenge; a career run names the mission and what it carried.
+/// challenge; a career run names the mission and what it carried. In
+/// [strings]' language (English by default); the names stay English.
 String shareRunText({
   required String mission,
   required String world,
@@ -23,17 +24,19 @@ String shareRunText({
   String? cargo,
   String? badge,
   String? dailyTier,
+  AppLocalizations? strings,
 }) {
+  final s = strings ?? kEnglishStrings;
   final starText = stars > 0 ? '${'★' * stars}${'☆' * (3 - stars)} · ' : '';
-  final result = '$starText$time · $fuelPct% fuel left';
+  final result = '$starText${s.shareResult(time, fuelPct)}';
   final extra = badge == null ? '' : ' $badge.';
   if (dailyTier != null) {
-    return "Today's Narrow Haul dispatch ($dailyTier pilots): "
-        'delivered in $result.$extra Can you beat it? $kShareUrl';
+    return s.shareDailyText(dailyTier, result, extra, kShareUrl);
   }
-  final what = cargo == null ? 'Delivered' : 'Hauled ${cargo.toLowerCase()}';
-  return '$what through "$mission" ($world) in Narrow Haul: '
-      '$result.$extra $kShareUrl';
+  if (cargo == null) {
+    return s.shareDelivered(mission, world, result, extra, kShareUrl);
+  }
+  return s.shareHauled(cargo.toLowerCase(), mission, world, result, extra, kShareUrl);
 }
 
 /// How long the card may take before the share goes out as text only.

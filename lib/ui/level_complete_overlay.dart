@@ -147,8 +147,8 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   }
 
   /// One gold line for what this run beat: FLAWLESS (3★, no scrape), a new
-  /// best time with the seconds saved, else a new best fuel. The share
-  /// text passes [kEnglishStrings] (shared runs stay English).
+  /// best time with the seconds saved, else a new best fuel (the share
+  /// text and card use it too, in the UI language).
   String? _badge(RunReward? r, AppLocalizations s) {
     if (r == null) return null;
     final prev = r.previousBestTime;
@@ -512,10 +512,11 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
       time: formatFlightTime(game.lastLevelTimeSeconds),
       fuelPct: (game.lastLevelFuelFraction * 100).round(),
       cargo: game.isChallengeMode ? null : storyFor(def.saveId)?.cargo,
-      badge: _badge(game.lastRunReward, kEnglishStrings),
+      badge: _badge(game.lastRunReward, context.l10n),
       dailyTier: game.isChallengeMode
           ? NarrowHaulGame.dispatchTier().title
           : null,
+      strings: context.l10n,
     );
   }
 
@@ -525,13 +526,14 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
     final level = game.currentLevel;
     if (level == null) return null;
     final def = game.currentLevelDef;
+    final strings = context.l10n;
     final info = ShareCardInfo(
       mission: def.name,
       world: LevelRegistry.worldOf(game.levelIndex).$1.name,
       stars: game.lastLevelStars,
       time: formatFlightTime(game.lastLevelTimeSeconds),
       fuelPct: (game.lastLevelFuelFraction * 100).round(),
-      badge: _badge(game.lastRunReward, kEnglishStrings),
+      badge: _badge(game.lastRunReward, strings),
       dailyTier: game.isChallengeMode
           ? NarrowHaulGame.dispatchTier().title
           : null,
@@ -542,6 +544,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
       info,
       scene,
       ship: await loadShareShip(info.shipSprite),
+      strings: strings,
     );
   }
 

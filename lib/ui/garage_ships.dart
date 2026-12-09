@@ -11,6 +11,7 @@ import 'package:narrow_haul/ui/garage_stats.dart';
 import 'package:narrow_haul/ui/ship_showcase.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/ui/store_feedback.dart';
+import 'package:narrow_haul/l10n/data_labels.dart';
 
 /// A ship's defining trait in [l]'s language (mirrors `shipTrait` in
 /// `fleet.dart`, which stays English for tools and tests).
@@ -232,6 +233,15 @@ class _MissionShipRow extends StatelessWidget {
   }
 }
 
+/// The name of the world whose type rating earns [ship].
+String _earnedInWorld(ShipSpec ship) {
+  final id = kShipEarnedIn[ship.id];
+  for (final w in LevelRegistry.worlds) {
+    if (w.id == id) return w.name;
+  }
+  return id ?? '';
+}
+
 /// One ship in the Garage: trait, blurb, stat bars and how to get it.
 class ShipTile extends StatelessWidget {
   const ShipTile({
@@ -297,7 +307,7 @@ class ShipTile extends StatelessWidget {
               label: '$price',
               color: coins >= price ? SpaceColors.green : Colors.white38,
             ),
-          _small(l.shipsOrEarn('${kShipEarnedIn[ship.id]}'), Colors.white54),
+          _small(l.shipsOrEarn(_earnedInWorld(ship)), Colors.white54),
         ],
       );
     }
@@ -426,7 +436,7 @@ class ShipStatsView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            ship.blurb,
+            shipBlurb(l, ship),
             style: const TextStyle(color: Colors.white60, fontSize: 11),
           ),
           const SizedBox(height: 5),
@@ -495,7 +505,7 @@ class ShipOfferDialog extends StatelessWidget {
           ShipStatsView(ship: ship),
           const SizedBox(height: 8),
           Text(
-            l.shipsFreeRating('${kShipEarnedIn[ship.id]}'),
+            l.shipsFreeRating(_earnedInWorld(ship)),
             style: const TextStyle(color: Colors.white70, fontSize: 12),
           ),
           const SizedBox(height: 10),

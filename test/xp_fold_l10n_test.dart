@@ -7,7 +7,7 @@ import 'package:narrow_haul/ui/result_overlays.dart';
 /// Two or more achievement lines fold into one, in every language: the
 /// fold used to look for the English "Achievement: " prefix only.
 void main() {
-  for (final code in ['en', 'de', 'fr', 'es', 'pt']) {
+  for (final code in ['en', 'de', 'fr', 'es', 'pt', 'ja', 'ko']) {
     test('achievement lines fold in $code', () {
       final t = lookupAppLocalizations(Locale(code));
       final lines = XpSummary.foldXpLines([

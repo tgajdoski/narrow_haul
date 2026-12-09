@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import 'store_feedback.dart';
 import 'space_ui.dart';
 import 'rewarded_button.dart';
+import 'package:narrow_haul/l10n/data_labels.dart';
 
 /// Units a rewarded ad adds (laser: seconds).
 double rewardedAmmoUnits(WeaponSpec w) => w.continuous ? 5 : 1;
@@ -190,7 +191,7 @@ class _WeaponTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    weapon.blurb,
+                    weaponBlurb(l, weapon),
                     style: const TextStyle(color: Colors.white60, fontSize: 11),
                   ),
                   const SizedBox(height: 5),

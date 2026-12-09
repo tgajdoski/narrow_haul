@@ -99,14 +99,15 @@ const Map<String, int> kShipCoinPrice = {
   'talon': 1200,
 };
 
-/// The world whose type rating earns each ship, for "Earn: …" captions.
+/// The id of the world whose type rating earns each ship, for "Earn: …"
+/// captions (shown by the world's name, `WorldDef.name`).
 const Map<String, String> kShipEarnedIn = {
-  'kestrel': 'Training Grounds',
-  'hopper': 'Alien',
-  'mule': 'Mine',
-  'skate': 'Ice',
-  'vector': 'Orbit',
-  'talon': 'The Redoubt',
+  'kestrel': 'tutorial',
+  'hopper': 'alien',
+  'mule': 'mine',
+  'skate': 'ice',
+  'vector': 'orbit',
+  'talon': 'redoubt',
 };
 
 /// Ships in Garage order.

@@ -4,6 +4,7 @@ import 'package:narrow_haul/game/services/dispatch.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/ship/ship_spec.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
+import 'package:narrow_haul/l10n/data_labels.dart';
 
 /// Deterministic daily challenge generated from the current date.
 class DailyChallengeConfig {
@@ -43,13 +44,13 @@ class DailyChallengeConfig {
   /// is data: seeds and logs).
   String nameIn(AppLocalizations s) => localizedName(modifierName, s);
 
-  /// [modifierDesc] in [s]' language (a Test Flight keeps the ship's blurb
+  /// [modifierDesc] in [s]' language (a Test Flight keeps the ship's name
   /// in English).
   String descIn(AppLocalizations s) {
     if (modifierName == testFlightName) {
       if (shipId == null) return modifierDesc;
       final ship = shipById(shipId);
-      return '${s.dailyTestFlightDesc(ship.name)} ${ship.blurb}';
+      return '${s.dailyTestFlightDesc(ship.name)} ${shipBlurb(s, ship)}';
     }
     return switch (modifierName) {
       'Standard Run' => s.dailyStandardRunDesc,

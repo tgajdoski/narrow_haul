@@ -144,7 +144,7 @@ extension GameSalvage on NarrowHaulGame {
       CommsLine(
         id: 'salvage_${spec.id}_$_salvageOpenedThisRun',
         callsign: spec.callsign,
-        text: _flightSeason?.quipFor(spec) ?? spec.quip,
+        text: salvageRevealLine(strings, spec, season: _flightSeason),
       ),
       urgent: true,
     );

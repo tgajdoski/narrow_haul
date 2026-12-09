@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/ship/loadout.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
+import 'package:narrow_haul/l10n/data_labels.dart';
 
 /// Tow gear stats on a Garage tile: the trade-off line and four bars.
 class RopeStatsView extends StatelessWidget {
@@ -24,7 +25,7 @@ class RopeStatsView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            rope.blurb,
+            ropeBlurb(l, rope),
             style: const TextStyle(color: Colors.white60, fontSize: 11),
           ),
           const SizedBox(height: 5),
@@ -75,7 +76,7 @@ class KitStatsView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            kit.blurb,
+            kitBlurb(l, kit),
             style: const TextStyle(color: Colors.white60, fontSize: 11),
           ),
           const SizedBox(height: 5),

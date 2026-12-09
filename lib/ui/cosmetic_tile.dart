@@ -119,7 +119,7 @@ class CosmeticTile extends StatelessWidget {
           fontWeight: FontWeight.bold,
         ),
       );
-    } else if (item.earnHow case final how?) {
+    } else if (earnHow(l, item) case final how?) {
       status = Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         mainAxisSize: MainAxisSize.min,
