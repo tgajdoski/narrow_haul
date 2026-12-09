@@ -1,0 +1,78 @@
+{
+  "_comment": "Captions for the captioned store screenshots (tool/store/make_captioned.py). en headline <= 26 chars, subline <= 40. Facts follow listing_en.md; terms follow each listing_<lang>.md (world and ship names stay English).",
+  "languages": ["en", "de", "fr", "es", "pt-BR", "ja", "ko"],
+  "slides": [
+    {
+      "source": "01_alien_05",
+      "captions": {
+        "en": {"headline": "Tow cargo through caves", "subline": "Hook the pod, land both on the pad"},
+        "de": {"headline": "Fracht durch enge Höhlen", "subline": "Kapsel anhängen, beides sicher landen"},
+        "fr": {"headline": "Remorquez du fret en caverne", "subline": "Accrochez la capsule, posez les deux"},
+        "es": {"headline": "Remolca carga por cuevas", "subline": "Engancha la cápsula y aterriza ambas"},
+        "pt-BR": {"headline": "Reboque carga por cavernas", "subline": "Engate a cápsula e pouse os dois"},
+        "ja": {"headline": "貨物を吊るして洞窟を飛べ", "subline": "ポッドを引っかけ、両方をパッドへ"},
+        "ko": {"headline": "좁은 동굴로 화물을 끌고 날아라", "subline": "포드를 걸고 기체와 함께 착륙"}
+      }
+    },
+    {
+      "source": "02_mine_03",
+      "captions": {
+        "en": {"headline": "Real physics, real swing", "subline": "Feather the thrust, fight gravity"},
+        "de": {"headline": "Echte Physik, echtes Pendeln", "subline": "Schub dosieren, Schwerkraft bezwingen"},
+        "fr": {"headline": "Vraie physique, vrai balancier", "subline": "Dosez la poussée, défiez la gravité"},
+        "es": {"headline": "Física real, balanceo real", "subline": "Dosifica el impulso, vence la gravedad"},
+        "pt-BR": {"headline": "Física real, balanço real", "subline": "Dose o empuxo, vença a gravidade"},
+        "ja": {"headline": "本格物理で揺れるポッド", "subline": "推力を操り、重力に逆らえ"},
+        "ko": {"headline": "진짜 물리, 흔들리는 포드", "subline": "추진력을 조절해 중력과 싸워라"}
+      }
+    },
+    {
+      "source": "03_ice_03",
+      "captions": {
+        "en": {"headline": "7 worlds of tight caves", "subline": "Ice, wind, lava, zero-g and more"},
+        "de": {"headline": "7 Welten voller enger Höhlen", "subline": "Eis, Wind, Lava, Schwerelosigkeit und mehr"},
+        "fr": {"headline": "7 mondes de grottes étroites", "subline": "Glace, vent, lave, apesanteur et plus"},
+        "es": {"headline": "7 mundos de cuevas estrechas", "subline": "Hielo, viento, lava, gravedad cero y más"},
+        "pt-BR": {"headline": "7 mundos de cavernas apertadas", "subline": "Gelo, vento, lava, gravidade zero e mais"},
+        "ja": {"headline": "7つのワールド、狭い洞窟", "subline": "氷、突風、溶岩、無重力"},
+        "ko": {"headline": "7개 월드, 좁은 동굴", "subline": "얼음, 돌풍, 용암, 무중력까지"}
+      }
+    },
+    {
+      "source": "06_redoubt_02",
+      "captions": {
+        "en": {"headline": "This fortress shoots back", "subline": "Fly the armed Talon into The Redoubt"},
+        "de": {"headline": "Die Festung schießt zurück", "subline": "Flieg die bewaffnete Talon in The Redoubt"},
+        "fr": {"headline": "La forteresse riposte", "subline": "Pilotez le Talon armé dans The Redoubt"},
+        "es": {"headline": "La fortaleza responde al fuego", "subline": "Vuela la Talon armada en The Redoubt"},
+        "pt-BR": {"headline": "A fortaleza revida", "subline": "Pilote a Talon armada em The Redoubt"},
+        "ja": {"headline": "撃ち返してくる要塞", "subline": "武装したTalonでThe Redoubtへ"},
+        "ko": {"headline": "반격하는 요새", "subline": "무장한 Talon으로 The Redoubt에 맞서라"}
+      }
+    },
+    {
+      "source": "05_orbit_02",
+      "captions": {
+        "en": {"headline": "Pick from 6 ships", "subline": "Each one flies differently"},
+        "de": {"headline": "6 Schiffe zur Wahl", "subline": "Jedes fliegt sich anders"},
+        "fr": {"headline": "6 vaisseaux au choix", "subline": "Chacun a son pilotage"},
+        "es": {"headline": "Elige entre 6 naves", "subline": "Cada una vuela a su manera"},
+        "pt-BR": {"headline": "Escolha entre 6 naves", "subline": "Cada uma voa de um jeito"},
+        "ja": {"headline": "6種類の機体から選べる", "subline": "飛び心地はそれぞれ違う"},
+        "ko": {"headline": "6종의 기체 중에서 골라라", "subline": "기체마다 비행감이 다르다"}
+      }
+    },
+    {
+      "source": "08_missions",
+      "captions": {
+        "en": {"headline": "Earn 3 stars per mission", "subline": "A new Daily Dispatch every day"},
+        "de": {"headline": "Bis zu 3 Sterne pro Mission", "subline": "Jeden Tag eine neue Herausforderung"},
+        "fr": {"headline": "Jusqu’à 3 étoiles par mission", "subline": "Un nouveau défi chaque jour"},
+        "es": {"headline": "Hasta 3 estrellas por misión", "subline": "Un nuevo desafío cada día"},
+        "pt-BR": {"headline": "Até 3 estrelas por missão", "subline": "Um novo desafio todo dia"},
+        "ja": {"headline": "各ミッション最大3つのスター", "subline": "毎日変わるデイリーチャレンジ"},
+        "ko": {"headline": "미션마다 최대 별 3개", "subline": "매일 새로운 일일 챌린지"}
+      }
+    }
+  ]
+}
