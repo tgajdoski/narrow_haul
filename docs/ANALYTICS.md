@@ -40,7 +40,7 @@ All of them are off in debug builds (collection disabled) and in tests (no sink)
 | `briefing_opened` | A mission briefing opened (`openBriefing` / `openDailyBriefing`) | `level_name`, `from` (map / hangar_launch / next_mission / daily) |
 | `offer_shown` | A purchase offer came on screen, once per appearance | `placement` (briefing_full_game / ship_offer / result_soft_offer / settings_buy (once per Settings visit, when any buy row shows) / armory (Armory tab with ammo packs)) |
 | `rewarded_offered` | A rewarded-ad button first became visible (ad loaded), once per button | `placement` (same names as `rewarded_ad`) |
-| `setting_changed` | A setting really changed (logged in the `ProgressService` setters, so every path counts: Settings, the in-flight minimap tap, the reminder question) | `key` (steer_mode / tilt / tilt_mode / tilt_sensitivity / camera_mode / left_handed / minimap / sound / music / vibration / reminders), `value` (the enum name, or on / off) |
+| `setting_changed` | A setting really changed (logged in the `ProgressService` setters, so every path counts: Settings, the in-flight minimap tap, the reminder question) | `key` (steer_mode / tilt / tilt_mode / tilt_sensitivity / camera_mode / left_handed / minimap / sound / music / vibration / reminders / language), `setting_value` (the enum name, or on / off; not `value`, which GA4 reserves for money) |
 | `screen_view` | A Flame overlay came up (a game state listener diffs `overlays.activeOverlays`, so a re-add without a removal isn't counted) | `screen_name` = `screen_class` = the `OverlayIds` id (menu, levelSelect, briefing, cosmetics, achievements, pilotProfile, settings, pause, gameOver, levelComplete, rankUp, story, demo). Firebase's automatic `screen_view` (native view controller / activity) arrives too; filter on `screen_class` to see ours |
 
 `attempt` counts the loads of a level since the player last switched levels or delivered it. A continue is not a new attempt.
@@ -75,7 +75,7 @@ User properties (set at launch, after each delivery and after a settings change)
 
 Firebase → Analytics → Custom definitions. Params sent but not registered yet (the reports hide them until they are; BigQuery has them anyway):
 
-- [ ] Event-scoped dimensions: `step`, `crash_kind`, `steer`, `camera`, `source`, `where`, `kind`, `target`, `placement` (listed as registered above; check it's there), `key`, `value`, `from`, `screen_name`
+- [ ] Event-scoped dimensions: `step`, `crash_kind`, `steer`, `camera`, `source`, `where`, `kind`, `target`, `placement` (listed as registered above; check it's there), `key`, `setting_value`, `from`, `screen_name`
 - [ ] Event-scoped metric: `skipped` (or leave it as a dimension: 0 / 1)
 - [ ] User-scoped dimensions: `steer_mode`, `camera_mode`, `ui_locale`
 

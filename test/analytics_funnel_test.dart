@@ -101,13 +101,13 @@ void main() {
       await p.setCameraMode(other);
       await p.setCameraMode(other);
       final e = _events(0, 'setting_changed').single;
-      expect(e, {'key': 'camera_mode', 'value': other});
+      expect(e, {'key': 'camera_mode', 'setting_value': other});
 
       final mark = Analytics.debugLog.length;
       await p.setMusicEnabled(!p.musicEnabled);
       final music = _events(mark, 'setting_changed').single;
       expect(music['key'], 'music');
-      expect(music['value'], p.musicEnabled ? 'on' : 'off');
+      expect(music['setting_value'], p.musicEnabled ? 'on' : 'off');
       await p.setMusicEnabled(!p.musicEnabled); // put it back
       await p.setCameraMode(camera);
     });

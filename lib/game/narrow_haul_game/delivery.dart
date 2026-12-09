@@ -13,12 +13,17 @@ extension GameDelivery on NarrowHaulGame {
     lastRunReward = null;
     try {
       await _bookDelivery();
-      // A fresh install signs in to Play Games / Game Center only now.
-      unawaited(GamesService.releaseDeferredInit());
-      GamesService.progressChanged();
-      if (isChallengeMode) {
-        GamesService.dailyDelivered(NarrowHaulGame.dispatchTier(), lastLevelTimeSeconds);
-      }
+      // A fresh iOS install signs in to Game Center only now: submit after
+      // that sign-in finishes, or a first-day daily's board score is lost.
+      final daily = isChallengeMode;
+      final tier = NarrowHaulGame.dispatchTier();
+      final seconds = lastLevelTimeSeconds;
+      unawaited(
+        GamesService.releaseDeferredInit().then((_) {
+          GamesService.progressChanged();
+          if (daily) GamesService.dailyDelivered(tier, seconds);
+        }),
+      );
     } catch (e, st) {
       ErrorReporter.report(e, st, context: 'delivery ${currentLevelDef.saveId}');
       lastRunReward = null;

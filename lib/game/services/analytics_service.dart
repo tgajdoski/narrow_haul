@@ -218,7 +218,7 @@ class Analytics {
 
   /// A setting changed ([key] / [value]: short enum names, `on` / `off`).
   static void settingChanged(String key, String value) =>
-      log('setting_changed', {'key': key, 'value': value});
+      log('setting_changed', {'key': key, 'setting_value': value});
 
   /// A screen (Flame overlay id) came up.
   static void screenView(String screen) =>
