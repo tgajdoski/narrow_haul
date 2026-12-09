@@ -4,6 +4,8 @@ The fiction behind every mission. Tone: a hopeful frontier service, not soldiers
 
 In-game text lives in `lib/game/story/` (cargo, brief, radio beats and debrief per level, keyed by `saveId`; world intro/outro cards). This file is the source of truth for names, cast and arcs: change it first, then the data. `test/story_test.dart` checks that every level has a story and that every line fits the radio band.
 
+**Translations** (2026-12-09): every line is also in German, French, Spanish, Brazilian Portuguese, Japanese and Korean (`lib/game/story/l10n/story_<code>.dart`, keyed `<saveId>.brief` etc.; see CLAUDE.md → Localization). Callsigns, places and people's names stay English in every language. When you change an English line here and in the data, re-export (`dart run tool/export_story.dart <dir>`), translate the changed keys and re-import (`dart run tool/import_story.dart <code> <json>`); until then that line falls back to English. The drafts still need a native-speaker read. Open questions for the reviewer: "the Heart" and "the Tide" are translated in most languages but kept in English in Japanese; Captain Reyes's gender is never stated, so the translations avoid it.
+
 ## 1. The universe (story bible)
 
 **The Narrows** is a remote star system of seven settlements, linked to the rest of humanity by one jump gate, **Meridian Gate**. The big freighters stop at orbit. Everyone else lives underground, in caves, mines, ice and lava tubes, where only small cave tugs can reach.

@@ -3,13 +3,8 @@
 Texts: `listing_de.md`, `listing_fr.md`, `listing_es.md`, `listing_pt-BR.md`,
 `listing_ja.md`, `listing_ko.md` (English source: `listing_en.md`). Every
 length is checked with `python3`, and the count sits after each limit.
-**The game is no longer English only for de, fr, es and pt-BR:** its menus,
-HUD, controls and in-flight guidance are translated (`lib/l10n/app_*.arb`,
-see CLAUDE.md → Localization). The story, world, ship, rank, cosmetic and
-achievement names are still English. The de/fr/es/pt-BR descriptions end with
-a line that says exactly that, in that language. `ja` and `ko` stay English
-only and keep their "the game is in English" line. Keep these lines: they
-head off 1★ "not in my language" reviews.
+**Since commit e1f1338 (unreleased as of 2026-12-09) the whole game is translated** into de, fr, es, pt-BR, ja and ko: menus, HUD, guidance, gear and achievement descriptions and the story (`lib/l10n/app_*.arb`, `lib/game/story/l10n/`, see CLAUDE.md → Localization). Only names (worlds, missions, ships, gear, ranks, achievement titles, callsigns) stay English.
+**At the next release, update every listing's language line:** the de/fr/es/pt-BR descriptions currently end with a line saying the story and names are English; change it to say only the names are English. ja and ko currently say the game is in English; change it to say the game is in Japanese/Korean. Keep such a line in each listing: it heads off 1★ "not in my language" reviews.
 
 Featuring and events texts: `featuring_nomination.md`, `in_app_events.md`.
 
