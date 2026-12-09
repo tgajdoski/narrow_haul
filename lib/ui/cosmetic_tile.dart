@@ -11,7 +11,7 @@ class _TryButton extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.only(right: 10),
         child: HoloButton(
-          label: 'Try',
+          label: context.l10n.garageTry,
           icon: Icons.ondemand_video_rounded,
           accent: SpaceColors.gold,
           height: 32,
@@ -67,27 +67,33 @@ class CosmeticTile extends StatelessWidget {
     child: Text(
       text,
       textAlign: TextAlign.right,
-      style: TextStyle(color: color, fontSize: 10.5, fontWeight: FontWeight.w600),
+      style: TextStyle(
+        color: color,
+        fontSize: 10.5,
+        fontWeight: FontWeight.w600,
+      ),
     ),
   );
 
   @override
   Widget build(BuildContext context) {
     final gear = isGear(item);
+    final l = context.l10n;
     final Widget status;
     if (trying) {
       status = Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('ON TRIAL · NEXT LEVEL', style: hudLabel(10.5, color: SpaceColors.gold)),
-          if (item.cost > 0) _small('own it for ${item.cost} 💰', Colors.white54),
+          Text(l.garageOnTrial, style: hudLabel(10.5, color: SpaceColors.gold)),
+          if (item.cost > 0)
+            _small(l.garageOwnItFor(item.cost), Colors.white54),
         ],
       );
     } else if (equipped) {
       status = HoloChip(
         icon: Icons.check_rounded,
-        label: gear ? 'FITTED' : 'EQUIPPED',
+        label: gear ? l.garageFitted : l.garageEquipped,
         color: _garageAccent,
         highlight: true,
       );
@@ -98,10 +104,10 @@ class CosmeticTile extends StatelessWidget {
         children: [
           HoloChip(
             icon: Icons.add_rounded,
-            label: gear ? 'FIT' : 'USE',
+            label: gear ? l.garageFit : l.garageUse,
             color: SpaceColors.cyan,
           ),
-          _small('owned', Colors.white54),
+          _small(l.garageOwned, Colors.white54),
         ],
       );
     } else if (item.supporterOnly) {
@@ -114,7 +120,10 @@ class CosmeticTile extends StatelessWidget {
         ),
       );
     } else if (CosmeticsService.isRankLocked(item)) {
-      final xpToGo = (item.requiredRank.minXp - CareerService.xp).clamp(0, 1 << 30);
+      final xpToGo = (item.requiredRank.minXp - CareerService.xp).clamp(
+        0,
+        1 << 30,
+      );
       status = Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         mainAxisSize: MainAxisSize.min,
@@ -127,7 +136,7 @@ class CosmeticTile extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
-          _small('free · $xpToGo XP to go', Colors.white54),
+          _small(l.garageFreeXpToGo(xpToGo), Colors.white54),
         ],
       );
     } else {
@@ -140,7 +149,8 @@ class CosmeticTile extends StatelessWidget {
             label: '${item.cost}',
             color: locked ? Colors.white38 : SpaceColors.green,
           ),
-          if (locked) _small('need ${item.cost - coins} more', Colors.white38),
+          if (locked)
+            _small(l.garageNeedMore(item.cost - coins), Colors.white38),
         ],
       );
     }
@@ -178,7 +188,7 @@ class CosmeticTile extends StatelessWidget {
                             fontSize: 15,
                           ),
                         ),
-                        ?_ribbon(mark),
+                        ?_ribbon(mark, l),
                       ],
                     ),
                     if (item.category == CosmeticsService.catRope)
@@ -203,20 +213,17 @@ class CosmeticTile extends StatelessWidget {
     );
   }
 
-  static Widget? _ribbon(GarageMark mark) {
+  static Widget? _ribbon(GarageMark mark, AppLocalizations l) {
     final (text, color) = switch (mark) {
       GarageMark.none => (null, Colors.transparent),
-      GarageMark.newUnlock => ('NEW', SpaceColors.gold),
-      GarageMark.affordable => ('AFFORDABLE', SpaceColors.green),
-      GarageMark.notFitted => ('NOT FITTED', SpaceColors.cyan),
+      GarageMark.newUnlock => (l.garageRibbonNew, SpaceColors.gold),
+      GarageMark.affordable => (l.garageRibbonAffordable, SpaceColors.green),
+      GarageMark.notFitted => (l.garageRibbonNotFitted, SpaceColors.cyan),
     };
     if (text == null) return null;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
-      decoration: ShapeDecoration(
-        color: color,
-        shape: ChamferBorder(cut: 4),
-      ),
+      decoration: ShapeDecoration(color: color, shape: ChamferBorder(cut: 4)),
       child: Text(
         text,
         style: const TextStyle(

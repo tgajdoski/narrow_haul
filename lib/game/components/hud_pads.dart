@@ -102,7 +102,7 @@ class _ThrustButton extends PositionComponent with DragCallbacks, TapCallbacks {
     );
     final tp = _thrustLabel.layout(
       TextSpan(
-        text: 'THRUST',
+        text: hudStrings.hudThrust,
         style: hudFont(
           9.5,
           Colors.white.withValues(alpha: quantizeAlpha(0.55 + 0.4 * _heat)),
@@ -194,7 +194,7 @@ class _FireButton extends _ThrustButton {
   bool get pressed => _pressed;
 
   WeaponSlot? _textSlot;
-  String _text = 'FIRE';
+  String _text = '';
 
   @override
   void render(Canvas canvas) {
@@ -212,10 +212,10 @@ class _FireButton extends _ThrustButton {
     if (!identical(slot, _textSlot)) {
       _textSlot = slot;
       _text = slot == null
-          ? 'FIRE'
+          ? ''
           : [slot.label, if (slot.count != null) slot.count].join(' ');
     }
-    final text = _text;
+    final text = slot == null ? hudStrings.hudFire : _text;
     final tp = _label.layout(
       TextSpan(
         text: text,
@@ -437,7 +437,7 @@ class _TowPad extends PositionComponent with DragCallbacks, TapCallbacks {
 
     final tp = _label.layout(
       TextSpan(
-        text: canWinch ? 'TOW' : 'DROP',
+        text: canWinch ? hudStrings.hudTow : hudStrings.hudDrop,
         style: hudFont(8.5, Colors.white.withValues(alpha: 0.7), spacing: 1.4),
       ),
     );

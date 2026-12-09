@@ -4,6 +4,7 @@ import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/components/hud_holo.dart';
+import 'package:narrow_haul/game/components/hud_strings.dart';
 import 'package:narrow_haul/game/components/hud_text.dart';
 import 'package:narrow_haul/ui/fonts.dart';
 
@@ -57,6 +58,7 @@ class CountdownHud extends PositionComponent {
 
   final _label = HudText();
   String? _text;
+  bool _go = false;
   double _age = 0;
   Color accent = Colors.white;
 
@@ -64,13 +66,19 @@ class CountdownHud extends PositionComponent {
 
   /// Shows [text] (restarting the pop when it changes); null hides it.
   set text(String? value) {
-    if (value == _text) return;
+    if (value == _text && !_go) return;
     _text = value;
+    _go = false;
     _age = 0;
   }
 
   /// Shows GO, then fades it out on its own.
-  void go() => text = 'GO';
+  void go() {
+    if (_go) return;
+    _go = true;
+    _text = '';
+    _age = 0;
+  }
 
   @override
   void onGameResize(Vector2 size) {
@@ -82,16 +90,20 @@ class CountdownHud extends PositionComponent {
   void update(double dt) {
     super.update(dt);
     _age += dt;
-    if (_text == 'GO' && _age > _goSeconds) _text = null;
+    if (_go && _age > _goSeconds) {
+      _go = false;
+      _text = null;
+    }
   }
 
   @override
   void render(Canvas canvas) {
-    final text = _text;
+    final go = _go;
+    final text = go ? hudStrings.hudCountdownGo : _text;
     if (text == null) return;
     final pop = (1 - _age / 0.25).clamp(0.0, 1.0);
     final scale = 1 + 0.5 * pop * pop;
-    final alpha = text == 'GO'
+    final alpha = go
         ? (1 - _age / _goSeconds).clamp(0.0, 1.0)
         : (1 - math.max(0, _age - 0.7) / 0.3).clamp(0.0, 1.0);
     final q = quantizeAlpha(alpha);
@@ -99,7 +111,7 @@ class CountdownHud extends PositionComponent {
       TextSpan(
         text: text,
         style: TextStyle(
-          color: (text == 'GO' ? accent : Colors.white).withValues(alpha: q),
+          color: (go ? accent : Colors.white).withValues(alpha: q),
           fontFamily: kDisplayFont,
           fontSize: 64,
           fontWeight: FontWeight.w900,
@@ -552,7 +564,9 @@ class CombatStatusHud extends PositionComponent {
     final Color color;
     if (melt != null) {
       final s = melt.ceil().clamp(0, 999);
-      text = 'REACTOR CRITICAL — ESCAPE  ${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
+      text = hudStrings.hudReactorCritical(
+        '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}',
+      );
       // Blink faster in the last ten seconds.
       final rate = melt < 10 ? 10.0 : 4.0;
       color = Color.lerp(
@@ -562,7 +576,7 @@ class CombatStatusHud extends PositionComponent {
         quantizeAlpha(0.5 + 0.5 * math.sin(_t * rate)),
       )!;
     } else if (turretsOfflineLeft > 0) {
-      text = 'TURRETS OFFLINE  ${turretsOfflineLeft.ceil()}s';
+      text = hudStrings.hudTurretsOffline(turretsOfflineLeft.ceil());
       color = const Color(0xFF4FC3F7);
     } else {
       return;

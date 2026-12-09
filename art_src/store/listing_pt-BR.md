@@ -1,8 +1,8 @@
 # Store listing texts (Portuguese, Brazil, pt-BR)
 
-> **The game itself is English only.** Only this store text is translated.
-> World, ship, rank and mode names stay in English, the way they appear in the
-> game, and the description ends by saying the game is in English.
+> **The game's menus, controls and guidance are in this language** (since the
+> l10n pass, `lib/l10n/`); the story, world, ship, rank and mode names stay in
+> English, the way they appear in the game. The description ends by saying so.
 
 Limits are in brackets, then the measured count (`python3`, characters).
 Source: `listing_en.md`. App Store locale: **Portuguese (Brazil)**, which the US
@@ -19,7 +19,7 @@ O portal apagou e sete colônias precisam de suprimentos. Acelere, reboque e pou
 ### Keywords [100, comma-separated, no spaces] (98)
 thrust,lander,gravidade,física,nave,espacial,retrô,arcade,piloto,combustível,resgate,foguete,pouso
 
-### Description [4000] (3665)
+### Description [4000] (3697)
 Alguém precisa levar.
 
 O portal de salto apagou e sete colônias ficaram isoladas, no fundo do subsolo, onde nenhum cargueiro consegue chegar. Você é o piloto mais novo da Operação Lifeline. Pilote um rebocador minúsculo por cavernas apertadas, engate uma cápsula pesada num cabo e leve os dois para casa. Cada cápsula balança, cada batida forte é a última e cada gota de combustível conta.
@@ -62,13 +62,13 @@ Uma trilha sonora espacial que muda de voo para voo, um tema de batalha em The R
 
 Grátis com poucos anúncios: um anúncio de vez em quando entre as missões, mais anúncios premiados opcionais para uma segunda chance ou moedas extras. Uma única compra, o Full Game, libera todas as expedições e remove para sempre os anúncios entre as missões. O Fleet Pass libera todas as naves de uma vez. Os pacotes de munição opcionais nunca são necessários, e um voo que usa munição comprada vale no máximo duas estrelas.
 
-O jogo está em inglês.
+Menus e controles em português; a história, em inglês.
 
 ## Google Play
 
 ### Short description [80] (76)
 Reboque uma cápsula que balança por cavernas apertadas. 68 missões, 6 naves.
 
-### Full description [4000] (3665)
+### Full description [4000] (3697)
 Paste the App Store description above unchanged. Play takes the same plain
 text and bullets (same length, under 4000).

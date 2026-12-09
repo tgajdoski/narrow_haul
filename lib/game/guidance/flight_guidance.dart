@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:narrow_haul/game/guidance/flight_drills.dart';
 import 'package:narrow_haul/game/ship/weapons.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 /// In-flight guidance, pure Dart. Every frame the game describes the flight
 /// ([GuidanceInputs]) and [resolveGuidance] says what the HUD should point
@@ -198,8 +199,10 @@ class Guidance {
 const double kThrustLearned = 0.6;
 const double kRotateLearned = 0.5;
 
-Guidance resolveGuidance(GuidanceInputs i) {
+/// Texts are in [strings]' language (English by default).
+Guidance resolveGuidance(GuidanceInputs i, {AppLocalizations? strings}) {
   if (i.demo) return Guidance.none;
+  final s = strings ?? kEnglishStrings;
 
   final controlsTaught = !i.tutorial ||
       i.starRulesStep ||
@@ -213,7 +216,7 @@ Guidance resolveGuidance(GuidanceInputs i) {
       id: 'crate_${crate.kind.name}',
       target: CoachTarget.fire,
       title: '${crate.name.toUpperCase()} ${crate.amount}',
-      detail: i.desktop ? 'Loaded. Fire with' : 'Loaded. Tap ${crate.label} to fire',
+      detail: i.desktop ? s.coachCrateDesktop : s.coachCrateTouch(crate.label),
       keys: i.desktop ? const ['F'] : const [],
       glyph: crate.kind,
       confirmOnExit: false,
@@ -223,10 +226,10 @@ Guidance resolveGuidance(GuidanceInputs i) {
     coach = CoachMark(
       id: 'fire_turrets',
       target: CoachTarget.fire,
-      title: 'FIRE',
-      detail: i.desktop ? 'Knock out turrets' : 'Tap to knock out turrets',
+      title: s.hudFire,
+      detail: i.desktop ? s.coachFireDesktop : s.coachFireTouch,
       keys: i.desktop ? const ['F', 'ENTER'] : const [],
-      cost: '${formatFuelPercent(i.fuelPerShotFrac)} fuel / shot',
+      cost: s.coachFireCost(formatFuelPercent(i.fuelPerShotFrac)),
       glyph: WeaponKind.cannon,
     );
   } else if (i.tutorial && !i.starRulesStep && !i.controlsKnown) {
@@ -234,22 +237,22 @@ Guidance resolveGuidance(GuidanceInputs i) {
       coach = CoachMark(
         id: 'thrust',
         target: CoachTarget.thrust,
-        title: 'THRUST',
-        detail: 'Hold to fire the engine',
+        title: s.hudThrust,
+        detail: s.coachThrustDetail,
         keys: i.desktop ? const ['↑', 'W', 'SPACE'] : const [],
       );
     } else if (i.rotateUsed < kRotateLearned) {
       coach = CoachMark(
         id: 'steer',
         target: CoachTarget.dial,
-        title: 'STEER',
+        title: s.coachSteer,
         detail: i.desktop
-            ? 'Rotate the ship'
+            ? s.coachSteerDesktop
             : i.tiltSteer
-                ? 'Tilt the phone like a wheel to rotate'
+                ? s.coachSteerTilt
                 : i.pointSteer
-                ? 'Drag toward where the nose should point'
-                : 'Drag left or right to rotate',
+                ? s.coachSteerPoint
+                : s.coachSteerDrag,
         keys: i.desktop ? const ['←', '→', 'A', 'D'] : const [],
       );
     }

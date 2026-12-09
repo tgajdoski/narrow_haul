@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/game/level/cave/level_spec.dart';
 import 'package:narrow_haul/game/level/level_def.dart';
 import 'package:narrow_haul/game/level/level_registry.dart';
@@ -34,7 +35,9 @@ List<BriefingFact> briefingFacts(
   int index, {
   DailyChallengeConfig? daily,
   bool testFlight = false,
+  AppLocalizations? strings,
 }) {
+  final s = strings ?? kEnglishStrings;
   final def = LevelRegistry.defAt(index);
   // A daily flies the level's own ship (or the Test Flight's).
   final ship = daily != null || testFlight
@@ -43,27 +46,27 @@ List<BriefingFact> briefingFacts(
   final m = def.modifiers;
   final facts = <BriefingFact>[
     if (testFlight)
-      const BriefingFact(
+      BriefingFact(
         Icons.swap_horiz_rounded,
-        'Test Flight: another ship',
+        s.factsTestFlight,
         kind: FactKind.warn,
       )
     else
       BriefingFact(
         Icons.rocket_rounded,
-        isNewShip(ship) ? '${ship.name} · new ship' : ship.name,
+        isNewShip(ship) ? s.factsNewShip(ship.name) : ship.name,
         kind: isNewShip(ship) ? FactKind.warn : FactKind.info,
       ),
   ];
 
   final g = combinedGravityMul(m.gravityMul, daily?.gravityMultiplier ?? 1);
   if (g == 0) {
-    facts.add(const BriefingFact(Icons.blur_on_rounded, 'Zero-g'));
+    facts.add(BriefingFact(Icons.blur_on_rounded, s.factsZeroG));
   } else if ((g - 1).abs() > 0.01) {
     facts.add(
       BriefingFact(
         g > 1 ? Icons.south_rounded : Icons.north_rounded,
-        '${g > 1 ? 'Heavy' : 'Light'} gravity ${_trim(g)} g',
+        g > 1 ? s.factsHeavyGravity(_trim(g)) : s.factsLightGravity(_trim(g)),
         kind: g > 1 ? FactKind.warn : FactKind.help,
       ),
     );
@@ -75,8 +78,8 @@ List<BriefingFact> briefingFacts(
       BriefingFact(
         Icons.local_gas_station_rounded,
         burn > 1
-            ? 'Fuel burn ×${_mul(burn)}'
-            : 'Fuel lasts ×${_mul(1 / burn)}',
+            ? s.factsFuelBurn(_mul(burn))
+            : s.factsFuelLasts(_mul(1 / burn)),
         kind: burn > 1 ? FactKind.warn : FactKind.help,
       ),
     );
@@ -85,18 +88,14 @@ List<BriefingFact> briefingFacts(
     facts.add(
       BriefingFact(
         Icons.anchor_rounded,
-        'Heavy cargo ×${_mul(m.cargoDensityMul)}',
+        s.factsHeavyCargo(_mul(m.cargoDensityMul)),
         kind: FactKind.warn,
       ),
     );
   }
   if (m.wallFriction != null) {
     facts.add(
-      const BriefingFact(
-        Icons.ac_unit_rounded,
-        'Icy walls',
-        kind: FactKind.warn,
-      ),
+      BriefingFact(Icons.ac_unit_rounded, s.factsIcyWalls, kind: FactKind.warn),
     );
   }
 
@@ -107,20 +106,20 @@ List<BriefingFact> briefingFacts(
       facts.add(
         BriefingFact(
           Icons.air_rounded,
-          winds.any((w) => w.gustAmp > 0) ? 'Gusting wind' : 'Wind',
+          winds.any((w) => w.gustAmp > 0) ? s.factsGustingWind : s.factsWind,
           kind: FactKind.warn,
         ),
       );
     }
     final zones = spec.fields.whereType<GravityZoneSpec>();
     if (zones.any((z) => z.gx == 0 && z.gy == 0)) {
-      facts.add(const BriefingFact(Icons.blur_circular_rounded, 'Zero-g pocket'));
+      facts.add(BriefingFact(Icons.blur_circular_rounded, s.factsZeroGPocket));
     }
     if (zones.any((z) => z.gx != 0 || z.gy != 0)) {
       facts.add(
-        const BriefingFact(
+        BriefingFact(
           Icons.turn_right_rounded,
-          'Sideways gravity',
+          s.factsSidewaysGravity,
           kind: FactKind.warn,
         ),
       );
@@ -130,7 +129,7 @@ List<BriefingFact> briefingFacts(
       facts.add(
         BriefingFact(
           Icons.radio_button_checked_rounded,
-          wells == 1 ? 'Gravity well' : '$wells gravity wells',
+          s.factsGravityWells(wells),
           kind: FactKind.warn,
         ),
       );
@@ -140,14 +139,16 @@ List<BriefingFact> briefingFacts(
     final moving = obstacles
         .where(
           (o) =>
-              o is RotatingBarSpec || o is PendulumSpec || o is SlidingBlockSpec,
+              o is RotatingBarSpec ||
+              o is PendulumSpec ||
+              o is SlidingBlockSpec,
         )
         .length;
     if (moving > 0) {
       facts.add(
         BriefingFact(
           Icons.settings_rounded,
-          moving == 1 ? 'Moving hazard' : '$moving moving hazards',
+          s.factsMovingHazards(moving),
           kind: FactKind.warn,
         ),
       );
@@ -157,18 +158,14 @@ List<BriefingFact> briefingFacts(
       facts.add(
         BriefingFact(
           Icons.gps_fixed_rounded,
-          turrets == 1 ? 'Turret' : '$turrets turrets',
+          s.factsTurrets(turrets),
           kind: FactKind.warn,
         ),
       );
     }
     if (obstacles.any((o) => o is ReactorSpec)) {
       facts.add(
-        const BriefingFact(
-          Icons.bolt_rounded,
-          'Reactor',
-          kind: FactKind.warn,
-        ),
+        BriefingFact(Icons.bolt_rounded, s.factsReactor, kind: FactKind.warn),
       );
     }
     final cells = spec.pickups.whereType<FuelCellSpec>().length;
@@ -176,7 +173,7 @@ List<BriefingFact> briefingFacts(
       facts.add(
         BriefingFact(
           Icons.battery_charging_full_rounded,
-          cells == 1 ? 'Fuel canister' : '$cells fuel canisters',
+          s.factsFuelCanisters(cells),
           kind: FactKind.help,
         ),
       );
@@ -199,10 +196,19 @@ String _trim(double v) =>
 
 /// Star rules as the game scores them (`_calculateStars`): 3★ needs the fuel
 /// *and* the time, 2★ the fuel, 1★ just the delivery.
-(String three, String two) starTargets(StarSpec s) => (
-  '≥ ${(s.star3Fuel * 100).round()}% fuel · ≤ ${formatFlightTime(s.star3Time)}',
-  '≥ ${(s.star2Fuel * 100).round()}% fuel',
-);
+(String three, String two) starTargets(
+  StarSpec s, {
+  AppLocalizations? strings,
+}) {
+  final t = strings ?? kEnglishStrings;
+  return (
+    t.factsStar3Target(
+      (s.star3Fuel * 100).round(),
+      formatFlightTime(s.star3Time),
+    ),
+    t.factsStar2Target((s.star2Fuel * 100).round()),
+  );
+}
 
 /// XP for clearing today's daily now (the streak includes today).
 ({int xp, int bonus, int streak}) dailyReward() {

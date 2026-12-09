@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:narrow_haul/l10n/l10n.dart';
+
 /// Why the ship was lost, from the moment it hit (pure Dart). The crash
 /// screen turns it into one line of advice ([crashTip]), and `level_fail`
 /// reports it.
@@ -50,19 +52,16 @@ CrashKind classifyCrash({
   return CrashKind.wallHit;
 }
 
-/// One line of advice for the crash screen.
-String crashTip(CrashKind kind) => switch (kind) {
-      CrashKind.noseDown =>
-        'The nose was pointing down, so the engine pushed you into the rock. '
-            'Keep the nose within a quarter turn of up.',
-      CrashKind.hardLanding =>
-        'Came down too fast. Short taps of thrust slow the fall before the floor.',
-      CrashKind.wallHit =>
-        'Hit the rock too fast. Slow touches only scrape, so ease in near walls.',
-      CrashKind.machinery =>
-        'Moving machinery breaks the hull on any touch. Wait for the gap.',
-      CrashKind.shot =>
-        'A turret shell got you. Shoot first, or stay out of its sight line.',
-      CrashKind.meltdown =>
-        'The reactor blew. After a reactor kill, head for the pad straight away.',
-    };
+/// One line of advice for the crash screen, in [strings]' language
+/// (English by default).
+String crashTip(CrashKind kind, {AppLocalizations? strings}) {
+  final s = strings ?? kEnglishStrings;
+  return switch (kind) {
+    CrashKind.noseDown => s.tipNoseDown,
+    CrashKind.hardLanding => s.tipHardLanding,
+    CrashKind.wallHit => s.tipWallHit,
+    CrashKind.machinery => s.tipMachinery,
+    CrashKind.shot => s.tipShot,
+    CrashKind.meltdown => s.tipMeltdown,
+  };
+}

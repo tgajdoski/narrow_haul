@@ -92,7 +92,13 @@ class _MapNodeState extends State<_MapNode>
         if (!unlocked && widget.fullGame) ...[
           const Icon(Icons.lock_outline, size: 20, color: SpaceColors.gold),
           const SizedBox(height: 2),
-          Text('FULL GAME', style: hudLabel(8, color: SpaceColors.gold, spacing: 1)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              context.l10n.mapFullGame,
+              style: hudLabel(8, color: SpaceColors.gold, spacing: 1),
+            ),
+          ),
         ] else if (!unlocked)
           const Icon(Icons.lock_outline, size: 22, color: Colors.white30)
         else ...[
@@ -186,7 +192,11 @@ class _HexPainter extends CustomPainter {
     if (strength > 0) {
       canvas.drawPath(
         hex,
-        GlowPaint.of(accent.withValues(alpha: 0.55 * strength), 8, 10 * strength),
+        GlowPaint.of(
+          accent.withValues(alpha: 0.55 * strength),
+          8,
+          10 * strength,
+        ),
       );
     }
     canvas.drawPath(

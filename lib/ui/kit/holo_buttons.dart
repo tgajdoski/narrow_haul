@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 
 import '../../game/services/audio_service.dart';
 import '../../game/services/haptics.dart';
+import '../../l10n/l10n.dart';
 import 'chamfer.dart';
 import 'holo_frame.dart';
 import 'marquee_text.dart';
 import 'tokens.dart';
-
 
 enum HoloVariant { primary, secondary, ghost }
 
@@ -394,18 +394,16 @@ class _HoloTileState extends State<HoloTile> {
 
 /// Back button for screen headers: `◀ HANGAR`, plays [UiSound.back].
 class HoloBackButton extends StatelessWidget {
-  const HoloBackButton({
-    super.key,
-    required this.onPressed,
-    this.label = 'Hangar',
-  });
+  const HoloBackButton({super.key, required this.onPressed, this.label});
 
   final VoidCallback onPressed;
-  final String label;
+
+  /// Null: "Hangar" in the player's language.
+  final String? label;
 
   @override
   Widget build(BuildContext context) => HoloButton(
-    label: label,
+    label: label ?? context.l10n.commonHangar,
     icon: Icons.chevron_left_rounded,
     onPressed: onPressed,
     sound: UiSound.back,

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:narrow_haul/game/level/cave/geom.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 /// Flight drills, pure Dart: a few rings on the first tutorial level that
 /// teach *how* to fly before the first tow (hold a hover, drift with a small
@@ -88,39 +89,39 @@ class DrillView {
 
 class DrillCourse {
   /// Rings in order: the first is a hover, the last a landing, any between
-  /// are fly-throughs. [start] skips steps already done (a retry).
-  DrillCourse(List<Pt> points, {int start = 0})
-      : steps = [
-          for (final (i, p) in points.indexed)
-            if (i == 0)
-              DrillStep(
-                kind: DrillKind.hold,
-                center: p,
-                radius: holdRadius,
-                label: 'HOLD HERE',
-                tower: 'Lift into the ring and hold her there. '
-                    'Feather the thrust: short taps, not one long burn.',
-              )
-            else if (i == points.length - 1)
-              DrillStep(
-                kind: DrillKind.land,
-                center: p,
-                radius: landRadius,
-                label: 'SET DOWN',
-                tower: 'Now set her down in the ring. '
-                    'Nose up, ease off, let her settle.',
-              )
-            else
-              DrillStep(
-                kind: DrillKind.reach,
-                center: p,
-                radius: reachRadius,
-                label: 'FLY HERE',
-                tower: 'Tilt a little toward the ring, not a lot. '
-                    'Small tilt, small push. Level out to stop.',
-              ),
-        ],
+  /// are fly-throughs. [start] skips steps already done (a retry). Labels
+  /// and TOWER lines are in [strings]' language (English by default).
+  DrillCourse(List<Pt> points, {int start = 0, AppLocalizations? strings})
+      : steps = _steps(points, strings ?? kEnglishStrings),
         _index = start.clamp(0, points.length);
+
+  static List<DrillStep> _steps(List<Pt> points, AppLocalizations s) => [
+        for (final (i, p) in points.indexed)
+          if (i == 0)
+            DrillStep(
+              kind: DrillKind.hold,
+              center: p,
+              radius: holdRadius,
+              label: s.drillHoldLabel,
+              tower: s.drillHoldTower,
+            )
+          else if (i == points.length - 1)
+            DrillStep(
+              kind: DrillKind.land,
+              center: p,
+              radius: landRadius,
+              label: s.drillLandLabel,
+              tower: s.drillLandTower,
+            )
+          else
+            DrillStep(
+              kind: DrillKind.reach,
+              center: p,
+              radius: reachRadius,
+              label: s.drillReachLabel,
+              tower: s.drillReachTower,
+            ),
+      ];
 
   static const double holdRadius = 1.5;
   static const double reachRadius = 1.5;

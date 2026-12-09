@@ -11,7 +11,7 @@ extension GameRockContact on NarrowHaulGame {
         salvage.effect == SalvageEffect.fuelLeak) {
       salvage.patchLeak();
       _comms?.say(
-        const CommsLine(id: 'salvage_patch', callsign: 'TOWER', text: 'Leak patched. Nice.'),
+        CommsLine(id: 'salvage_patch', callsign: 'TOWER', text: strings.commsLeakPatched),
         urgent: true,
       );
     }
@@ -44,10 +44,10 @@ extension GameRockContact on NarrowHaulGame {
     if (!progress.scrapeHintSeen) {
       progress.markScrapeHintSeen();
       _comms?.say(
-        const CommsLine(
+        CommsLine(
           id: 'scrape',
           callsign: 'TOWER',
-          text: 'Shields take slow touches. Hit the rock fast and you crash.',
+          text: strings.commsScrapeHint,
         ),
         urgent: true,
       );

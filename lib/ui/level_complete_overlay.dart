@@ -19,12 +19,11 @@ import 'package:narrow_haul/ui/share_run.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/ui/store_feedback.dart';
 import 'package:narrow_haul/game/story/story.dart';
-
-const _garageNotePrefix = 'New in the Garage';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 /// "New in the Garage: Tow Chain (80 💰)" when this payout made something
 /// affordable (gear first).
-String? _garageNote(RunReward? reward) {
+String? _garageNote(RunReward? reward, AppLocalizations s) {
   if (reward == null || reward.currency <= 0) return null;
   final snap = GarageNotices.current();
   final items = newlyAffordable(
@@ -36,8 +35,7 @@ String? _garageNote(RunReward? reward) {
   );
   if (items.isEmpty) return null;
   final first = items.first;
-  final more = items.length > 1 ? ' and ${items.length - 1} more' : '';
-  return '$_garageNotePrefix: ${first.name} (${first.cost} 💰)$more';
+  return s.resultGarageNote(first.name, first.cost, items.length - 1);
 }
 
 /// 'levelComplete' overlay: stars, flight stats, coins and the XP breakdown,
@@ -123,7 +121,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
     if (crossed(coinsAt) && (reward?.currency ?? 0) > 0) {
       unawaited(_coins.forward(from: 0));
     }
-    if (crossed(badgeAt) && _badge(reward) != null) {
+    if (crossed(badgeAt) && _badge(reward, kEnglishStrings) != null) {
       AudioService.playAchievement();
       Haptics.medium();
     }
@@ -147,16 +145,17 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   }
 
   /// One gold line for what this run beat: FLAWLESS (3★, no scrape), a new
-  /// best time with the seconds saved, else a new best fuel.
-  String? _badge(RunReward? r) {
+  /// best time with the seconds saved, else a new best fuel. The share
+  /// text passes [kEnglishStrings] (shared runs stay English).
+  String? _badge(RunReward? r, AppLocalizations s) {
     if (r == null) return null;
     final prev = r.previousBestTime;
     final saved = prev == null ? 0.0 : prev - widget.game.lastLevelTimeSeconds;
     final parts = <String>[
-      if (r.newFlawless) 'FLAWLESS',
+      if (r.newFlawless) s.resultBadgeFlawless,
       if (r.personalBest && prev != null)
-        'NEW BEST −${saved.toStringAsFixed(1)} s',
-      if (!r.personalBest && r.newBestFuel) 'BEST FUEL',
+        s.resultBadgeNewBest(saved.toStringAsFixed(1)),
+      if (!r.personalBest && r.newBestFuel) s.resultBadgeBestFuel,
     ];
     return parts.isEmpty ? null : parts.join(' · ');
   }
@@ -192,6 +191,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   @override
   Widget build(BuildContext context) {
     final game = widget.game;
+    final s = context.l10n;
     final stars = game.lastLevelStars;
     final isChallengeMode = game.isChallengeMode;
     final reward = game.lastRunReward;
@@ -204,7 +204,9 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
             mainAxisSize: MainAxisSize.min,
             children: [
               MarqueeText(
-                isChallengeMode ? 'CHALLENGE COMPLETE' : 'MISSION COMPLETE',
+                isChallengeMode
+                    ? s.resultChallengeComplete
+                    : s.resultMissionComplete,
                 style: hudLabel(20, color: SpaceColors.green, spacing: 3)
                     .copyWith(
                       shadows: const [
@@ -217,7 +219,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                 isChallengeMode
                     ? game.activeChallengeConfig?.modifierDesc ?? ''
                     : storyFor(game.currentLevelDef.saveId)?.debrief ??
-                          '"${game.currentLevelDef.name}" delivered.',
+                          s.resultDelivered(game.currentLevelDef.name),
                 // The story's debrief gets a second line where there's room.
                 maxLines: MediaQuery.sizeOf(context).height < 400 ? 1 : 2,
                 overflow: TextOverflow.ellipsis,
@@ -233,7 +235,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
           children: [
             _stars(stars),
             // What this run beat, popping in under the stars.
-            if (_badge(reward) case final badge?)
+            if (_badge(reward, s) case final badge?)
               AnimatedBuilder(
                 animation: _anim,
                 builder: (context, child) {
@@ -248,14 +250,17 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                 },
                 child: Padding(
                   padding: const EdgeInsets.only(top: 1, right: 4),
-                  child: Text(
-                    badge,
-                    style: hudLabel(10, color: SpaceColors.gold, spacing: 1.5)
-                        .copyWith(
-                          shadows: const [
-                            Shadow(color: Color(0x88FFD166), blurRadius: 10),
-                          ],
-                        ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      badge,
+                      style: hudLabel(10, color: SpaceColors.gold, spacing: 1.5)
+                          .copyWith(
+                            shadows: const [
+                              Shadow(color: Color(0x88FFD166), blurRadius: 10),
+                            ],
+                          ),
+                    ),
                   ),
                 ),
               ),
@@ -302,17 +307,18 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
     final isLastLevel = game.levelIndex >= LevelRegistry.totalLevels - 1;
     final isChallengeMode = game.isChallengeMode;
     final reward = game.lastRunReward;
+    final s = context.l10n;
 
-    final notes = <String>[
-      ?_missedStarHint(game, stars, time),
-      if (game.continuedThisRun) 'Continued flight · max 2★',
-      if (game.carriedWeaponUsedThisRun)
-        'Carried weapons used · max 2★ (crate finds are free)',
+    // Each note with whether it's a gold (actionable) line.
+    final notes = <(String, bool)>[
+      if (_missedStarHint(game, stars, time, s) case final hint?) (hint, true),
+      if (game.continuedThisRun) (s.resultNoteContinued, false),
+      if (game.carriedWeaponUsedThisRun) (s.resultNoteCarriedWeapons, false),
       for (final id in CosmeticsService.activeTrials)
         if (CosmeticsService.byId(id) case final item?
             when !CosmeticsService.isUnlocked(item))
-          'Enjoying the ${item.name}? Own it in the Garage for ${item.cost} 💰',
-      ?_garageNote(reward),
+          (s.resultNoteTrial(item.name, item.cost), true),
+      if (_garageNote(reward, s) case final note?) (note, true),
     ];
 
     final result = Column(
@@ -326,7 +332,9 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
             HoloChip(icon: Icons.timer_outlined, label: formatFlightTime(time)),
             HoloChip(
               icon: Icons.local_gas_station_outlined,
-              label: '${(game.lastLevelFuelFraction * 100).round()}% FUEL',
+              label: s.resultFuelChip(
+                (game.lastLevelFuelFraction * 100).round(),
+              ),
             ),
             for (final a in reward?.newAchievements ?? const [])
               HoloChip(
@@ -348,39 +356,38 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
               ),
           ],
         ),
-        for (final n in notes) ...[
+        for (final (n, gold) in notes) ...[
           const SizedBox(height: 6),
           Text(
             n,
             style: TextStyle(
-              color:
-                  n.startsWith('★') ||
-                      n.startsWith('Enjoying') ||
-                      n.startsWith(_garageNotePrefix)
-                  ? const Color(0xCCFFD166)
-                  : Colors.white38,
+              color: gold ? const Color(0xCCFFD166) : Colors.white38,
               fontSize: 12,
             ),
           ),
         ],
         if (isChallengeMode &&
-            GamesService.dailyBoardAvailable(NarrowHaulGame.dispatchTier())) ...[
+            GamesService.dailyBoardAvailable(
+              NarrowHaulGame.dispatchTier(),
+            )) ...[
           const SizedBox(height: 8),
           HoloButton(
             key: const ValueKey('daily-board'),
-            label: "Today's board · ${NarrowHaulGame.dispatchTier().title} pilots",
+            label: s.resultDailyBoard(NarrowHaulGame.dispatchTier().title),
             icon: Icons.leaderboard_rounded,
             variant: HoloVariant.ghost,
             height: 34,
             fontSize: 10.5,
-            onPressed: () => GamesService.showDailyLeaderboard(NarrowHaulGame.dispatchTier()),
+            onPressed: () => GamesService.showDailyLeaderboard(
+              NarrowHaulGame.dispatchTier(),
+            ),
           ),
         ],
         if (game.canDoubleCurrency) ...[
           const SizedBox(height: 10),
           RewardedButton(
-            label: 'Double coins',
-            note: 'Watch an ad',
+            label: s.resultDoubleCoins,
+            note: s.resultWatchAd,
             icon: Icons.ondemand_video_rounded,
             placement: AdPlacement.doubleCoins,
             onReward: () async {
@@ -395,9 +402,9 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
         if (_showFullGameOffer) ...[
           const SizedBox(height: 8),
           HoloButton(
-            label:
-                'Full Game · Expeditions, no ads · '
-                '${MonetizationService.instance.priceOf(ProductIds.fullGame)}',
+            label: s.resultFullGameOffer(
+              MonetizationService.instance.priceOf(ProductIds.fullGame),
+            ),
             icon: Icons.all_inclusive_rounded,
             variant: HoloVariant.ghost,
             height: 34,
@@ -415,7 +422,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
       children: [
         Expanded(
           child: HoloButton(
-            label: 'Hangar',
+            label: s.commonHangar,
             icon: Icons.home_rounded,
             sound: UiSound.back,
             onPressed: _leaving
@@ -428,7 +435,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
           child: Builder(
             builder: (context) => HoloButton(
               key: const ValueKey('share-run'),
-              label: 'Share',
+              label: s.resultShare,
               icon: Icons.ios_share_rounded,
               onPressed: () => shareRun(
                 context,
@@ -444,10 +451,10 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
           flex: 2,
           child: HoloButton.primary(
             label: isChallengeMode
-                ? 'Done'
+                ? s.resultDone
                 : isLastLevel
-                ? 'Replay'
-                : 'Next mission',
+                ? s.resultReplay
+                : s.resultNextMission,
             icon: isChallengeMode
                 ? Icons.check_rounded
                 : isLastLevel
@@ -502,7 +509,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
       time: formatFlightTime(game.lastLevelTimeSeconds),
       fuelPct: (game.lastLevelFuelFraction * 100).round(),
       cargo: game.isChallengeMode ? null : storyFor(def.saveId)?.cargo,
-      badge: _badge(game.lastRunReward),
+      badge: _badge(game.lastRunReward, kEnglishStrings),
       dailyTier: game.isChallengeMode
           ? NarrowHaulGame.dispatchTier().title
           : null,
@@ -510,20 +517,25 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   }
 
   /// What the next star would have taken — the actionable "why".
-  String? _missedStarHint(NarrowHaulGame game, int stars, double time) {
+  String? _missedStarHint(
+    NarrowHaulGame game,
+    int stars,
+    double time,
+    AppLocalizations s,
+  ) {
     if (stars >= 3) return null;
     final spec = game.currentLevelDef.stars;
     final fuelPct = (game.lastLevelFuelFraction * 100).round();
     if (stars == 2) {
       if (game.lastLevelFuelFraction < spec.star3Fuel) {
-        return '★★★ needs ${(spec.star3Fuel * 100).round()}% fuel left (you had $fuelPct%)';
+        return s.resultMissed3StarFuel((spec.star3Fuel * 100).round(), fuelPct);
       }
       // Fuel and time were enough: a cap (continue, guide, carried weapons)
       // took the third star, and its own note says so.
       if (time <= spec.star3Time) return null;
-      return '★★★ needs a time under ${spec.star3Time.round()}s';
+      return s.resultMissed3StarTime(spec.star3Time.round());
     }
-    return '★★ needs ${(spec.star2Fuel * 100).round()}% fuel left (you had $fuelPct%)';
+    return s.resultMissed2StarFuel((spec.star2Fuel * 100).round(), fuelPct);
   }
 }
 
@@ -538,7 +550,8 @@ class XpSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lines = foldXpLines(reward.xp.lines);
+    final s = context.l10n;
+    final lines = foldXpLines(reward.xp.lines, strings: s);
     return AnimatedBuilder(
       animation: anim,
       builder: (context, _) {
@@ -557,9 +570,9 @@ class XpSummary extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Expanded(child: PanelTitle('Pilot XP')),
+                Expanded(child: PanelTitle(s.rewardPilotXp)),
                 Text(
-                  '+${reward.xp.total} XP',
+                  s.rewardXpTotal(reward.xp.total),
                   style: hudLabel(13, color: SpaceColors.cyan),
                 ),
               ],
@@ -606,7 +619,11 @@ class XpSummary extends StatelessWidget {
   /// chips below name each of them), then folds anything past [_maxLines]
   /// into a single "+N more" line.
   @visibleForTesting
-  static List<XpLine> foldXpLines(List<XpLine> lines) {
+  static List<XpLine> foldXpLines(
+    List<XpLine> lines, {
+    AppLocalizations? strings,
+  }) {
+    final s = strings ?? kEnglishStrings;
     const prefix = 'Achievement: ';
     final achievements = lines.where((l) => l.label.startsWith(prefix));
     var out = lines;
@@ -618,7 +635,9 @@ class XpSummary extends StatelessWidget {
         if (!l.label.startsWith(prefix)) {
           out.add(l);
         } else if (!added) {
-          out.add(XpLine('Achievements ×${achievements.length}', total));
+          out.add(
+            XpLine(s.rewardAchievementsFolded(achievements.length), total),
+          );
           added = true;
         }
       }
@@ -628,7 +647,7 @@ class XpSummary extends StatelessWidget {
     return [
       ...out.take(_maxLines - 1),
       XpLine(
-        '${rest.length} more bonuses',
+        s.rewardMoreBonuses(rest.length),
         rest.fold<int>(0, (sum, l) => sum + l.xp),
       ),
     ];

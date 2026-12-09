@@ -16,6 +16,7 @@ class _PurchasesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = MonetizationService.instance;
+    final l = context.l10n;
     return ValueListenableBuilder<int>(
       valueListenable: m.entitlements,
       builder: (context, _, _) {
@@ -37,32 +38,26 @@ class _PurchasesSection extends StatelessWidget {
             if (fullGame)
               _row(
                 icon: Icons.all_inclusive_rounded,
-                title: 'Full Game',
-                subtitle:
-                    'Every Expedition, and no ads between missions. '
-                    'Yours for good.',
+                title: l.storeFullGame,
+                subtitle: l.storeFullGameBlurb,
                 trailing: m.priceOf(ProductIds.fullGame),
                 onTap: () => buyWithFeedback(context, ProductIds.fullGame),
               ),
             if (supporter)
               _row(
                 icon: Icons.diamond_outlined,
-                title: 'Supporter Pack',
+                title: l.storeSupporterPack,
                 subtitle: ProgressService.instance.hasFullGame
-                    ? 'Supporter Livery + ${ProductIds.supporterCoins} 💰 '
-                          '(you already own the Full Game)'
-                    : 'Full Game + Supporter Livery + '
-                          '${ProductIds.supporterCoins} 💰',
+                    ? l.storeSupporterBlurbOwned(ProductIds.supporterCoins)
+                    : l.storeSupporterBlurb(ProductIds.supporterCoins),
                 trailing: m.priceOf(ProductIds.supporterPack),
                 onTap: () => buyWithFeedback(context, ProductIds.supporterPack),
               ),
             if (fleet)
               _row(
                 icon: Icons.flight_rounded,
-                title: 'Fleet Pass',
-                subtitle:
-                    'Every ship now, and every ship to come. '
-                    'Each one is also earned by play.',
+                title: l.storeFleetPass,
+                subtitle: l.storeFleetPassBlurb,
                 trailing: m.priceOf(ProductIds.fleetPass),
                 onTap: () => buyWithFeedback(context, ProductIds.fleetPass),
               ),
@@ -70,30 +65,30 @@ class _PurchasesSection extends StatelessWidget {
               _row(
                 icon: Icons.favorite_rounded,
                 title: ProgressService.instance.hasFullGame
-                    ? 'Full Game'
-                    : 'Ads removed',
-                subtitle: 'Thanks for supporting Narrow Haul!',
+                    ? l.storeFullGame
+                    : l.storeAdsRemoved,
+                subtitle: l.storeThanksSupporting,
               ),
             if (m.adFreeUntil case final until?)
               _row(
                 icon: Icons.favorite_rounded,
-                title:
-                    'Ad-free until '
-                    '${MaterialLocalizations.of(context).formatShortMonthDay(until)}',
-                subtitle: 'Thanks for your support!',
+                title: l.storeAdFreeUntil(
+                  MaterialLocalizations.of(context).formatShortMonthDay(until),
+                ),
+                subtitle: l.storeThanksSupport,
               ),
             if (m.storeAvailable)
               _row(
                 icon: Icons.restore_rounded,
-                title: 'Restore purchases',
+                title: l.storeRestore,
                 onTap: () => restoreWithFeedback(context),
               ),
             // Dev builds only: drop sandbox test purchases so ads show again.
             if (!kReleaseMode && ProgressService.instance.hasPurchased)
               _row(
                 icon: Icons.bug_report_outlined,
-                title: 'Reset purchases (dev)',
-                subtitle: 'Forget test purchases on this device',
+                title: l.storeResetDev,
+                subtitle: l.storeResetDevBlurb,
                 onTap: () async {
                   await ProgressService.instance.debugClearPurchases();
                   m.entitlements.value++;
@@ -106,8 +101,8 @@ class _PurchasesSection extends StatelessWidget {
                   ? const SizedBox.shrink()
                   : _row(
                       icon: Icons.privacy_tip_outlined,
-                      title: 'Privacy options',
-                      subtitle: 'Change your ad consent choices',
+                      title: l.storePrivacyOptions,
+                      subtitle: l.storePrivacyOptionsBlurb,
                       onTap: m.showPrivacyOptions,
                     ),
             ),
@@ -151,23 +146,24 @@ class _AboutSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (GamesService.supported) const _GamesRows(),
         _linkRow(
           Icons.shield_outlined,
-          'Privacy policy',
+          l.settingsPrivacyPolicy,
           () => _open(_privacyUrl),
         ),
         _linkRow(
           Icons.help_outline_rounded,
-          'Support',
+          l.settingsSupport,
           () => _open(_supportUrl),
         ),
         _linkRow(
           Icons.mail_outline_rounded,
-          'Send feedback · ideas',
+          l.settingsFeedback,
           () => openFeedbackMail(
             context,
             levelId: game.currentLevelDef.saveId,
@@ -175,19 +171,19 @@ class _AboutSection extends StatelessWidget {
           ),
         ),
         if (!game.isPaused)
-          _linkRow(Icons.favorite_border_rounded, 'Credits · Approved by', () {
+          _linkRow(Icons.favorite_border_rounded, l.settingsCredits, () {
             game.closeSettings();
             game.creditsVisible.value = true;
           }),
         _linkRow(
           Icons.description_outlined,
-          'Open-source licenses',
+          l.settingsLicenses,
           () => openLicenses(context),
         ),
         if (!game.isPaused)
           _linkRow(
             Icons.restart_alt_rounded,
-            'Reset progress',
+            l.settingsResetProgress,
             () => _confirmReset(context),
             color: const Color(0xFFFF6B6B),
           ),
@@ -207,7 +203,7 @@ class _AboutSection extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => HoloDialog(
-        title: 'Reset progress?',
+        title: context.l10n.settingsResetTitle,
         accent: SpaceColors.red,
         maxWidth: 440,
         scrim: Colors.transparent,
@@ -215,25 +211,27 @@ class _AboutSection extends StatelessWidget {
           children: [
             Expanded(
               child: HoloButton(
-                label: 'Cancel',
+                label: context.l10n.commonCancel,
                 onPressed: () => Navigator.of(context).pop(false),
               ),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: HoloButton(
-                label: 'Reset',
+                label: context.l10n.settingsResetButton,
                 accent: SpaceColors.red,
                 onPressed: () => Navigator.of(context).pop(true),
               ),
             ),
           ],
         ),
-        child: const Text(
-          'This erases your stars, times, rank, coins, achievements and Garage '
-          'items. Purchases (ad removal, Supporter Livery) and settings are '
-          'kept. This cannot be undone.',
-          style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.35),
+        child: Text(
+          context.l10n.settingsResetBody,
+          style: const TextStyle(
+            color: Colors.white70,
+            fontSize: 13,
+            height: 1.35,
+          ),
         ),
       ),
     );
@@ -267,6 +265,7 @@ class _GamesRows extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = GamesService.platformName;
+    final l = context.l10n;
     return ValueListenableBuilder<bool>(
       valueListenable: GamesService.signedIn,
       builder: (context, signedIn, _) => signedIn
@@ -275,21 +274,21 @@ class _GamesRows extends StatelessWidget {
               children: [
                 HoloListRow(
                   icon: Icons.emoji_events_outlined,
-                  title: '$name achievements',
-                  subtitle: 'Progress saved to the cloud',
+                  title: l.settingsGamesAchievements(name),
+                  subtitle: l.settingsGamesAchievementsBlurb,
                   onTap: GamesService.showAchievements,
                 ),
                 HoloListRow(
                   icon: Icons.leaderboard_outlined,
-                  title: 'Star leaderboard',
+                  title: l.settingsStarLeaderboard,
                   onTap: GamesService.showLeaderboard,
                 ),
               ],
             )
           : HoloListRow(
               icon: Icons.cloud_sync_outlined,
-              title: 'Sign in to $name',
-              subtitle: 'Cloud save, achievements, leaderboard',
+              title: l.settingsGamesSignIn(name),
+              subtitle: l.settingsGamesSignInBlurb,
               onTap: () => unawaited(GamesService.signIn()),
             ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 
 /// The game's own entries (registered in `main()`), listed before the
@@ -106,8 +107,10 @@ class _LicensesScreenState extends State<LicensesScreen> {
       child: Material(
         color: SpaceColors.bg,
         child: SpaceScreen(
-          title: 'Open-source licenses',
-          backLabel: inText ? 'Licenses' : 'Settings',
+          title: context.l10n.settingsLicenses,
+          backLabel: inText
+              ? context.l10n.miscLicensesBack
+              : context.l10n.commonSettings,
           onBack: _back,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
@@ -123,7 +126,7 @@ class _LicensesScreenState extends State<LicensesScreen> {
     if (groups == null) {
       return Center(
         child: Text(
-          'LOADING…',
+          context.l10n.miscLoading,
           style: hudLabel(12, color: SpaceColors.textDim, spacing: 2.4),
         ),
       );
@@ -150,7 +153,7 @@ class _LicensesScreenState extends State<LicensesScreen> {
 
   Widget _list(List<LicenseGroup> groups, {required bool highlight}) {
     return HoloPanel(
-      title: '${groups.length} packages',
+      title: context.l10n.miscLicensesPackages(groups.length),
       padding: const EdgeInsets.fromLTRB(12, 12, 6, 8),
       child: ListView.builder(
         itemCount: groups.length + 1,
@@ -229,10 +232,13 @@ class _Intro extends StatelessWidget {
       children: [
         Text('NARROW HAUL', style: hudLabel(13, spacing: 2.4)),
         const SizedBox(height: 2),
-        const Text(
-          '© 2026 zafrk. Built with open-source software. '
-          'Thanks to everyone who made these.',
-          style: TextStyle(fontSize: 11, height: 1.35, color: Colors.white54),
+        Text(
+          context.l10n.miscLicensesIntro,
+          style: const TextStyle(
+            fontSize: 11,
+            height: 1.35,
+            color: Colors.white54,
+          ),
         ),
       ],
     ),
@@ -295,7 +301,10 @@ class _PackageRow extends StatelessWidget {
             if (own)
               Padding(
                 padding: const EdgeInsets.only(left: 6),
-                child: Text('GAME', style: hudLabel(9, color: accent)),
+                child: Text(
+                  context.l10n.miscLicensesGame,
+                  style: hudLabel(9, color: accent),
+                ),
               ),
           ],
         ),

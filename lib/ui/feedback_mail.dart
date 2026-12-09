@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/rank_service.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -43,6 +44,7 @@ Future<void> openFeedbackMail(
 }) async {
   Analytics.log('feedback_opened', {'source': source});
   final messenger = ScaffoldMessenger.maybeOf(context);
+  final l = context.l10n;
   var version = '?';
   try {
     final info = await PackageInfo.fromPlatform();
@@ -61,9 +63,9 @@ Future<void> openFeedbackMail(
   if (opened || messenger == null) return;
   messenger.showSnackBar(
     SnackBar(
-      content: const Text('No mail app found. Write to $kFeedbackEmail'),
+      content: Text(l.miscNoMailApp(kFeedbackEmail)),
       action: SnackBarAction(
-        label: 'Copy',
+        label: l.miscCopy,
         onPressed: () =>
             Clipboard.setData(const ClipboardData(text: kFeedbackEmail)),
       ),

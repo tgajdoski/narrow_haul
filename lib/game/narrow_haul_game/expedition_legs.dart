@@ -50,9 +50,7 @@ extension GameExpeditionLegs on NarrowHaulGame {
       _comms?.say(CommsLine(
         id: 'tow_tip',
         callsign: 'TOWER',
-        text: desktop
-            ? 'Line control is yours: E drops the pod, Z and X reel it in and out.'
-            : 'Line control is yours: tap TOW to drop the pod, drag it to reel the line.',
+        text: desktop ? strings.commsTowTipDesktop : strings.commsTowTipTouch,
       ));
     }));
   }
@@ -137,8 +135,7 @@ extension GameExpeditionLegs on NarrowHaulGame {
       CommsLine(
         id: 'leg_$legIndex',
         callsign: 'OPS',
-        text: 'Pod $legIndex delivered. Tanks full, this pad saves your place. '
-            'Leg ${legIndex + 1} of $legCount: pod marked.',
+        text: strings.commsLegDelivered(legIndex, legIndex + 1, legCount),
       ),
       urgent: true,
     );

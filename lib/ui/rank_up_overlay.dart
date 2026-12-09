@@ -7,6 +7,7 @@ import 'package:narrow_haul/game/services/haptics.dart';
 import 'package:narrow_haul/game/services/cosmetics_service.dart';
 import 'package:narrow_haul/game/services/garage_notices.dart';
 import 'package:narrow_haul/game/services/rank_service.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/career_widgets.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 
@@ -39,7 +40,11 @@ class _RankUpOverlayState extends State<RankUpOverlay>
     final reward = widget.game.lastRunReward;
     if (reward == null) return <CosmeticItem>[];
     return [
-      for (var i = reward.rankBefore.index + 1; i <= reward.rankAfter.index; i++)
+      for (
+        var i = reward.rankBefore.index + 1;
+        i <= reward.rankAfter.index;
+        i++
+      )
         ...unlocksAtRank(CosmeticsService.all, i),
     ];
   }();
@@ -60,8 +65,9 @@ class _RankUpOverlayState extends State<RankUpOverlay>
     if (mounted) setState(() {});
   }
 
-  Widget _unlockRow(CosmeticItem item) {
-    final fitted = CosmeticsService.getSavedEquippedId(item.category) == item.id;
+  Widget _unlockRow(CosmeticItem item, AppLocalizations s) {
+    final fitted =
+        CosmeticsService.getSavedEquippedId(item.category) == item.id;
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Row(
@@ -82,9 +88,7 @@ class _RankUpOverlayState extends State<RankUpOverlay>
                   ),
                 ),
                 Text(
-                  isGear(item)
-                      ? 'Free · new tow gear in your Garage'
-                      : 'Free · in your Garage',
+                  isGear(item) ? s.rankUpFreeGear : s.rankUpFreeLook,
                   style: const TextStyle(color: Colors.white54, fontSize: 11),
                 ),
               ],
@@ -93,12 +97,12 @@ class _RankUpOverlayState extends State<RankUpOverlay>
           if (fitted)
             HoloChip(
               icon: Icons.check_rounded,
-              label: isGear(item) ? 'FITTED' : 'EQUIPPED',
+              label: isGear(item) ? s.rankUpFitted : s.rankUpEquipped,
               color: SpaceColors.gold,
             )
           else
             HoloButton(
-              label: isGear(item) ? 'Fit now' : 'Use now',
+              label: isGear(item) ? s.rankUpFitNow : s.rankUpUseNow,
               accent: SpaceColors.gold,
               height: 32,
               fontSize: 11,
@@ -114,11 +118,13 @@ class _RankUpOverlayState extends State<RankUpOverlay>
   Widget build(BuildContext context) {
     final reward = widget.game.lastRunReward;
     if (reward == null) return const SizedBox.shrink();
+    final s = context.l10n;
     final rank = reward.rankAfter;
     final scale = CurvedAnimation(parent: _anim, curve: Curves.elasticOut);
     final next = nextRank(rank);
-    final nextItems =
-        next == null ? const <CosmeticItem>[] : unlocksAtRank(CosmeticsService.all, next.index);
+    final nextItems = next == null
+        ? const <CosmeticItem>[]
+        : unlocksAtRank(CosmeticsService.all, next.index);
 
     return GestureDetector(
       onTap: () {
@@ -141,9 +147,12 @@ class _RankUpOverlayState extends State<RankUpOverlay>
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'PROMOTED',
-                    style: hudLabel(13, color: SpaceColors.cyan, spacing: 6),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      s.rankUpPromoted,
+                      style: hudLabel(13, color: SpaceColors.cyan, spacing: 6),
+                    ),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -163,25 +172,33 @@ class _RankUpOverlayState extends State<RankUpOverlay>
                   if (rankUpBonus(rank) > 0) ...[
                     const SizedBox(height: 4),
                     Text(
-                      'Promotion bonus +${rankUpBonus(rank)} 💰',
+                      s.rankUpPromotionBonus(rankUpBonus(rank)),
                       style: const TextStyle(
                         color: SpaceColors.green,
                         fontSize: 13,
                       ),
                     ),
                   ],
-                  for (final item in _unlocks) _unlockRow(item),
+                  for (final item in _unlocks) _unlockRow(item, s),
                   if (next != null) ...[
                     const SizedBox(height: 8),
                     Text(
-                      'Next: ${next.title} at ${next.minXp} XP'
-                      '${nextItems.isEmpty ? '' : ' · ${nextItems.map((i) => i.name).join(', ')}'}',
-                      style: const TextStyle(color: Colors.white38, fontSize: 11.5),
+                      nextItems.isEmpty
+                          ? s.rankUpNext(next.title, next.minXp)
+                          : s.rankUpNextWithItems(
+                              next.title,
+                              next.minXp,
+                              nextItems.map((i) => i.name).join(', '),
+                            ),
+                      style: const TextStyle(
+                        color: Colors.white38,
+                        fontSize: 11.5,
+                      ),
                     ),
                   ],
                   const SizedBox(height: 14),
                   HoloButton.primary(
-                    label: 'Continue',
+                    label: s.rankUpContinue,
                     accent: SpaceColors.gold,
                     height: 44,
                     fontSize: 14,

@@ -3,8 +3,10 @@ import 'dart:math' as math;
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/components/hud_holo.dart';
+import 'package:narrow_haul/game/components/hud_strings.dart';
 import 'package:narrow_haul/game/components/hud_text.dart';
 import 'package:narrow_haul/game/level/cave/level_spec.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 /// A horizontal fuel gauge drawn directly to viewport canvas.
 class FuelGaugeHud extends PositionComponent {
@@ -87,7 +89,7 @@ class FuelGaugeHud extends PositionComponent {
     drawStroke(canvas, plate, HudColors.cyan.withValues(alpha: 0.7), 1.4);
 
     final label = _fuelLabel.layout(
-      TextSpan(text: 'FUEL', style: hudFont(9, const Color(0xB3FFFFFF))),
+      TextSpan(text: hudStrings.hudFuel, style: hudFont(9, const Color(0xB3FFFFFF))),
     );
     label.paint(
       canvas,
@@ -144,7 +146,7 @@ class FuelGaugeHud extends PositionComponent {
     if (low) {
       final tp = _lowLabel.layout(
         TextSpan(
-          text: 'LOW FUEL',
+          text: hudStrings.hudLowFuel,
           style: hudFont(
             11,
             HudColors.warn.withValues(alpha: quantizeAlpha(blink)),
@@ -290,11 +292,12 @@ class LevelInfoHud extends PositionComponent {
         ? 2
         : 1;
     final left = tier == 3 ? (s.star3Time - elapsed).ceil() : 0;
-    final key = ((elapsed * 10).round(), tier, left, s);
+    final strings = hudStrings;
+    final key = ((elapsed * 10).round(), tier, left, s, strings);
     final cached = _span;
     if (cached != null && key == _spanKey) return cached;
     _spanKey = key;
-    final (targetStars, hint, color) = _target();
+    final (targetStars, hint, color) = _target(strings);
     return _span = TextSpan(
       style: const TextStyle(
         fontSize: 12,
@@ -315,18 +318,18 @@ class LevelInfoHud extends PositionComponent {
   }
 
   TextSpan? _span;
-  (int, int, int, StarSpec)? _spanKey;
+  (int, int, int, StarSpec, AppLocalizations)? _spanKey;
 
-  (int, String, Color) _target() {
+  (int, String, Color) _target(AppLocalizations strings) {
     final s = starSpec;
     if (s.earnsThree(fuelFraction, elapsed)) {
       final left = (s.star3Time - elapsed).ceil();
-      return (3, 'keep ≥${(s.star3Fuel * 100).round()}% fuel · ${left}s left', HudColors.star);
+      return (3, strings.hudTargetThree((s.star3Fuel * 100).round(), left), HudColors.star);
     }
     if (s.earnsTwo(fuelFraction)) {
-      return (2, 'keep ≥${(s.star2Fuel * 100).round()}% fuel', const Color(0xFFE0E0E0));
+      return (2, strings.hudTargetTwo((s.star2Fuel * 100).round()), const Color(0xFFE0E0E0));
     }
-    return (1, 'deliver the cargo', const Color(0xFFB0B0B0));
+    return (1, strings.hudTargetOne, const Color(0xFFB0B0B0));
   }
 
   static String _fmt(double s) {

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../game/services/audio_service.dart';
 import '../game/services/error_reporter.dart';
+import '../l10n/l10n.dart';
 import 'fonts.dart';
 import 'launch_intro.dart' show kReadyFallback;
 import 'space_ui.dart';
@@ -214,7 +215,7 @@ class _DeliveredByScreenState extends State<DeliveredByScreen>
               child: Transform.translate(
                 offset: Offset(0, -16 * (1 - title)),
                 child: Text(
-                  'APPROVED BY',
+                  context.l10n.miscApprovedBy,
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                     fontFamily: kDisplayFont,
                     color: _accent,

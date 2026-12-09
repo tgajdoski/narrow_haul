@@ -1,3 +1,4 @@
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -179,7 +180,12 @@ typedef DeliveryBooking = ({RunReward reward, bool dailyFirst});
 /// XP and coins, and the analytics that go with them. No game state: the
 /// game turns what it has into [DeliveryFacts] and shows the [RunReward].
 abstract final class DeliveryBooker {
-  static Future<DeliveryBooking> book(DeliveryFacts f) async {
+  /// [strings]: the XP line labels' language (English by default).
+  static Future<DeliveryBooking> book(
+    DeliveryFacts f, {
+    AppLocalizations? strings,
+  }) async {
+    final t = strings ?? kEnglishStrings;
     final progress = ProgressService.instance;
     final def = f.level;
     final stars = f.stars;
@@ -243,6 +249,7 @@ abstract final class DeliveryBooker {
       unawaited(progress.markDailyChallengeComplete());
       unawaited(progress.saveDailyBestTime(elapsed));
       runXp = computeRunXp(
+        strings: t,
         challenge: true,
         firstClear: false,
         newStars: 0,
@@ -286,6 +293,7 @@ abstract final class DeliveryBooker {
       }
 
       runXp = computeRunXp(
+        strings: t,
         challenge: false,
         firstClear: prevStars == 0,
         newStars: earnedStars,
@@ -304,6 +312,7 @@ abstract final class DeliveryBooker {
       allContractsDone,
       contractCoins,
     ) = await ContractsService.recordDelivery(
+      strings: t,
       DeliveryEvent(
         worldIndex: worldIndex,
         challenge: f.challenge,
@@ -324,7 +333,7 @@ abstract final class DeliveryBooker {
     if (f.reactorEscape) {
       unawaited(progress.incrementStat(ProgressService.statReactorEscapes));
       if (await progress.markOnce('reactor_${def.saveId}')) {
-        combatLines.add(const XpLine('Reactor escape', kReactorEscapeXp));
+        combatLines.add(XpLine(t.xpReactorEscape, kReactorEscapeXp));
         currency += (kReactorEscapeCurrency * currencyMul).round();
       }
     }
@@ -332,7 +341,7 @@ abstract final class DeliveryBooker {
     // Mystery salvage: flying a curse home pays a little grit bonus.
     if (f.curses.isNotEmpty) {
       final curse = f.curses.last;
-      combatLines.add(XpLine('Grit: ${_titleCase(curse.name)}', kSalvageGritXp));
+      combatLines.add(XpLine(t.xpGrit(_titleCase(curse.name)), kSalvageGritXp));
       currency += (kSalvageGritCoins * currencyMul).round();
       unawaited(progress.incrementStat(ProgressService.statSalvageGrit));
     }
@@ -346,7 +355,7 @@ abstract final class DeliveryBooker {
       ...runXp.lines,
       ...combatLines,
       ...contractLines,
-      for (final a in unlocked) XpLine('Achievement: ${a.title}', 100),
+      for (final a in unlocked) XpLine(t.xpAchievement(a.title), 100),
     ]);
 
     // Rank achievements depend on the XP just earned (and pay XP themselves).
@@ -357,7 +366,7 @@ abstract final class DeliveryBooker {
       unlocked.addAll(rankUnlocks);
       xp = XpBreakdown([
         ...xp.lines,
-        for (final a in rankUnlocks) XpLine('Achievement: ${a.title}', 100),
+        for (final a in rankUnlocks) XpLine(t.xpAchievement(a.title), 100),
       ]);
     }
     final xpAfter = xpBefore + xp.total;
@@ -421,7 +430,9 @@ abstract final class DeliveryBooker {
     if (f.reactorEscape) candidates.add(AchievementIds.meltdownEscape);
     if (f.heldFire) candidates.add(AchievementIds.holdFire);
 
-    if (f.fuelLeft >= 0.85 * f.maxFuel) candidates.add(AchievementIds.fuelMiser);
+    if (f.fuelLeft >= 0.85 * f.maxFuel) {
+      candidates.add(AchievementIds.fuelMiser);
+    }
     if (f.seconds < 30) candidates.add(AchievementIds.speedHauler);
 
     final streak = progress.getNoRetryStreak();

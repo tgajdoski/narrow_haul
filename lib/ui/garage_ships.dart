@@ -6,10 +6,33 @@ import 'package:narrow_haul/game/services/monetization_service.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/ship/fleet.dart';
 import 'package:narrow_haul/game/ship/ship_spec.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/garage_stats.dart';
 import 'package:narrow_haul/ui/ship_showcase.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/ui/store_feedback.dart';
+
+/// A ship's defining trait in [l]'s language (mirrors `shipTrait` in
+/// `fleet.dart`, which stays English for tools and tests).
+String localizedShipTrait(ShipSpec s, AppLocalizations l) {
+  if (s.armed) return l.shipsTraitCannon;
+  if (s.hoverAssist) return l.shipsTraitHoverAssist;
+  if (s.autoLevel) return l.shipsTraitAutoLevels;
+  if (s.ropeLengthMul > 1) return l.shipsTraitLongWinch;
+  if (s.hullScale < 1) return l.shipsTraitCompactHull;
+  return l.shipsTraitAllRounder;
+}
+
+/// Why a ship can't fly a level, in [l]'s language (mirrors
+/// [ShipFit.reason]).
+String localizedFitReason(ShipFit fit, AppLocalizations l) => switch (fit) {
+  ShipFit.ok => '',
+  ShipFit.tooBig => l.shipsFitTooBig,
+  ShipFit.lowLift => l.shipsFitLowLift,
+  ShipFit.lowFuel => l.shipsFitLowFuel,
+  ShipFit.needsCannon => l.shipsFitNeedsCannon,
+  ShipFit.parOnly => l.shipsFitParOnly,
+};
 
 /// Garage → Ships: the whole fleet, what each flies like, and how to get the
 /// ones not in the hangar yet (type rating, coins or the store). Owned ships
@@ -39,7 +62,8 @@ class ShipHangar extends StatefulWidget {
 }
 
 class _ShipHangarState extends State<ShipHangar> {
-  late ShipSpec _shown = kShips[FleetService.preferred] ??
+  late ShipSpec _shown =
+      kShips[FleetService.preferred] ??
       LevelRegistry.shipFor(LevelRegistry.nextLevelIndex());
 
   Future<void> _setDefault(String? id) async {
@@ -103,6 +127,7 @@ class _ShipHangarState extends State<ShipHangar> {
 
   Widget _turntable() {
     final owned = FleetService.owns(_shown.id);
+    final trait = localizedShipTrait(_shown, context.l10n);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 0, 6),
       child: Column(
@@ -113,15 +138,19 @@ class _ShipHangarState extends State<ShipHangar> {
               child: ShipShowcase(
                 key: const ValueKey('ships-turntable'),
                 ship: _shown,
-                livery: CosmeticsService.getEquippedId(CosmeticsService.catShip),
-                plume: CosmeticsService.getEquippedId(CosmeticsService.catPlume),
+                livery: CosmeticsService.getEquippedId(
+                  CosmeticsService.catShip,
+                ),
+                plume: CosmeticsService.getEquippedId(
+                  CosmeticsService.catPlume,
+                ),
                 accent: widget.accent,
               ),
             ),
           ),
           Text(_shown.name.toUpperCase(), style: hudLabel(13, spacing: 2)),
           Text(
-            owned ? shipTrait(_shown) : '🔒 ${shipTrait(_shown)}',
+            owned ? trait : '🔒 $trait',
             style: TextStyle(
               color: owned ? Colors.white60 : SpaceColors.gold,
               fontSize: 11,
@@ -146,6 +175,7 @@ class _MissionShipRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: GestureDetector(
@@ -159,23 +189,30 @@ class _MissionShipRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           child: Row(
             children: [
-              const Icon(Icons.auto_awesome_rounded, color: Colors.white70, size: 22),
+              const Icon(
+                Icons.auto_awesome_rounded,
+                color: Colors.white70,
+                size: 22,
+              ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Mission ship',
-                      style: TextStyle(
+                      l.shipsMissionShip,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,
                         fontSize: 15,
                       ),
                     ),
                     Text(
-                      'Each mission flies the ship it was built for.',
-                      style: TextStyle(color: Colors.white60, fontSize: 11),
+                      l.shipsMissionShipBlurb,
+                      style: const TextStyle(
+                        color: Colors.white60,
+                        fontSize: 11,
+                      ),
                     ),
                   ],
                 ),
@@ -183,7 +220,7 @@ class _MissionShipRow extends StatelessWidget {
               if (selected)
                 HoloChip(
                   icon: Icons.check_rounded,
-                  label: 'DEFAULT',
+                  label: l.shipsDefault,
                   color: accent,
                   highlight: true,
                 ),
@@ -223,11 +260,12 @@ class ShipTile extends StatelessWidget {
     final owned = source != ShipSource.locked;
     final coins = ProgressService.instance.getCosmeticCurrency();
     final price = FleetService.coinPrice(ship.id);
+    final l = context.l10n;
     final Widget status;
     if (isDefault) {
       status = HoloChip(
         icon: Icons.check_rounded,
-        label: 'DEFAULT',
+        label: l.shipsDefault,
         color: accent,
         highlight: true,
       );
@@ -236,11 +274,15 @@ class ShipTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.end,
         mainAxisSize: MainAxisSize.min,
         children: [
-          const HoloChip(icon: Icons.add_rounded, label: 'FLY', color: SpaceColors.cyan),
+          HoloChip(
+            icon: Icons.add_rounded,
+            label: l.shipsFly,
+            color: SpaceColors.cyan,
+          ),
           _small(switch (source) {
-            ShipSource.rated => 'type-rated',
-            ShipSource.coins || ShipSource.iap => 'owned',
-            _ => 'stock',
+            ShipSource.rated => l.shipsTypeRated,
+            ShipSource.coins || ShipSource.iap => l.garageOwned,
+            _ => l.shipsStock,
           }, Colors.white54),
         ],
       );
@@ -255,11 +297,13 @@ class ShipTile extends StatelessWidget {
               label: '$price',
               color: coins >= price ? SpaceColors.green : Colors.white38,
             ),
-          _small('or earn: ${kShipEarnedIn[ship.id]}', Colors.white54),
+          _small(l.shipsOrEarn('${kShipEarnedIn[ship.id]}'), Colors.white54),
         ],
       );
     }
-    final cmp = compareTo == null || compareTo!.id == ship.id ? null : compareTo;
+    final cmp = compareTo == null || compareTo!.id == ship.id
+        ? null
+        : compareTo;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: GestureDetector(
@@ -274,9 +318,13 @@ class ShipTile extends StatelessWidget {
           child: Row(
             children: [
               Icon(
-                owned ? Icons.rocket_launch_rounded : Icons.lock_outline_rounded,
+                owned
+                    ? Icons.rocket_launch_rounded
+                    : Icons.lock_outline_rounded,
                 size: 22,
-                color: owned ? Color(ship.tint ?? 0xFFFFFFFF).withValues(alpha: 1) : Colors.white38,
+                color: owned
+                    ? Color(ship.tint ?? 0xFFFFFFFF).withValues(alpha: 1)
+                    : Colors.white38,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -296,21 +344,30 @@ class ShipTile extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          shipTrait(ship).toUpperCase(),
+                          localizedShipTrait(ship, l).toUpperCase(),
                           style: hudLabel(9.5, color: SpaceColors.gold),
                         ),
                         if (news && !isDefault)
-                          _ribbon(owned ? 'NEW' : 'AFFORDABLE',
-                              owned ? SpaceColors.gold : SpaceColors.green),
+                          _ribbon(
+                            owned
+                                ? l.garageRibbonNew
+                                : l.garageRibbonAffordable,
+                            owned ? SpaceColors.gold : SpaceColors.green,
+                          ),
                       ],
                     ),
                     ShipStatsView(ship: ship, compareTo: cmp),
                     Padding(
                       padding: const EdgeInsets.only(top: 3),
                       child: Text(
-                        'Flies ${FleetService.missionsFor(ship)} of '
-                        '${LevelRegistry.totalLevels} missions',
-                        style: const TextStyle(color: Colors.white38, fontSize: 10.5),
+                        l.shipsFliesMissions(
+                          FleetService.missionsFor(ship),
+                          LevelRegistry.totalLevels,
+                        ),
+                        style: const TextStyle(
+                          color: Colors.white38,
+                          fontSize: 10.5,
+                        ),
                       ),
                     ),
                   ],
@@ -325,27 +382,31 @@ class ShipTile extends StatelessWidget {
   }
 
   static Widget _ribbon(String text, Color color) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
-        decoration: ShapeDecoration(color: color, shape: ChamferBorder(cut: 4)),
-        child: Text(
-          text,
-          style: const TextStyle(
-            color: SpaceColors.bg,
-            fontSize: 9,
-            fontWeight: FontWeight.w900,
-            letterSpacing: 0.8,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+    decoration: ShapeDecoration(color: color, shape: ChamferBorder(cut: 4)),
+    child: Text(
+      text,
+      style: const TextStyle(
+        color: SpaceColors.bg,
+        fontSize: 9,
+        fontWeight: FontWeight.w900,
+        letterSpacing: 0.8,
+      ),
+    ),
+  );
 
   static Widget _small(String text, Color color) => Padding(
-        padding: const EdgeInsets.only(top: 3),
-        child: Text(
-          text,
-          textAlign: TextAlign.right,
-          style: TextStyle(color: color, fontSize: 10.5, fontWeight: FontWeight.w600),
-        ),
-      );
+    padding: const EdgeInsets.only(top: 3),
+    child: Text(
+      text,
+      textAlign: TextAlign.right,
+      style: TextStyle(
+        color: color,
+        fontSize: 10.5,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+  );
 }
 
 /// A ship's blurb and five bars (▲▼ against [compareTo]).
@@ -356,6 +417,7 @@ class ShipStatsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final st = ShipStats.of(ship);
     final cmp = compareTo == null ? null : ShipStats.of(compareTo!);
     return Padding(
@@ -363,17 +425,24 @@ class ShipStatsView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(ship.blurb, style: const TextStyle(color: Colors.white60, fontSize: 11)),
+          Text(
+            ship.blurb,
+            style: const TextStyle(color: Colors.white60, fontSize: 11),
+          ),
           const SizedBox(height: 5),
           Wrap(
             spacing: 12,
             runSpacing: 4,
             children: [
-              StatBar(label: 'LIFT', value: st.lift, was: cmp?.lift),
-              StatBar(label: 'TURN', value: st.turn, was: cmp?.turn),
-              StatBar(label: 'RANGE', value: st.range, was: cmp?.range),
-              StatBar(label: 'STEADY', value: st.steady, was: cmp?.steady),
-              StatBar(label: 'SMALL', value: st.compact, was: cmp?.compact),
+              StatBar(label: l.statsLift, value: st.lift, was: cmp?.lift),
+              StatBar(label: l.statsTurn, value: st.turn, was: cmp?.turn),
+              StatBar(label: l.statsRange, value: st.range, was: cmp?.range),
+              StatBar(label: l.statsSteady, value: st.steady, was: cmp?.steady),
+              StatBar(
+                label: l.statsSmall,
+                value: st.compact,
+                was: cmp?.compact,
+              ),
             ],
           ),
         ],
@@ -404,6 +473,7 @@ class ShipOfferDialog extends StatelessWidget {
     final coins = ProgressService.instance.getCosmeticCurrency();
     final price = FleetService.coinPrice(ship.id);
     final canCoins = price != null && coins >= price;
+    final l = context.l10n;
     Future<void> store(String id) async {
       final ok = await buyWithFeedback(context, id);
       onDone(ok && FleetService.owns(ship.id));
@@ -412,9 +482,9 @@ class ShipOfferDialog extends StatelessWidget {
     return HoloDialog(
       accent: accent,
       maxWidth: 460,
-      title: 'Get the ${ship.name}',
+      title: l.shipsGetTitle(ship.name),
       footer: HoloButton(
-        label: 'Not now',
+        label: l.shipsNotNow,
         variant: HoloVariant.ghost,
         height: 40,
         onPressed: () => onDone(false),
@@ -425,15 +495,15 @@ class ShipOfferDialog extends StatelessWidget {
           ShipStatsView(ship: ship),
           const SizedBox(height: 8),
           Text(
-            'Free: fly its type rating, the first mission of '
-            '${kShipEarnedIn[ship.id]}. Or skip ahead now and fly it on every '
-            'mission it fits.',
+            l.shipsFreeRating('${kShipEarnedIn[ship.id]}'),
             style: const TextStyle(color: Colors.white70, fontSize: 12),
           ),
           const SizedBox(height: 10),
           if (price != null)
             HoloButton.primary(
-              label: canCoins ? 'Buy · $price 💰' : 'Need ${price - coins} more 💰',
+              label: canCoins
+                  ? l.garageBuyPrice(price)
+                  : l.shipsNeedMore(price - coins),
               height: 40,
               onPressed: canCoins
                   ? () async {
@@ -445,7 +515,7 @@ class ShipOfferDialog extends StatelessWidget {
           if (m.canBuy(ProductIds.fleetPass) || kFleetPreview) ...[
             const SizedBox(height: 8),
             HoloButton(
-              label: 'Fleet Pass · every ship · ${m.priceOf(ProductIds.fleetPass)}',
+              label: l.shipsFleetPass(m.priceOf(ProductIds.fleetPass)),
               accent: SpaceColors.gold,
               height: 40,
               onPressed: () => store(ProductIds.fleetPass),

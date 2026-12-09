@@ -14,6 +14,7 @@ import 'package:narrow_haul/game/services/reminder_service.dart';
 import 'package:narrow_haul/game/ship/flight_tuning.dart';
 import 'package:narrow_haul/game/ship/tilt_steer.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
+import 'package:narrow_haul/l10n/tuning_labels.dart';
 import 'package:narrow_haul/ui/feedback_mail.dart';
 import 'package:narrow_haul/ui/licenses_screen.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
@@ -46,18 +47,14 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
 
   Future<void> _setReminders(bool v) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final blocked = context.l10n.settingsRemindersBlocked;
     if (!v) {
       await ReminderService.disable();
     } else if (!await ReminderService.enable(where: 'settings')) {
       messenger
         ?..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
-            content: Text(
-              "Notifications are off for Narrow Haul. Turn them on in the phone's Settings.",
-            ),
-            behavior: SnackBarBehavior.floating,
-          ),
+          SnackBar(content: Text(blocked), behavior: SnackBarBehavior.floating),
         );
     }
     if (mounted) setState(() {});
@@ -102,60 +99,60 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final toggles = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         _languageRow(context),
         HoloToggle(
           icon: Icons.volume_up_rounded,
-          title: 'Sound effects',
+          title: l.settingsSoundEffects,
           value: _p.soundEnabled,
           onChanged: (v) => _set(_p.setSoundEnabled, v),
         ),
         HoloToggle(
           icon: Icons.music_note_rounded,
-          title: 'Music',
+          title: l.settingsMusic,
           value: _p.musicEnabled,
           onChanged: (v) => _set(_p.setMusicEnabled, v),
         ),
         HoloToggle(
           icon: Icons.vibration_rounded,
-          title: 'Vibration',
-          subtitle: 'Crash, landing and rope hook',
+          title: l.settingsVibration,
+          subtitle: l.settingsVibrationBlurb,
           value: _p.hapticsEnabled,
           onChanged: (v) => _set(_p.setHapticsEnabled, v),
         ),
         if (ReminderService.supported)
           HoloToggle(
             icon: Icons.notifications_none_rounded,
-            title: 'Reminders',
-            subtitle: 'Daily dispatch and the next run, at most once a day',
+            title: l.settingsReminders,
+            subtitle: l.settingsRemindersBlurb,
             value: _p.remindersEnabled ?? false,
             onChanged: _setReminders,
           ),
         HoloToggle(
           icon: Icons.swap_horiz_rounded,
-          title: 'Left-handed controls',
-          subtitle: 'Thrust on the left, steering on the right',
+          title: l.settingsLeftHanded,
+          subtitle: l.settingsLeftHandedBlurb,
           value: _p.leftHanded,
           onChanged: (v) => _set(_p.setLeftHanded, v),
         ),
         HoloToggle(
           icon: Icons.map_outlined,
-          title: 'Minimap',
+          title: l.settingsMinimap,
           value: _p.minimapEnabled,
           onChanged: (v) => _set(_p.setMinimapEnabled, v),
         ),
         if (MotionInput.available)
           _PresetRow<bool>(
             icon: Icons.screen_rotation_alt_rounded,
-            title: 'Steer with',
+            title: l.settingsSteerWith,
             values: const [true, false],
             value: FlightTuning.tilt,
-            label: (tilt) => tilt ? 'Tilt' : 'Joystick',
-            blurb: (tilt) => tilt
-                ? 'Tilt the phone like a wheel, no stick on screen'
-                : 'The on-screen stick',
+            label: (tilt) => tilt ? l.settingsSteerTilt : l.settingsJoystick,
+            blurb: (tilt) =>
+                tilt ? l.settingsSteerTiltBlurb : l.settingsSteerJoystickBlurb,
             onChanged: (v) {
               setState(() => FlightTuning.tilt = v);
               _p.setTiltSteer(v);
@@ -165,11 +162,11 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
         if (!FlightTuning.tilt || !MotionInput.available)
           _PresetRow<SteerMode>(
             icon: Icons.rotate_right_rounded,
-            title: 'Joystick',
+            title: l.settingsJoystick,
             values: SteerMode.values,
             value: FlightTuning.steer,
-            label: (m) => m.label,
-            blurb: (m) => m.blurb,
+            label: (m) => steerLabel(l, m),
+            blurb: (m) => steerBlurb(l, m),
             onChanged: (m) {
               setState(() => FlightTuning.steer = m);
               _p.setSteerMode(m.name);
@@ -179,11 +176,11 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
         if (FlightTuning.tilt && MotionInput.available) ...[
           _PresetRow<TiltMode>(
             icon: Icons.screen_rotation_rounded,
-            title: 'Tilt mode',
+            title: l.settingsTiltMode,
             values: TiltMode.values,
             value: FlightTuning.tiltMode,
-            label: (m) => m.label,
-            blurb: (m) => m.blurb,
+            label: (m) => tiltModeLabel(l, m),
+            blurb: (m) => tiltModeBlurb(l, m),
             onChanged: (m) {
               setState(() => FlightTuning.tiltMode = m);
               _p.setTiltMode(m.name);
@@ -192,11 +189,11 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
           ),
           _PresetRow<TiltSensitivity>(
             icon: Icons.tune_rounded,
-            title: 'Tilt sensitivity',
+            title: l.settingsTiltSensitivity,
             values: TiltSensitivity.values,
             value: FlightTuning.tiltSensitivity,
-            label: (m) => m.label,
-            blurb: (m) => m.blurb,
+            label: (m) => tiltSensitivityLabel(l, m),
+            blurb: (m) => tiltSensitivityBlurb(l, m),
             onChanged: (m) {
               setState(() => FlightTuning.tiltSensitivity = m);
               _p.setTiltSensitivity(m.name);
@@ -206,11 +203,11 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
         ],
         _PresetRow<CameraMode>(
           icon: Icons.videocam_outlined,
-          title: 'Camera',
+          title: l.settingsCamera,
           values: CameraMode.values,
           value: FlightTuning.camera,
-          label: (m) => m.label,
-          blurb: (m) => m.blurb,
+          label: (m) => cameraLabel(l, m),
+          blurb: (m) => cameraBlurb(l, m),
           onChanged: (m) {
             setState(() => FlightTuning.camera = m);
             _p.setCameraMode(m.name);
@@ -219,10 +216,10 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
         ),
         HoloListRow(
           icon: Icons.zoom_in_rounded,
-          title: 'Zoom',
+          title: l.settingsZoom,
           subtitle: FlightTuning.cameraZoom == 1
-              ? 'Pinch with two fingers in flight (mouse wheel or + / −)'
-              : 'Tap to reset · pinch with two fingers in flight',
+              ? l.settingsZoomBlurb
+              : l.settingsZoomBlurbReset,
           trailing: '${FlightTuning.cameraZoom.toStringAsFixed(1)}×',
           onTap: FlightTuning.cameraZoom == 1
               ? null
@@ -251,11 +248,13 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
                       children: [
                         HoloBackButton(
                           onPressed: _back,
-                          label: widget.game.isPaused ? 'Pause' : 'Hangar',
+                          label: widget.game.isPaused
+                              ? l.commonPause
+                              : l.commonHangar,
                         ),
                         const SizedBox(width: 14),
                         Text(
-                          'SETTINGS',
+                          l.settingsTitle,
                           style: hudLabel(
                             18,
                             color: SpaceColors.cyan,
@@ -274,7 +273,7 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                const PanelTitle('Cockpit'),
+                                PanelTitle(l.settingsCockpit),
                                 const SizedBox(height: 4),
                                 Flexible(
                                   child: SingleChildScrollView(child: toggles),
@@ -293,7 +292,7 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                const PanelTitle('Account & info'),
+                                PanelTitle(l.settingsAccountInfo),
                                 const SizedBox(height: 4),
                                 Flexible(
                                   child: SingleChildScrollView(
@@ -361,7 +360,7 @@ class _PresetRow<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: '$title: ${label(value)}',
+      label: context.l10n.settingsPresetSemantics(title, label(value)),
       child: InkWell(
         onTap: () {
           onChanged(values[(values.indexOf(value) + 1) % values.length]);

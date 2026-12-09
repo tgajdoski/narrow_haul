@@ -4,6 +4,7 @@ import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/components/hud_holo.dart';
 import 'package:narrow_haul/game/components/salvage_glyphs.dart';
+import 'package:narrow_haul/game/components/hud_strings.dart';
 import 'package:narrow_haul/game/components/hud_text.dart';
 import 'package:narrow_haul/game/salvage/salvage.dart';
 
@@ -114,14 +115,15 @@ class SalvageHud extends PositionComponent {
         : spec.effect;
     drawSalvageGlyph(canvas, hexC, 16, face, spinning ? Colors.white : color);
 
-    final title = spinning ? 'SALVAGE  ? ? ?' : spec.name;
+    final strings = hudStrings;
+    final title = spinning ? strings.hudSalvageSpinning : spec.name;
     final name = _name.layout(TextSpan(text: title, style: hudFont(11, Colors.white)));
     name.paint(canvas, const Offset(42, 6));
     final subText = spinning
-        ? 'OPENING…'
+        ? strings.hudSalvageOpening
         : spec.timed
-            ? (spec.good ? 'BOON' : 'CURSE')
-            : (spec.good ? 'BOON · INSTANT' : 'CURSE');
+            ? (spec.good ? strings.hudSalvageBoon : strings.hudSalvageCurse)
+            : (spec.good ? strings.hudSalvageBoonInstant : strings.hudSalvageCurse);
     final sub = _sub.layout(
       TextSpan(text: subText, style: hudFont(8, color.withValues(alpha: 0.9), spacing: 1.2)),
     );

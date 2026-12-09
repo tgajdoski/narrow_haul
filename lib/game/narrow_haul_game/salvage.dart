@@ -255,13 +255,13 @@ extension GameSalvage on NarrowHaulGame {
     switch (e) {
       case SalvageEffect.swarmSting when salvage.takeShakenOff():
         _comms?.say(
-          const CommsLine(id: 'salvage_shaken', callsign: 'TOWER', text: 'Bee\'s gone. Good shake.'),
+          CommsLine(id: 'salvage_shaken', callsign: 'TOWER', text: strings.commsBeeGone),
           urgent: true,
         );
         AchievementService.unlock(AchievementIds.shakeItOff, announce: true);
       case SalvageEffect.compactor:
         _comms?.say(
-          const CommsLine(id: 'salvage_regrow', callsign: 'OPS', text: 'Compactor\'s wearing off. You\'ll grow back when there\'s room.'),
+          CommsLine(id: 'salvage_regrow', callsign: 'OPS', text: strings.commsCompactorEnding),
           urgent: true,
         );
         AudioService.playSizeUp();
@@ -335,7 +335,7 @@ extension GameSalvage on NarrowHaulGame {
     Haptics.medium();
     if (shield) {
       _comms?.say(
-        const CommsLine(id: 'salvage_absorbed', callsign: 'OPS', text: 'Overshield took that one. It\'s gone now.'),
+        CommsLine(id: 'salvage_absorbed', callsign: 'OPS', text: strings.commsOvershieldUsed),
         urgent: true,
       );
     }

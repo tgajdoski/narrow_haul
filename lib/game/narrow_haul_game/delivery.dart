@@ -97,6 +97,7 @@ extension GameDelivery on NarrowHaulGame {
     _currencyDoubled = false;
     final s2 = ship;
     final booking = await DeliveryBooker.book(
+      strings: strings,
       DeliveryFacts(
         level: currentLevelDef,
         levelIndex: levelIndex,

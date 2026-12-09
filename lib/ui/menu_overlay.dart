@@ -18,6 +18,7 @@ import 'package:narrow_haul/ui/reminder_ask.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/ui/tow_art.dart';
 import 'package:narrow_haul/game/overlay_ids.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 /// Main menu ('menu' overlay): the hangar. LAUNCH flies the next mission,
 /// the tile rail opens every other screen, and the top bar carries the
@@ -48,7 +49,12 @@ class _MenuOverlayState extends State<MenuOverlay> {
   bool _asked = false;
 
   void _askWhenClear() {
-    if (_asked || !mounted || game.creditsVisible.value || game.introVisible.value) return;
+    if (_asked ||
+        !mounted ||
+        game.creditsVisible.value ||
+        game.introVisible.value) {
+      return;
+    }
     _asked = true;
     maybeAskForReminders(context);
   }
@@ -67,6 +73,7 @@ class _MenuOverlayState extends State<MenuOverlay> {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.l10n;
     final p = ProgressService.instance;
     final totalStars = LevelRegistry.totalStars();
     final maxStars = LevelRegistry.careerLevels * 3;
@@ -116,7 +123,7 @@ class _MenuOverlayState extends State<MenuOverlay> {
                     HoloChip(
                       icon: Icons.task_alt_rounded,
                       label: [
-                        'DAILY ✓',
+                        s.menuDailyDone,
                         if (streak > 0) '🔥$streak',
                         if (p.getDailyBestTime() case final t?)
                           formatFlightTime(t),
@@ -144,8 +151,12 @@ class _MenuOverlayState extends State<MenuOverlay> {
     );
 
     final launch = HoloButton.primary(
-      label: 'Launch',
-      subtitle: '${world.name} ${indexInWorld + 1} · ${nextDef.name}',
+      label: s.menuLaunch,
+      subtitle: s.menuLaunchSubtitle(
+        world.name,
+        indexInWorld + 1,
+        nextDef.name,
+      ),
       icon: Icons.rocket_launch_rounded,
       sound: UiSound.launch,
       height: 60,
@@ -178,13 +189,13 @@ class _MenuOverlayState extends State<MenuOverlay> {
     final garage = GarageNotices.current();
     final garageNews = garage.fresh.length + FleetService.fresh.length;
     final garageBadge = garageNews > 0
-        ? '$garageNews NEW'
+        ? s.menuGarageNew(garageNews)
         : garage.unusedGear.isNotEmpty
-        ? 'FIT'
+        ? s.menuGarageFit
         : null;
     final garageSubtitle = garage.unusedGear.isNotEmpty && garageNews == 0
-        ? '${garage.unusedGear.first.name} not fitted'
-        : garage.nextGoal?.label ?? 'Gear · Armory';
+        ? s.menuGarageNotFitted(garage.unusedGear.first.name)
+        : garage.nextGoal?.labelIn(s) ?? s.menuGarageSubtitle;
 
     final rail = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -194,7 +205,7 @@ class _MenuOverlayState extends State<MenuOverlay> {
           child: HoloTile(
             large: true,
             icon: Icons.public_rounded,
-            label: 'Missions',
+            label: s.menuMissions,
             subtitle: careerGoal(
               stars: LevelRegistry.totalStars(),
               missions: LevelRegistry.careerLevels,
@@ -206,6 +217,7 @@ class _MenuOverlayState extends State<MenuOverlay> {
                   if (!w.expedition)
                     (name: w.name, starsRequired: w.starsRequired),
               ],
+              strings: s,
             ),
             onTap: () => game.openScreen(OverlayIds.levelSelect),
           ),
@@ -219,7 +231,7 @@ class _MenuOverlayState extends State<MenuOverlay> {
               Expanded(
                 child: HoloTile(
                   icon: Icons.build_circle_outlined,
-                  label: 'Garage',
+                  label: s.menuGarage,
                   subtitle: garageSubtitle,
                   accent: SpaceColors.coral,
                   badge: garageBadge,
@@ -230,7 +242,7 @@ class _MenuOverlayState extends State<MenuOverlay> {
               Expanded(
                 child: HoloTile(
                   icon: Icons.badge_outlined,
-                  label: 'Logbook',
+                  label: s.menuLogbook,
                   subtitle: rankTitle(p.getXp()),
                   accent: SpaceColors.gold,
                   onTap: () => game.openScreen(OverlayIds.pilotProfile),
@@ -248,7 +260,7 @@ class _MenuOverlayState extends State<MenuOverlay> {
               Expanded(
                 child: HoloTile(
                   icon: Icons.emoji_events_outlined,
-                  label: 'Awards',
+                  label: s.menuAwards,
                   subtitle:
                       '${AchievementService.unlocked.length}'
                       '/${AchievementService.all.length}',
@@ -260,8 +272,8 @@ class _MenuOverlayState extends State<MenuOverlay> {
               Expanded(
                 child: HoloTile(
                   icon: Icons.tune_rounded,
-                  label: 'Settings',
-                  subtitle: 'Sound · Controls',
+                  label: s.commonSettings,
+                  subtitle: s.menuSettingsSubtitle,
                   accent: Colors.white70,
                   onTap: () => game.openScreen(OverlayIds.settings),
                 ),
@@ -316,7 +328,7 @@ class _MenuOverlayState extends State<MenuOverlay> {
                     child: PanelEntrance(
                       sound: false,
                       child: HoloPanel(
-                        title: 'Relief requests',
+                        title: s.menuReliefRequests,
                         padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
                         child: ContractsList(contracts: contracts),
                       ),
@@ -355,9 +367,13 @@ class _Title extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 2),
-        Text(
-          'DEEP-SPACE CARGO TOW',
-          style: hudLabel(10, color: Colors.white38, spacing: 4),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            context.l10n.menuTagline,
+            style: hudLabel(10, color: Colors.white38, spacing: 4),
+          ),
         ),
       ],
     );
@@ -377,9 +393,10 @@ class _DailyButton extends StatelessWidget {
     final name = testFlight
         ? DailyChallengeConfig.testFlightName
         : DailyChallengeConfig.forToday(levels).modifierName;
+    final s = context.l10n;
     return HoloButton(
-      label: 'Daily',
-      subtitle: streak > 0 ? '$name · 🔥$streak' : name,
+      label: s.menuDaily,
+      subtitle: streak > 0 ? s.menuDailyStreak(name, streak) : name,
       icon: Icons.bolt_rounded,
       accent: SpaceColors.gold,
       sound: UiSound.select,
@@ -551,6 +568,7 @@ class ContractsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -568,7 +586,7 @@ class ContractsList extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    c.contract.description,
+                    c.contract.describe(strings: s),
                     style: TextStyle(
                       color: c.done ? Colors.white38 : Colors.white,
                       fontSize: 13,
@@ -579,8 +597,13 @@ class ContractsList extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   c.done
-                      ? '+${c.contract.xp} XP · ${c.contract.coins} 💰'
-                      : '${c.progress}/${c.contract.target} · ${c.contract.xp} XP · ${c.contract.coins} 💰',
+                      ? s.contractRewardDone(c.contract.xp, c.contract.coins)
+                      : s.contractRewardProgress(
+                          c.progress,
+                          c.contract.target,
+                          c.contract.xp,
+                          c.contract.coins,
+                        ),
                   style: TextStyle(
                     color: c.done ? SpaceColors.green : SpaceColors.cyan,
                     fontSize: 11.5,
@@ -591,11 +614,11 @@ class ContractsList extends StatelessWidget {
             ),
           ),
         if (contracts.every((c) => c.done))
-          const Padding(
-            padding: EdgeInsets.only(top: 4),
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
             child: Text(
-              'All done for today. New contracts tomorrow.',
-              style: TextStyle(color: Colors.white38, fontSize: 11),
+              s.contractAllDoneToday,
+              style: const TextStyle(color: Colors.white38, fontSize: 11),
             ),
           ),
       ],

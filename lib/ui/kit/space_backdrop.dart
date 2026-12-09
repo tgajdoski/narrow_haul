@@ -8,7 +8,6 @@ import 'holo_buttons.dart';
 import 'marquee_text.dart';
 import 'tokens.dart';
 
-
 class _Star {
   const _Star(this.x, this.y, this.r, this.layer, this.phase, this.tint);
   final double x, y, r;
@@ -159,7 +158,7 @@ class SpaceScreen extends StatelessWidget {
     required this.child,
     this.accent = SpaceColors.cyan,
     this.trailing = const [],
-    this.backLabel = 'Hangar',
+    this.backLabel,
   });
 
   final String title;
@@ -167,7 +166,9 @@ class SpaceScreen extends StatelessWidget {
   final Widget child;
   final Color accent;
   final List<Widget> trailing;
-  final String backLabel;
+
+  /// Null: "Hangar" in the player's language.
+  final String? backLabel;
 
   @override
   Widget build(BuildContext context) {

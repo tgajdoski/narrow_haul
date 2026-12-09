@@ -59,6 +59,7 @@ import 'package:narrow_haul/game/route/flight_route.dart';
 import 'package:narrow_haul/game/route/route_repository.dart';
 import 'package:narrow_haul/game/salvage/salvage.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
+import 'package:narrow_haul/l10n/tuning_labels.dart';
 import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/error_reporter.dart';
 import 'package:narrow_haul/game/services/games_service.dart';

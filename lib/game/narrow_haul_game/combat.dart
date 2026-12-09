@@ -86,7 +86,7 @@ extension GameCombat on NarrowHaulGame {
     return WeaponSlot(
       id: w.id,
       kind: w.kind,
-      label: _weaponLabel(w),
+      label: _weaponLabel(w, strings),
       name: w.name,
       count: switch (w.kind) {
         WeaponKind.cannon => null,
@@ -167,7 +167,7 @@ extension GameCombat on NarrowHaulGame {
       _crateNotice = CrateNotice(
         kind: w.kind,
         name: w.name,
-        label: _weaponLabel(w),
+        label: _weaponLabel(w, strings),
         amount: w.continuous ? '${units.round()} s' : '×${units.round()}',
       );
       _crateNoticeLeft = 2.5;
@@ -464,8 +464,9 @@ extension GameCombat on NarrowHaulGame {
   }
 }
 
-String _weaponLabel(WeaponSpec w) => switch (w.kind) {
-      WeaponKind.cannon => 'FIRE',
+/// The FIRE pad's short label; special weapons keep their English names.
+String _weaponLabel(WeaponSpec w, AppLocalizations strings) => switch (w.kind) {
+      WeaponKind.cannon => strings.hudFire,
       WeaponKind.charge => 'CHARGE',
       WeaponKind.bomb => 'BOMB',
       WeaponKind.laser => 'LASER',

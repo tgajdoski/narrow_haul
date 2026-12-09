@@ -1,7 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/components/rank_insignia.dart';
 import 'package:narrow_haul/game/services/rank_service.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 
 /// Rank insignia (wings / epaulette bars).
@@ -91,8 +91,12 @@ class CareerProgress extends StatelessWidget {
                 const SizedBox(height: 3),
                 MarqueeText(
                   next != null
-                      ? '$into / $step XP  ·  next: ${next.title}'
-                      : '$into / $step XP  ·  next: ★${prestigeStars(xp) + 1}',
+                      ? context.l10n.careerNextRank(into, step, next.title)
+                      : context.l10n.careerNextPrestige(
+                          into,
+                          step,
+                          prestigeStars(xp) + 1,
+                        ),
                   style: const TextStyle(color: Colors.white38, fontSize: 10),
                 ),
               ],

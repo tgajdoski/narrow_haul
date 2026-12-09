@@ -102,7 +102,7 @@ extension GameCrashContinue on NarrowHaulGame {
   /// The crash screen's one line of advice.
   String? get crashAdvice {
     final k = lastCrashKind;
-    return k == null ? null : crashTip(k);
+    return k == null ? null : crashTip(k, strings: strings);
   }
 
   void _resumeAfterCrash({required bool free}) {

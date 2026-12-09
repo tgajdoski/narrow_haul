@@ -1,5 +1,1843 @@
 {
   "@@locale": "en",
+  "settingsTitle": "SETTINGS",
+  "@settingsTitle": {
+    "description": "Settings screen header, all caps."
+  },
+  "settingsCockpit": "Cockpit",
+  "@settingsCockpit": {
+    "description": "Settings: heading of the left column (sound, controls, camera)."
+  },
+  "settingsAccountInfo": "Account & info",
+  "@settingsAccountInfo": {
+    "description": "Settings: heading of the right column (purchases, links)."
+  },
+  "settingsPresetSemantics": "{title}: {value}",
+  "@settingsPresetSemantics": {
+    "description": "Screen-reader label of a settings row that cycles through options, e.g. 'Camera: Dynamic'.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSoundEffects": "Sound effects",
+  "settingsMusic": "Music",
+  "settingsVibration": "Vibration",
+  "settingsVibrationBlurb": "Crash, landing and rope hook",
+  "@settingsVibrationBlurb": {
+    "description": "One-line subtitle: what vibrates."
+  },
+  "settingsReminders": "Reminders",
+  "settingsRemindersBlurb": "Daily dispatch and the next run, at most once a day",
+  "@settingsRemindersBlurb": {
+    "description": "One-line subtitle of the Reminders toggle. 'Daily dispatch' is the game's daily challenge."
+  },
+  "settingsRemindersBlocked": "Notifications are off for Narrow Haul. Turn them on in the phone's Settings.",
+  "@settingsRemindersBlocked": {
+    "description": "SnackBar when the OS blocks notifications."
+  },
+  "settingsLeftHanded": "Left-handed controls",
+  "settingsLeftHandedBlurb": "Thrust on the left, steering on the right",
+  "settingsMinimap": "Minimap",
+  "settingsSteerWith": "Steer with",
+  "@settingsSteerWith": {
+    "description": "Settings row: choose tilt or joystick steering."
+  },
+  "settingsSteerTilt": "Tilt",
+  "@settingsSteerTilt": {
+    "description": "Option chip: steer by tilting the phone. Short."
+  },
+  "settingsSteerTiltBlurb": "Tilt the phone like a wheel, no stick on screen",
+  "settingsJoystick": "Joystick",
+  "@settingsJoystick": {
+    "description": "Option chip (steer with the on-screen joystick) and the title of the joystick mode row. Short."
+  },
+  "settingsSteerJoystickBlurb": "The on-screen stick",
+  "settingsSteerClassic": "Classic",
+  "@settingsSteerClassic": {
+    "description": "Joystick mode name, short chip label."
+  },
+  "settingsSteerClassicBlurb": "One speed, full stick = ship turn rate",
+  "settingsSteerTwoSpeed": "Two-speed",
+  "@settingsSteerTwoSpeed": {
+    "description": "Joystick mode name, short chip label."
+  },
+  "settingsSteerTwoSpeedBlurb": "Precise inside, fast past the gold notch",
+  "@settingsSteerTwoSpeedBlurb": {
+    "description": "The gold notch is a mark drawn on the steering dial."
+  },
+  "settingsSteerSmooth": "Smooth",
+  "@settingsSteerSmooth": {
+    "description": "Joystick mode name, short chip label."
+  },
+  "settingsSteerSmoothBlurb": "Two-speed with inertia, eases in and out",
+  "settingsSteerAgile": "Agile",
+  "@settingsSteerAgile": {
+    "description": "Joystick mode name, short chip label."
+  },
+  "settingsSteerAgileBlurb": "Fast everywhere: half stick = ship turn rate",
+  "settingsSteerPoint": "Point",
+  "@settingsSteerPoint": {
+    "description": "Joystick mode name (the nose points where the stick points), short chip label."
+  },
+  "settingsSteerPointBlurb": "The nose turns to where you point the stick",
+  "settingsTiltMode": "Tilt mode",
+  "settingsTiltAngle": "Angle",
+  "@settingsTiltAngle": {
+    "description": "Tilt mode name: the ship's angle follows the phone's. Short chip label."
+  },
+  "settingsTiltAngleBlurb": "The nose follows the phone's lean",
+  "settingsTiltSpeed": "Speed",
+  "@settingsTiltSpeed": {
+    "description": "Tilt mode name: the lean sets the turn speed. Short chip label."
+  },
+  "settingsTiltSpeedBlurb": "Lean to turn, like the stick",
+  "settingsTiltSensitivity": "Tilt sensitivity",
+  "settingsTiltLow": "Low",
+  "@settingsTiltLow": {
+    "description": "Tilt sensitivity level, short chip label."
+  },
+  "settingsTiltLowBlurb": "Lean further to turn",
+  "settingsTiltNormal": "Normal",
+  "@settingsTiltNormal": {
+    "description": "Tilt sensitivity level, short chip label."
+  },
+  "settingsTiltNormalBlurb": "A small lean turns the nose",
+  "settingsTiltHigh": "High",
+  "@settingsTiltHigh": {
+    "description": "Tilt sensitivity level, short chip label."
+  },
+  "settingsTiltHighBlurb": "The slightest lean turns it",
+  "settingsCamera": "Camera",
+  "settingsCameraDynamic": "Dynamic",
+  "@settingsCameraDynamic": {
+    "description": "Camera mode name, short chip label."
+  },
+  "settingsCameraDynamicBlurb": "Zooms out when fast, in when you let go",
+  "settingsCameraLookAhead": "Look-ahead",
+  "@settingsCameraLookAhead": {
+    "description": "Camera mode name (the view leads where the ship flies), short chip label."
+  },
+  "settingsCameraLookAheadBlurb": "Leads where you fly, opens up while towing",
+  "settingsCameraCentred": "Centred",
+  "@settingsCameraCentred": {
+    "description": "Camera mode name, short chip label."
+  },
+  "settingsCameraCentredBlurb": "Locked on the ship, no zooming",
+  "settingsCameraWide": "Wide",
+  "@settingsCameraWide": {
+    "description": "Camera mode name, short chip label."
+  },
+  "settingsCameraWideBlurb": "See more of the cave, smaller ship",
+  "settingsZoom": "Zoom",
+  "settingsZoomBlurb": "Pinch with two fingers in flight (mouse wheel or + / −)",
+  "settingsZoomBlurbReset": "Tap to reset · pinch with two fingers in flight",
+  "settingsPrivacyPolicy": "Privacy policy",
+  "settingsSupport": "Support",
+  "@settingsSupport": {
+    "description": "Link to the support web page."
+  },
+  "settingsFeedback": "Send feedback · ideas",
+  "settingsCredits": "Credits · Approved by",
+  "@settingsCredits": {
+    "description": "Replays the credits screen; 'Approved by' is its title (the kids who approved the game)."
+  },
+  "settingsLicenses": "Open-source licenses",
+  "settingsResetProgress": "Reset progress",
+  "settingsResetTitle": "Reset progress?",
+  "settingsResetButton": "Reset",
+  "@settingsResetButton": {
+    "description": "Button label in the reset confirmation."
+  },
+  "settingsResetBody": "This erases your stars, times, rank, coins, achievements and Garage items. Purchases (ad removal, Supporter Livery) and settings are kept. This cannot be undone.",
+  "settingsGamesAchievements": "{platform} achievements",
+  "@settingsGamesAchievements": {
+    "description": "{platform} is 'Game Center' or 'Play Games'.",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsGamesAchievementsBlurb": "Progress saved to the cloud",
+  "settingsStarLeaderboard": "Star leaderboard",
+  "settingsGamesSignIn": "Sign in to {platform}",
+  "@settingsGamesSignIn": {
+    "description": "{platform} is 'Game Center' or 'Play Games'.",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsGamesSignInBlurb": "Cloud save, achievements, leaderboard",
+  "pausePaused": "PAUSED",
+  "@pausePaused": {
+    "description": "Pause menu header, all caps."
+  },
+  "pauseResume": "Resume",
+  "@pauseResume": {
+    "description": "Button label (shown in caps)."
+  },
+  "pauseRestart": "Restart",
+  "@pauseRestart": {
+    "description": "Tile label (shown in caps), restarts the mission."
+  },
+  "storeFullGame": "Full Game",
+  "@storeFullGame": {
+    "description": "In-app purchase name: unlocks every Expedition and removes ads."
+  },
+  "storeFullGameBlurb": "Every Expedition, and no ads between missions. Yours for good.",
+  "@storeFullGameBlurb": {
+    "description": "'Expedition' is a game mode (long multi-leg missions)."
+  },
+  "storeSupporterPack": "Supporter Pack",
+  "@storeSupporterPack": {
+    "description": "In-app purchase name."
+  },
+  "storeSupporterBlurb": "Full Game + Supporter Livery + {coins} 💰",
+  "@storeSupporterBlurb": {
+    "description": "{coins} is the number of coins in the pack; 💰 is the coin icon. 'Supporter Livery' is a ship paint job.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "storeSupporterBlurbOwned": "Supporter Livery + {coins} 💰 (you already own the Full Game)",
+  "@storeSupporterBlurbOwned": {
+    "description": "{coins} is the number of coins in the pack; 💰 is the coin icon.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "storeFleetPass": "Fleet Pass",
+  "@storeFleetPass": {
+    "description": "In-app purchase name: every ship."
+  },
+  "storeFleetPassBlurb": "Every ship now, and every ship to come. Each one is also earned by play.",
+  "storeAdsRemoved": "Ads removed",
+  "storeThanksSupporting": "Thanks for supporting Narrow Haul!",
+  "storeAdFreeUntil": "Ad-free until {date}",
+  "@storeAdFreeUntil": {
+    "description": "{date} is a short month and day, already formatted.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "storeThanksSupport": "Thanks for your support!",
+  "storeRestore": "Restore purchases",
+  "storeResetDev": "Reset purchases (dev)",
+  "@storeResetDev": {
+    "description": "Developer builds only."
+  },
+  "storeResetDevBlurb": "Forget test purchases on this device",
+  "storePrivacyOptions": "Privacy options",
+  "storePrivacyOptionsBlurb": "Change your ad consent choices",
+  "storePending": "Purchase pending: it unlocks as soon as the store approves it.",
+  "storeNeedsConnection": "Purchases need an internet connection. Check it and try again.",
+  "storeAmmoDelivered": "{pack} delivered to your Armory: {items}",
+  "@storeAmmoDelivered": {
+    "description": "SnackBar after buying an ammo pack. {pack} is the pack's name, {items} the list of weapons and amounts (English game terms). 'Armory' is the Garage tab for weapons.",
+    "placeholders": {
+      "pack": {
+        "type": "String"
+      },
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "storeAmmoFallback": "Ammo",
+  "@storeAmmoFallback": {
+    "description": "Pack name used when the product has no name."
+  },
+  "storeFleetPassDelivered": "Fleet Pass active: every ship is in your hangar. Thanks!",
+  "storeSupporterDelivered": "Thanks for your support! Every Expedition is open, ads are gone, and the Supporter Livery and {coins} 💰 are yours.",
+  "@storeSupporterDelivered": {
+    "description": "{coins} is the number of coins; 💰 is the coin icon.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "storeFullGameDelivered": "Full Game unlocked: every Expedition is open and ads are gone. Thanks!",
+  "storeRestoreFailed": "Couldn't reach the store. Check your connection and try again.",
+  "storeRestoreNone": "No purchases to restore on this account.",
+  "storeRestored": "Purchases restored.",
+  "routeShowRoute": "Show route",
+  "@routeShowRoute": {
+    "description": "Button label on the crash screen: draws the recorded route in the cave."
+  },
+  "routeWatchDemo": "Watch a demo",
+  "@routeWatchDemo": {
+    "description": "Button label on the crash screen: replays a recorded flight."
+  },
+  "routeGuidedCap": "A guided flight can earn up to 2★",
+  "routeDemoFlight": "DEMO FLIGHT",
+  "@routeDemoFlight": {
+    "description": "Badge over a demo replay, all caps."
+  },
+  "routeFlyItYourself": "Fly it yourself",
+  "@routeFlyItYourself": {
+    "description": "Button label after a demo flight ended."
+  },
+  "routeTakeControls": "Take the controls",
+  "@routeTakeControls": {
+    "description": "Button label during a demo flight."
+  },
+  "routeGuide": "Route guide",
+  "@routeGuide": {
+    "description": "Pause-menu toggle: show the route line and ghost ship."
+  },
+  "routeGuideBlurb": "Guided flights earn up to 2★",
+  "routeRaceMyBest": "Race my best",
+  "@routeRaceMyBest": {
+    "description": "Pause-menu toggle: show the pilot's own best flight as a gold ghost ship."
+  },
+  "routeRaceBlurbNone": "Your best flight as a gold ghost",
+  "routeRaceBlurb": "Gold ghost · {time} · stars unaffected",
+  "@routeRaceBlurb": {
+    "description": "{time} is the best flight time, already formatted (e.g. 1m05s).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "miscNoMailApp": "No mail app found. Write to {email}",
+  "@miscNoMailApp": {
+    "description": "SnackBar when no mail app opens; {email} is the address.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "miscCopy": "Copy",
+  "@miscCopy": {
+    "description": "SnackBar action: copy the address to the clipboard."
+  },
+  "miscReminderTitle": "Radio calls",
+  "@miscReminderTitle": {
+    "description": "Dialog title asking to turn on reminder notifications (in-world: OPS calling the pilot)."
+  },
+  "miscReminderNotNow": "Not now",
+  "miscReminderYes": "Yes, call me",
+  "miscReminderBody": "Want OPS to call when the daily dispatch is posted or a relief run is waiting? At most once a day, never while you fly. You can switch it off in Settings.",
+  "@miscReminderBody": {
+    "description": "OPS is a radio callsign, keep it untranslated. 'Daily dispatch' is the daily challenge; a 'relief run' is a mission."
+  },
+  "miscLicensesBack": "Licenses",
+  "@miscLicensesBack": {
+    "description": "Back button label while reading one licence text, returns to the list."
+  },
+  "miscLoading": "LOADING…",
+  "miscLicensesPackages": "{count, plural, =1{1 package} other{{count} packages}}",
+  "@miscLicensesPackages": {
+    "description": "Licenses list header.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "miscLicensesIntro": "© 2026 zafrk. Built with open-source software. Thanks to everyone who made these.",
+  "@miscLicensesIntro": {
+    "description": "zafrk is the developer's name, keep it."
+  },
+  "miscLicensesGame": "GAME",
+  "@miscLicensesGame": {
+    "description": "Small tag on the game's own entries (font, music) in the licences list, all caps."
+  },
+  "miscAchievementUnlocked": "ACHIEVEMENT UNLOCKED",
+  "@miscAchievementUnlocked": {
+    "description": "Toast header, all caps."
+  },
+  "miscAchievementToastLine": "{title}  ·  +{xp} XP",
+  "@miscAchievementToastLine": {
+    "description": "Toast line: {title} is the achievement name (English), {xp} the experience points.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "miscApprovedBy": "APPROVED BY",
+  "@miscApprovedBy": {
+    "description": "Credits screen title, all caps: the kids who approved the game."
+  },
+  "miscCopiedToClipboard": "Copied to the clipboard",
+  "@miscCopiedToClipboard": {
+    "description": "SnackBar when sharing falls back to the clipboard."
+  },
+  "menuTagline": "DEEP-SPACE CARGO TOW",
+  "@menuTagline": {
+    "description": "Hangar: small all-caps tagline under the game's title (Narrow Haul, not translated)."
+  },
+  "menuLaunch": "Launch",
+  "@menuLaunch": {
+    "description": "Hangar: main button that flies the next mission. Short."
+  },
+  "menuLaunchSubtitle": "{world} {number} · {mission}",
+  "@menuLaunchSubtitle": {
+    "description": "Hangar: under Launch. {world} is the world name, {number} the mission's number in it, {mission} the mission name (names stay English).",
+    "placeholders": {
+      "world": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      },
+      "mission": {
+        "type": "String"
+      }
+    }
+  },
+  "menuDaily": "Daily",
+  "@menuDaily": {
+    "description": "Hangar: button for today's daily challenge. Short."
+  },
+  "menuDailyStreak": "{name} · 🔥{streak}",
+  "@menuDailyStreak": {
+    "description": "Hangar: under Daily. {name} is today's modifier name, {streak} the days-in-a-row streak.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "menuDailyDone": "DAILY ✓",
+  "@menuDailyDone": {
+    "description": "Hangar top-bar chip once today's daily is flown. All caps, very short."
+  },
+  "menuMissions": "Missions",
+  "@menuMissions": {
+    "description": "Hangar tile that opens the mission map. Short."
+  },
+  "menuGarage": "Garage",
+  "@menuGarage": {
+    "description": "Hangar tile: ships, liveries, tow gear, weapons. Short."
+  },
+  "menuGarageSubtitle": "Gear · Armory",
+  "@menuGarageSubtitle": {
+    "description": "Hangar: Garage tile subtitle when there's no news. Armory = the weapons shop tab."
+  },
+  "menuGarageNotFitted": "{item} not fitted",
+  "@menuGarageNotFitted": {
+    "description": "Hangar: Garage tile subtitle; {item} is owned gear never equipped (item name stays English).",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "menuGarageNew": "{count, plural, other{{count} NEW}}",
+  "@menuGarageNew": {
+    "description": "Hangar: small all-caps badge on the Garage tile, count of new items. Very short.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "menuGarageFit": "FIT",
+  "@menuGarageFit": {
+    "description": "Hangar: small all-caps badge on the Garage tile when owned gear isn't equipped yet (fit = equip). Very short."
+  },
+  "menuLogbook": "Logbook",
+  "@menuLogbook": {
+    "description": "Hangar tile: the Pilot Logbook (rank and stats). Short."
+  },
+  "menuAwards": "Awards",
+  "@menuAwards": {
+    "description": "Hangar tile: achievements. Short."
+  },
+  "menuSettingsSubtitle": "Sound · Controls",
+  "@menuSettingsSubtitle": {
+    "description": "Hangar: Settings tile subtitle."
+  },
+  "menuReliefRequests": "Relief requests",
+  "@menuReliefRequests": {
+    "description": "Hangar: title of the daily contracts popover (the game's name for daily tasks)."
+  },
+  "contractRewardDone": "+{xp} XP · {coins} 💰",
+  "@contractRewardDone": {
+    "description": "Contracts popover: reward of a finished task. {coins} are coins.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "contractRewardProgress": "{progress}/{target} · {xp} XP · {coins} 💰",
+  "@contractRewardProgress": {
+    "description": "Contracts popover: progress and reward of an open task.",
+    "placeholders": {
+      "progress": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "contractAllDoneToday": "All done for today. New contracts tomorrow.",
+  "@contractAllDoneToday": {
+    "description": "Contracts popover footer once all of today's tasks are done."
+  },
+  "contractDeliverInWorld": "{count, plural, =1{Deliver 1 cargo in {world}} other{Deliver {count} cargos in {world}}}",
+  "@contractDeliverInWorld": {
+    "description": "Daily task. {world} is a world name (stays English).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "world": {
+        "type": "String"
+      }
+    }
+  },
+  "contractFuelFinish": "{count, plural, =1{Land with ≥ {fuel}% fuel} other{Land {count} times with ≥ {fuel}% fuel}}",
+  "@contractFuelFinish": {
+    "description": "Daily task: deliver with at least {fuel} percent fuel left.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "fuel": {
+        "type": "int"
+      }
+    }
+  },
+  "contractCleanFlights": "{count, plural, =1{1 delivery without crashing} other{{count} deliveries without crashing}}",
+  "@contractCleanFlights": {
+    "description": "Daily task.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contractPersonalBest": "Beat a personal best time",
+  "@contractPersonalBest": {
+    "description": "Daily task."
+  },
+  "contractEarnStars": "{count, plural, =1{Earn 1 new star} other{Earn {count} new stars}}",
+  "@contractEarnStars": {
+    "description": "Daily task.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contractQuickDelivery": "Deliver in under {seconds}s",
+  "@contractQuickDelivery": {
+    "description": "Daily task; {seconds} is a time limit in seconds (s = seconds).",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "contractDailyChallenge": "Complete today's daily challenge",
+  "@contractDailyChallenge": {
+    "description": "Daily task."
+  },
+  "contractDestroyTurrets": "{count, plural, =1{Destroy 1 turret and deliver} other{Destroy {count} turrets and deliver}}",
+  "@contractDestroyTurrets": {
+    "description": "Daily task.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contractSalvageDelivery": "{count, plural, =1{Open a mystery cache and deliver} other{Open a mystery cache and deliver, {count} times}}",
+  "@contractSalvageDelivery": {
+    "description": "Daily task; a mystery cache is a random salvage box in the cave.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contractCursedDelivery": "Deliver after a salvage curse",
+  "@contractCursedDelivery": {
+    "description": "Daily task; a salvage curse is a bad effect from a mystery cache."
+  },
+  "contractXpLine": "Contract: {task}",
+  "@contractXpLine": {
+    "description": "Mission-complete XP breakdown line for a finished daily task; {task} is the task text.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "contractAllDoneXp": "All contracts done",
+  "@contractAllDoneXp": {
+    "description": "Mission-complete XP breakdown line: bonus for finishing all of today's tasks."
+  },
+  "goalStarsToWorld": "{stars}★ to {world}",
+  "@goalStarsToWorld": {
+    "description": "Hangar Missions tile subtitle: stars still needed to open the next world (world name stays English).",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "world": {
+        "type": "String"
+      }
+    }
+  },
+  "goalStarsLeft": "{stars}★ left to earn",
+  "@goalStarsLeft": {
+    "description": "Hangar Missions tile subtitle: stars not yet earned in the career.",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "goalFlawlessToGo": "{count, plural, =1{1 flawless run to go} other{{count} flawless runs to go}}",
+  "@goalFlawlessToGo": {
+    "description": "Hangar Missions tile subtitle: missions not yet flown 3-star with no wall scrape.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goalAllFlawless": "Every mission flawless",
+  "@goalAllFlawless": {
+    "description": "Hangar Missions tile subtitle when the career is complete and flawless."
+  },
+  "mapTitle": "Missions",
+  "@mapTitle": {
+    "description": "Mission map screen title. Short."
+  },
+  "mapFullGame": "FULL GAME",
+  "@mapFullGame": {
+    "description": "Mission map: tiny all-caps label on a locked mission that needs the Full Game purchase. Very short."
+  },
+  "factsTestFlight": "Test Flight: another ship",
+  "@factsTestFlight": {
+    "description": "Mission briefing chip: on a Test Flight daily the pilot flies a different ship. 'Test Flight' is a game term (daily challenge type)."
+  },
+  "factsNewShip": "{ship} · new ship",
+  "@factsNewShip": {
+    "description": "Mission briefing chip: the mission's ship, not flown before. {ship} is the ship's name (never translated).",
+    "placeholders": {
+      "ship": {
+        "type": "String"
+      }
+    }
+  },
+  "factsZeroG": "Zero-g",
+  "@factsZeroG": {
+    "description": "Mission briefing chip: the whole level has no gravity."
+  },
+  "factsHeavyGravity": "Heavy gravity {g} g",
+  "@factsHeavyGravity": {
+    "description": "Mission briefing chip: gravity stronger than normal. {g} is the multiplier, e.g. 1.35; the trailing 'g' is the unit (g-force).",
+    "placeholders": {
+      "g": {
+        "type": "String"
+      }
+    }
+  },
+  "factsLightGravity": "Light gravity {g} g",
+  "@factsLightGravity": {
+    "description": "Mission briefing chip: gravity weaker than normal. {g} is the multiplier, e.g. 0.6; the trailing 'g' is the unit (g-force).",
+    "placeholders": {
+      "g": {
+        "type": "String"
+      }
+    }
+  },
+  "factsFuelBurn": "Fuel burn ×{mul}",
+  "@factsFuelBurn": {
+    "description": "Mission briefing chip: the engine burns fuel faster. {mul} is the factor, e.g. 1.5.",
+    "placeholders": {
+      "mul": {
+        "type": "String"
+      }
+    }
+  },
+  "factsFuelLasts": "Fuel lasts ×{mul}",
+  "@factsFuelLasts": {
+    "description": "Mission briefing chip: fuel lasts longer than normal. {mul} is the factor, e.g. 2.",
+    "placeholders": {
+      "mul": {
+        "type": "String"
+      }
+    }
+  },
+  "factsHeavyCargo": "Heavy cargo ×{mul}",
+  "@factsHeavyCargo": {
+    "description": "Mission briefing chip: the cargo pod is heavier. {mul} is the weight factor, e.g. 1.5.",
+    "placeholders": {
+      "mul": {
+        "type": "String"
+      }
+    }
+  },
+  "factsIcyWalls": "Icy walls",
+  "@factsIcyWalls": {
+    "description": "Mission briefing chip: slippery cave walls."
+  },
+  "factsGustingWind": "Gusting wind",
+  "@factsGustingWind": {
+    "description": "Mission briefing chip: the level has wind that comes in gusts."
+  },
+  "factsWind": "Wind",
+  "@factsWind": {
+    "description": "Mission briefing chip: the level has steady wind."
+  },
+  "factsZeroGPocket": "Zero-g pocket",
+  "@factsZeroGPocket": {
+    "description": "Mission briefing chip: one area of the cave has no gravity."
+  },
+  "factsSidewaysGravity": "Sideways gravity",
+  "@factsSidewaysGravity": {
+    "description": "Mission briefing chip: an area where gravity pulls sideways."
+  },
+  "factsGravityWells": "{count, plural, =1{Gravity well} other{{count} gravity wells}}",
+  "@factsGravityWells": {
+    "description": "Mission briefing chip: point attractors that pull the ship in.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "factsMovingHazards": "{count, plural, =1{Moving hazard} other{{count} moving hazards}}",
+  "@factsMovingHazards": {
+    "description": "Mission briefing chip: rotating bars, pendulums or sliding blocks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "factsTurrets": "{count, plural, =1{Turret} other{{count} turrets}}",
+  "@factsTurrets": {
+    "description": "Mission briefing chip: enemy gun turrets.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "factsReactor": "Reactor",
+  "@factsReactor": {
+    "description": "Mission briefing chip: the level has an enemy reactor that powers the turrets."
+  },
+  "factsFuelCanisters": "{count, plural, =1{Fuel canister} other{{count} fuel canisters}}",
+  "@factsFuelCanisters": {
+    "description": "Mission briefing chip: fuel pickups in the cave.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "factsStar3Target": "≥ {fuel}% fuel · ≤ {time}",
+  "@factsStar3Target": {
+    "description": "Mission briefing, next to three stars: what 3 stars need. {fuel} is the fuel percent left, {time} the flight time, e.g. 1m00s. One short line.",
+    "placeholders": {
+      "fuel": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "factsStar2Target": "≥ {fuel}% fuel",
+  "@factsStar2Target": {
+    "description": "Mission briefing, next to two stars: the fuel percent left that 2 stars need.",
+    "placeholders": {
+      "fuel": {
+        "type": "int"
+      }
+    }
+  },
+  "briefingChapterDone": "Briefing",
+  "@briefingChapterDone": {
+    "description": "Button on a story chapter card that goes on to the mission briefing."
+  },
+  "briefingDispatchLine": "Every {tier} pilot flies this one today · next dispatch in {next}",
+  "@briefingDispatchLine": {
+    "description": "Daily mission briefing, one scrolling line. {tier} is the pilot tier name (Cadet/Line/Senior/Veteran, not translated); {next} is the time until the next daily, e.g. 3h 12m.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "briefingHoursMinutes": "{h}h {m}m",
+  "@briefingHoursMinutes": {
+    "description": "Short time left: hours and minutes, e.g. 3h 12m.",
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "briefingMinutes": "{m}m",
+  "@briefingMinutes": {
+    "description": "Short time left in minutes, e.g. 45m.",
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "briefingDailyTitle": "Daily · {modifier}",
+  "@briefingDailyTitle": {
+    "description": "Dialog title of the daily challenge briefing. {modifier} is today's modifier name.",
+    "placeholders": {
+      "modifier": {
+        "type": "String"
+      }
+    }
+  },
+  "briefingMissionTitle": "Mission {number} · {world}",
+  "@briefingMissionTitle": {
+    "description": "Dialog title of a mission briefing. {number} is the mission's number in its world, {world} the world's name (not translated).",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "world": {
+        "type": "String"
+      }
+    }
+  },
+  "briefingTestFlightNote": "You fly a different ship today.",
+  "@briefingTestFlightNote": {
+    "description": "Daily briefing note on a Test Flight day."
+  },
+  "briefingBest": "Best {time}",
+  "@briefingBest": {
+    "description": "Mission briefing header: the player's best time. {time} e.g. 1m05s.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "briefingBestFuel": "Best {time} · {fuel}% fuel",
+  "@briefingBestFuel": {
+    "description": "Mission briefing header: best time and best fuel percent left.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "fuel": {
+        "type": "int"
+      }
+    }
+  },
+  "briefingFullGameNote": "Part of the Full Game: one purchase, every Expedition for good, and no ads.",
+  "@briefingFullGameNote": {
+    "description": "Briefing of a paid Expedition. 'Full Game' is the in-app purchase name; 'Expedition' is a game term (multi-leg mission)."
+  },
+  "briefingRaceMyBest": "Race my best · {time}",
+  "@briefingRaceMyBest": {
+    "description": "Briefing toggle chip: fly against a ghost of your best flight. {time} is that flight's time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "briefingRaceMyBestOff": "Race my best · off",
+  "@briefingRaceMyBestOff": {
+    "description": "Briefing toggle chip, turned off: fly against a ghost of your best flight."
+  },
+  "briefingDailyXpStreak": "+{xp} XP · streak +{bonus} XP · 🔥{streak}",
+  "@briefingDailyXpStreak": {
+    "description": "Daily briefing reward line. {xp} base XP, {bonus} streak bonus XP, {streak} days in a row.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "bonus": {
+        "type": "int"
+      },
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "briefingDailyXpFirst": "+{xp} XP · first clear today",
+  "@briefingDailyXpFirst": {
+    "description": "Daily briefing reward line, no streak yet.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "briefingBuyFullGame": "Full Game · {price}",
+  "@briefingBuyFullGame": {
+    "description": "Button label: buy the Full Game (in-app purchase name). {price} is the store price.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "briefingBuyFullGameSub": "every Expedition · no ads",
+  "@briefingBuyFullGameSub": {
+    "description": "Small subtitle under the Full Game buy button. Keep short."
+  },
+  "briefingFlyPreviousFirst": "Fly the one before first",
+  "@briefingFlyPreviousFirst": {
+    "description": "Disabled-looking button: this Expedition opens after the previous one is flown. Keep short."
+  },
+  "briefingLaunch": "Launch",
+  "@briefingLaunch": {
+    "description": "Button label: start the mission. Keep short."
+  },
+  "briefingWithRoute": "With route",
+  "@briefingWithRoute": {
+    "description": "Button label: start the mission with the route guide shown. Keep short."
+  },
+  "briefingWithRouteSub": "max 2★",
+  "@briefingWithRouteSub": {
+    "description": "Subtitle under 'With route': a guided flight earns at most 2 stars."
+  },
+  "briefingShipPar": "{ship} · par",
+  "@briefingShipPar": {
+    "description": "Ship picker: the ship the mission was built for ('par' as in golf). {ship} is the ship name (not translated).",
+    "placeholders": {
+      "ship": {
+        "type": "String"
+      }
+    }
+  },
+  "briefingShipChip": "{ship}  ▾",
+  "@briefingShipChip": {
+    "description": "Briefing chip that opens the ship picker. {ship} is the ship name, maybe with ' · par'.",
+    "placeholders": {
+      "ship": {
+        "type": "String"
+      }
+    }
+  },
+  "briefingShipChipNew": "{ship} · new  ▾",
+  "@briefingShipChipNew": {
+    "description": "Briefing chip that opens the ship picker, for a ship not flown before. {ship} is the ship name, maybe with ' · par'.",
+    "placeholders": {
+      "ship": {
+        "type": "String"
+      }
+    }
+  },
+  "briefingShipNotOwned": "not in your hangar",
+  "@briefingShipNotOwned": {
+    "description": "Ship picker menu, small grey note: the player doesn't own this ship."
+  },
+  "briefingGetMoreShips": "Get more ships…",
+  "@briefingGetMoreShips": {
+    "description": "Ship picker menu item: opens the Garage's ships tab."
+  },
+  "briefingOwnGearOne": "You own {item}: not fitted",
+  "@briefingOwnGearOne": {
+    "description": "Briefing loadout nudge. {item} is a gear item's name (not translated).",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "briefingOwnGearMany": "{count, plural, =1{You own 1 gear item you haven't fitted} other{You own {count} gear items you haven't fitted}}",
+  "@briefingOwnGearMany": {
+    "description": "Briefing loadout nudge: owned tow gear or handling kits never equipped.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "briefingLoadout": "Loadout: {rope} · {kit}",
+  "@briefingLoadout": {
+    "description": "Briefing line: the equipped tow gear and handling kit names (not translated).",
+    "placeholders": {
+      "rope": {
+        "type": "String"
+      },
+      "kit": {
+        "type": "String"
+      }
+    }
+  },
+  "briefingFitGear": "Fit gear",
+  "@briefingFitGear": {
+    "description": "Small button label: open the Garage to equip owned gear. Keep short."
+  },
+  "briefingGarage": "Garage",
+  "@briefingGarage": {
+    "description": "Small button label: open the Garage (the ship upgrade/cosmetics screen). Keep short."
+  },
+  "awardsTitle": "Awards",
+  "@awardsTitle": {
+    "description": "Screen title: the achievements list."
+  },
+  "logbookTitle": "Pilot Logbook",
+  "@logbookTitle": {
+    "description": "Screen title: the pilot's profile, stats and story log."
+  },
+  "logbookFlightHours": "Flight hours",
+  "@logbookFlightHours": {
+    "description": "Pilot Logbook stat label: total time flown."
+  },
+  "logbookHoursValue": "{hours} h",
+  "@logbookHoursValue": {
+    "description": "Pilot Logbook stat value: hours, e.g. 2.5 h.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "logbookFlights": "Flights",
+  "@logbookFlights": {
+    "description": "Pilot Logbook stat label: number of flights started."
+  },
+  "logbookDeliveries": "Deliveries",
+  "@logbookDeliveries": {
+    "description": "Pilot Logbook stat label: number of missions delivered."
+  },
+  "logbookCrashes": "Crashes",
+  "@logbookCrashes": {
+    "description": "Pilot Logbook stat label."
+  },
+  "logbookFuelBurned": "Fuel burned",
+  "@logbookFuelBurned": {
+    "description": "Pilot Logbook stat label: total fuel used."
+  },
+  "logbookFuelValue": "{units} u",
+  "@logbookFuelValue": {
+    "description": "Pilot Logbook stat value: fuel units ('u' = units).",
+    "placeholders": {
+      "units": {
+        "type": "int"
+      }
+    }
+  },
+  "logbookStars": "Stars",
+  "@logbookStars": {
+    "description": "Pilot Logbook stat label: stars earned."
+  },
+  "logbookTotalXp": "Total XP",
+  "@logbookTotalXp": {
+    "description": "Pilot Logbook stat label: experience points."
+  },
+  "logbookDailyStreak": "Daily streak",
+  "@logbookDailyStreak": {
+    "description": "Pilot Logbook stat label: daily challenges flown in a row."
+  },
+  "logbookFlightRecord": "Flight record",
+  "@logbookFlightRecord": {
+    "description": "Pilot Logbook section heading: lifetime stats."
+  },
+  "logbookMissionLog": "Mission log  {read}/{total}",
+  "@logbookMissionLog": {
+    "description": "Pilot Logbook section heading: story chapters read out of all.",
+    "placeholders": {
+      "read": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "logbookTypeRatings": "Type ratings",
+  "@logbookTypeRatings": {
+    "description": "Pilot Logbook section heading: which ship types the pilot is qualified on (aviation term)."
+  },
+  "logbookRelicCatalogue": "Relic catalogue  {found}/{total}",
+  "@logbookRelicCatalogue": {
+    "description": "Pilot Logbook section heading: mystery salvage effects found out of all.",
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "logbookIdeasTitle": "Ideas or trouble?",
+  "@logbookIdeasTitle": {
+    "description": "Pilot Logbook section heading above the feedback button."
+  },
+  "logbookIdeasBody": "Tell the developer what to fix or what you would like next.",
+  "logbookWriteToUs": "Write to us",
+  "@logbookWriteToUs": {
+    "description": "Button label: opens an email to the developer."
+  },
+  "logbookRankXp": "{xp} XP",
+  "@logbookRankXp": {
+    "description": "Rank ladder: XP needed to reach a rank.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "logbookRated": "✓ Rated",
+  "@logbookRated": {
+    "description": "Type ratings list: the pilot is qualified on this ship."
+  },
+  "logbookNotRated": "Not rated",
+  "@logbookNotRated": {
+    "description": "Type ratings list: not qualified on this ship yet."
+  },
+  "logbookUndiscoveredBoon": "An undiscovered boon.",
+  "@logbookUndiscoveredBoon": {
+    "description": "Relic catalogue: a good salvage effect not found yet."
+  },
+  "logbookUndiscoveredCurse": "An undiscovered curse.",
+  "@logbookUndiscoveredCurse": {
+    "description": "Relic catalogue: a bad salvage effect not found yet."
+  },
+  "careerNextRank": "{into} / {step} XP  ·  next: {rank}",
+  "@careerNextRank": {
+    "description": "Under the XP bar: progress toward the next rank. {rank} is the rank name (not translated).",
+    "placeholders": {
+      "into": {
+        "type": "int"
+      },
+      "step": {
+        "type": "int"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "careerNextPrestige": "{into} / {step} XP  ·  next: ★{stars}",
+  "@careerNextPrestige": {
+    "description": "Under the XP bar at the top rank: progress toward the next prestige star.",
+    "placeholders": {
+      "into": {
+        "type": "int"
+      },
+      "step": {
+        "type": "int"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "garageTitle": "Garage",
+  "@garageTitle": {
+    "description": "Screen title of the Garage (ships, looks, gear and weapons shop)."
+  },
+  "garageTabShips": "Ships",
+  "@garageTabShips": {
+    "description": "Garage tab label (shown in caps), one short word."
+  },
+  "garageTabLiveries": "Liveries",
+  "@garageTabLiveries": {
+    "description": "Garage tab label (shown in caps): ship paint schemes. One short word."
+  },
+  "garageTabTowGear": "Tow gear",
+  "@garageTabTowGear": {
+    "description": "Garage tab label (shown in caps): ropes/tractor beam used to tow the cargo pod. Keep short."
+  },
+  "garageTabHandling": "Handling",
+  "@garageTabHandling": {
+    "description": "Garage tab label (shown in caps): handling kits that change how the ship steers. Keep short."
+  },
+  "garageTabPlumes": "Plumes",
+  "@garageTabPlumes": {
+    "description": "Garage tab label (shown in caps): engine exhaust colours. Keep short."
+  },
+  "garageTabArmory": "Armory",
+  "@garageTabArmory": {
+    "description": "Garage tab label (shown in caps): weapons and ammo. Keep short."
+  },
+  "garageCaptionShips": "Each ship flies differently · fly any you own where it fits · stars stay fair (fuel scaled by range)",
+  "@garageCaptionShips": {
+    "description": "Caption under the Garage tabs on the Ships tab, at most two lines."
+  },
+  "garageCaptionLooks": "Looks only · no effect on flight",
+  "@garageCaptionLooks": {
+    "description": "Caption on the Liveries and Plumes tabs."
+  },
+  "garageCaptionRopes": "Sidegrades: each line trades one strength for a weakness · ▲▼ compare with the one you fly now",
+  "@garageCaptionRopes": {
+    "description": "Caption on the Tow gear tab. 'line' = tow line/rope. ▲▼ are the stat-change arrows."
+  },
+  "garageCaptionKits": "Sidegrades: easier handling, paid in fuel or tank · ▲▼ compare with the one you fly now",
+  "@garageCaptionKits": {
+    "description": "Caption on the Handling tab. 'tank' = fuel tank size. ▲▼ are the stat-change arrows."
+  },
+  "garageRankLocked": "{item} is free at {rank} — {xp} XP to go. Fly missions to earn XP.",
+  "@garageRankLocked": {
+    "description": "Message when tapping an item unlocked by pilot rank. {item} is the item name, {rank} a rank name (English), {xp} the XP still needed.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "garageNeedCoins": "Need {coins} more 💰 for {item}. Stars and promotions pay coins.",
+  "@garageNeedCoins": {
+    "description": "Message when tapping an item the player can't afford. {coins} is the coins still missing, {item} the item name.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "garageTurntablePreview": "{item} · preview",
+  "@garageTurntablePreview": {
+    "description": "One line under the ship turntable when the shown look isn't owned yet. {item} is the livery or plume name.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "garageBuyFit": "Buy & fit",
+  "@garageBuyFit": {
+    "description": "Dialog title: buy a piece of gear and fit it to the ship."
+  },
+  "garageBuyWear": "Buy & wear",
+  "@garageBuyWear": {
+    "description": "Dialog title: buy a look (livery/plume) and use it."
+  },
+  "garageBuyPrice": "Buy · {cost} 💰",
+  "@garageBuyPrice": {
+    "description": "Button label: buy for {cost} coins (💰 = coins).",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "garageLookNote": "A new look. It does not change how the ship flies.",
+  "garageBalanceGear": "You have {coins} 💰 · {left} 💰 left after. You can switch back to any gear you own at any time.",
+  "@garageBalanceGear": {
+    "description": "Buy dialog for gear: current coins and coins left after buying.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "garageBalanceLook": "You have {coins} 💰 · {left} 💰 left after. Switch looks any time.",
+  "@garageBalanceLook": {
+    "description": "Buy dialog for a look: current coins and coins left after buying.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "garageTry": "Try",
+  "@garageTry": {
+    "description": "Small button: watch an ad to borrow the item for the next level."
+  },
+  "garageOnTrial": "ON TRIAL · NEXT LEVEL",
+  "@garageOnTrial": {
+    "description": "Status label, all caps: the item is lent for the next level."
+  },
+  "garageOwnItFor": "own it for {cost} 💰",
+  "@garageOwnItFor": {
+    "description": "Small line under ON TRIAL: the price to keep the item.",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "garageFitted": "FITTED",
+  "@garageFitted": {
+    "description": "Chip label, all caps: this gear is on the ship now."
+  },
+  "garageEquipped": "EQUIPPED",
+  "@garageEquipped": {
+    "description": "Chip label, all caps: this look is in use now."
+  },
+  "garageFit": "FIT",
+  "@garageFit": {
+    "description": "Chip label, all caps: tap to fit this owned gear."
+  },
+  "garageUse": "USE",
+  "@garageUse": {
+    "description": "Chip label, all caps: tap to use this owned look."
+  },
+  "garageOwned": "owned",
+  "@garageOwned": {
+    "description": "Small status word under a chip: the player owns this."
+  },
+  "garageFreeXpToGo": "free · {xp} XP to go",
+  "@garageFreeXpToGo": {
+    "description": "Small line under a rank-locked item: free at that rank, {xp} XP still needed.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "garageNeedMore": "need {coins} more",
+  "@garageNeedMore": {
+    "description": "Small line under a price the player can't afford: coins still missing.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "garageRibbonNew": "NEW",
+  "@garageRibbonNew": {
+    "description": "Tiny ribbon on a Garage tile, all caps."
+  },
+  "garageRibbonAffordable": "AFFORDABLE",
+  "@garageRibbonAffordable": {
+    "description": "Tiny ribbon on a Garage tile, all caps: the player has enough coins now."
+  },
+  "garageRibbonNotFitted": "NOT FITTED",
+  "@garageRibbonNotFitted": {
+    "description": "Tiny ribbon on a Garage tile, all caps: owned gear never put on the ship."
+  },
+  "shipsTraitCannon": "Cannon",
+  "@shipsTraitCannon": {
+    "description": "A ship's defining trait, short tag (shown in caps on tiles): it has a nose cannon."
+  },
+  "shipsTraitHoverAssist": "Hover assist",
+  "@shipsTraitHoverAssist": {
+    "description": "A ship's defining trait, short tag: it partly cancels gravity while thrusting."
+  },
+  "shipsTraitAutoLevels": "Auto-levels",
+  "@shipsTraitAutoLevels": {
+    "description": "A ship's defining trait, short tag: it rights itself when the controls are released."
+  },
+  "shipsTraitLongWinch": "Long winch",
+  "@shipsTraitLongWinch": {
+    "description": "A ship's defining trait, short tag: longer tow line."
+  },
+  "shipsTraitCompactHull": "Compact hull",
+  "@shipsTraitCompactHull": {
+    "description": "A ship's defining trait, short tag: smaller ship."
+  },
+  "shipsTraitAllRounder": "All-rounder",
+  "@shipsTraitAllRounder": {
+    "description": "A ship's defining trait, short tag: balanced, no special trait."
+  },
+  "shipsMissionShip": "Mission ship",
+  "@shipsMissionShip": {
+    "description": "Garage Ships row: no default ship, each mission uses its own."
+  },
+  "shipsMissionShipBlurb": "Each mission flies the ship it was built for.",
+  "shipsDefault": "DEFAULT",
+  "@shipsDefault": {
+    "description": "Chip label, all caps: the ship the player flies by default."
+  },
+  "shipsFly": "FLY",
+  "@shipsFly": {
+    "description": "Chip label, all caps: tap to make this owned ship the default."
+  },
+  "shipsTypeRated": "type-rated",
+  "@shipsTypeRated": {
+    "description": "Small status: the player earned this ship by passing its type rating (aviation term: qualified to fly the type)."
+  },
+  "shipsStock": "stock",
+  "@shipsStock": {
+    "description": "Small status: the ship the player starts with."
+  },
+  "shipsOrEarn": "or earn: {world}",
+  "@shipsOrEarn": {
+    "description": "Small line under a locked ship's price. {world} is a world name (English).",
+    "placeholders": {
+      "world": {
+        "type": "String"
+      }
+    }
+  },
+  "shipsFliesMissions": "{total, plural, =1{Flies {count} of 1 mission} other{Flies {count} of {total} missions}}",
+  "@shipsFliesMissions": {
+    "description": "Line on a ship tile: on how many of the career missions this ship fits.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shipsGetTitle": "Get the {ship}",
+  "@shipsGetTitle": {
+    "description": "Dialog title. {ship} is a ship name (English), e.g. Hopper.",
+    "placeholders": {
+      "ship": {
+        "type": "String"
+      }
+    }
+  },
+  "shipsNotNow": "Not now",
+  "@shipsNotNow": {
+    "description": "Button label: close the offer without buying."
+  },
+  "shipsFreeRating": "Free: fly its type rating, the first mission of {world}. Or skip ahead now and fly it on every mission it fits.",
+  "@shipsFreeRating": {
+    "description": "Ship offer dialog. 'type rating' = the qualifying mission that unlocks the ship. {world} is a world name (English).",
+    "placeholders": {
+      "world": {
+        "type": "String"
+      }
+    }
+  },
+  "shipsNeedMore": "Need {coins} more 💰",
+  "@shipsNeedMore": {
+    "description": "Disabled button label: coins still missing to buy the ship.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "shipsFleetPass": "Fleet Pass · every ship · {price}",
+  "@shipsFleetPass": {
+    "description": "Button label. 'Fleet Pass' is the store product name (keep it). {price} is the store price.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "statsLift": "LIFT",
+  "@statsLift": {
+    "description": "Stat bar label, all caps, very short (~6 letters): how much the ship can lift."
+  },
+  "statsTurn": "TURN",
+  "@statsTurn": {
+    "description": "Stat bar label, all caps, very short: turn rate."
+  },
+  "statsRange": "RANGE",
+  "@statsRange": {
+    "description": "Stat bar label, all caps, very short: how far a full tank goes."
+  },
+  "statsSteady": "STEADY",
+  "@statsSteady": {
+    "description": "Stat bar label, all caps, very short: stability."
+  },
+  "statsSmall": "SMALL",
+  "@statsSmall": {
+    "description": "Stat bar label, all caps, very short: hull compactness (higher = smaller ship)."
+  },
+  "statsReach": "REACH",
+  "@statsReach": {
+    "description": "Stat bar label, all caps, very short: how far the hook/weapon reaches."
+  },
+  "statsGive": "GIVE",
+  "@statsGive": {
+    "description": "Stat bar label, all caps, very short: rope elasticity (stretch)."
+  },
+  "statsFuel": "FUEL",
+  "@statsFuel": {
+    "description": "Stat bar label, all caps, very short: fuel economy."
+  },
+  "statsPower": "POWER",
+  "@statsPower": {
+    "description": "Weapon stat bar label, all caps, very short: damage."
+  },
+  "statsMining": "MINING",
+  "@statsMining": {
+    "description": "Weapon stat bar label, all caps, very short: how much rock it carves."
+  },
+  "statsAim": "AIM",
+  "@statsAim": {
+    "description": "Weapon stat bar label, all caps, very short: precision."
+  },
+  "armoryIntro": "Supply crates turn up on some levels: their ammo is free and keeps 3★ possible. Ammo you carry from here works on any level (not in the daily), but caps that run at 2★.",
+  "@armoryIntro": {
+    "description": "Armory tab intro. 3★/2★ = star ratings; 'the daily' = the daily challenge mission."
+  },
+  "armoryNone": "none",
+  "@armoryNone": {
+    "description": "Ammo count when the player carries none of a weapon."
+  },
+  "armoryAmmoPacks": "AMMO PACKS",
+  "@armoryAmmoPacks": {
+    "description": "Section header, all caps: ammo bundles sold in the store."
+  },
+  "armoryBuyWithCoins": "+{ammo} · 💰 {cost}",
+  "@armoryBuyWithCoins": {
+    "description": "Small button: buy {ammo} (e.g. ×3 or 10 s) for {cost} coins.",
+    "placeholders": {
+      "ammo": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "armoryWatchForAmmo": "+{ammo}",
+  "@armoryWatchForAmmo": {
+    "description": "Small button with a video icon: watch an ad for {ammo} (e.g. ×1 or 5 s).",
+    "placeholders": {
+      "ammo": {
+        "type": "String"
+      }
+    }
+  },
+  "resultMissionComplete": "MISSION COMPLETE",
+  "@resultMissionComplete": {
+    "description": "Result screen title after a career delivery. All caps, one line."
+  },
+  "resultChallengeComplete": "CHALLENGE COMPLETE",
+  "@resultChallengeComplete": {
+    "description": "Result screen title after a daily challenge delivery. All caps, one line."
+  },
+  "resultDelivered": "\"{mission}\" delivered.",
+  "@resultDelivered": {
+    "description": "Result screen subtitle when a mission has no story debrief. {mission} is the mission name (not translated).",
+    "placeholders": {
+      "mission": {
+        "type": "String"
+      }
+    }
+  },
+  "resultFuelChip": "{percent}% FUEL",
+  "@resultFuelChip": {
+    "description": "Small chip on the result screen: fuel left at delivery. All caps, short.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "resultBadgeFlawless": "FLAWLESS",
+  "@resultBadgeFlawless": {
+    "description": "Gold badge under the stars: first 3-star run without touching a wall. All caps, short."
+  },
+  "resultBadgeNewBest": "NEW BEST −{seconds} s",
+  "@resultBadgeNewBest": {
+    "description": "Gold badge under the stars: a new best time. {seconds} is the time saved, already formatted (e.g. 1.4). All caps, short.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "resultBadgeBestFuel": "BEST FUEL",
+  "@resultBadgeBestFuel": {
+    "description": "Gold badge under the stars: most fuel left so far on this mission. All caps, short."
+  },
+  "resultNoteContinued": "Continued flight · max 2★",
+  "@resultNoteContinued": {
+    "description": "Result screen note: the pilot used a continue after a crash, which caps the run at 2 stars."
+  },
+  "resultNoteCarriedWeapons": "Carried weapons used · max 2★ (crate finds are free)",
+  "@resultNoteCarriedWeapons": {
+    "description": "Result screen note: weapons brought from the Armory cap the run at 2 stars; weapons found in supply crates don't."
+  },
+  "resultNoteTrial": "Enjoying the {item}? Own it in the Garage for {cost} 💰",
+  "@resultNoteTrial": {
+    "description": "Result screen note after flying with a trial cosmetic. {item} is the cosmetic name (not translated), {cost} its price in coins.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "resultGarageNote": "{more, plural, =0{New in the Garage: {item} ({cost} 💰)} other{New in the Garage: {item} ({cost} 💰) and {more} more}}",
+  "@resultGarageNote": {
+    "description": "Result screen note: this payout made Garage items affordable. {item} is the first item's name (not translated), {cost} its price in coins, {more} how many other items became affordable.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "int"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  },
+  "resultMissed3StarFuel": "★★★ needs {need}% fuel left (you had {had}%)",
+  "@resultMissed3StarFuel": {
+    "description": "Result screen hint: what a third star would have taken. {need} and {had} are fuel percentages.",
+    "placeholders": {
+      "need": {
+        "type": "int"
+      },
+      "had": {
+        "type": "int"
+      }
+    }
+  },
+  "resultMissed3StarTime": "★★★ needs a time under {seconds}s",
+  "@resultMissed3StarTime": {
+    "description": "Result screen hint: the third star needs a faster flight. {seconds} is the time limit in whole seconds.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resultMissed2StarFuel": "★★ needs {need}% fuel left (you had {had}%)",
+  "@resultMissed2StarFuel": {
+    "description": "Result screen hint: what a second star would have taken. {need} and {had} are fuel percentages.",
+    "placeholders": {
+      "need": {
+        "type": "int"
+      },
+      "had": {
+        "type": "int"
+      }
+    }
+  },
+  "resultDailyBoard": "Today's board · {tier} pilots",
+  "@resultDailyBoard": {
+    "description": "Button label on a daily result: opens today's leaderboard. {tier} is the dispatch tier name (Cadet/Line/Senior/Veteran, not translated).",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "resultDoubleCoins": "Double coins",
+  "@resultDoubleCoins": {
+    "description": "Rewarded-ad button label: doubles this run's coin payout."
+  },
+  "resultWatchAd": "Watch an ad",
+  "@resultWatchAd": {
+    "description": "Small note under the Double coins button."
+  },
+  "resultFullGameOffer": "Full Game · Expeditions, no ads · {price}",
+  "@resultFullGameOffer": {
+    "description": "Button label: buy the Full Game (unlocks the Expeditions, removes ads). {price} is the store price, already formatted.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "resultShare": "Share",
+  "@resultShare": {
+    "description": "Button label: share this run."
+  },
+  "resultDone": "Done",
+  "@resultDone": {
+    "description": "Primary button label after a daily challenge: back to the hangar."
+  },
+  "resultReplay": "Replay",
+  "@resultReplay": {
+    "description": "Primary button label after the last mission: fly it again."
+  },
+  "resultNextMission": "Next mission",
+  "@resultNextMission": {
+    "description": "Primary button label: go to the next mission."
+  },
+  "rewardPilotXp": "Pilot XP",
+  "@rewardPilotXp": {
+    "description": "Panel title over the XP breakdown on the result screen."
+  },
+  "rewardXpTotal": "+{xp} XP",
+  "@rewardXpTotal": {
+    "description": "XP earned this run, next to the Pilot XP title.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardAchievementsFolded": "Achievements ×{count}",
+  "@rewardAchievementsFolded": {
+    "description": "XP breakdown line folding several achievement bonuses into one.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardMoreBonuses": "{count, plural, =1{1 more bonus} other{{count} more bonuses}}",
+  "@rewardMoreBonuses": {
+    "description": "XP breakdown line folding the remaining bonus lines into one.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crashHullBreach": "HULL BREACH",
+  "@crashHullBreach": {
+    "description": "Crash screen title. All caps, one line."
+  },
+  "crashContinue": "Continue",
+  "@crashContinue": {
+    "description": "Rewarded-ad button label on the crash screen: fly on from before the crash."
+  },
+  "crashContinueNote": "Ad · from before the crash · max 2★",
+  "@crashContinueNote": {
+    "description": "Small note under the crash screen's Continue button: costs an ad, rewinds to before the crash, caps the run at 2 stars."
+  },
+  "crashChargeNote": "Ad · blast a way through · max 2★",
+  "@crashChargeNote": {
+    "description": "Small note under the rewarded Demolition Charge button: costs an ad, the charge blasts rock, caps the run at 2 stars."
+  },
+  "crashRestart": "Restart",
+  "@crashRestart": {
+    "description": "Crash screen button label: start the mission over."
+  },
+  "crashTryAgain": "Try again",
+  "@crashTryAgain": {
+    "description": "Crash screen primary button on training missions: free rewind."
+  },
+  "crashTryAgainNote": "from just before the crash",
+  "@crashTryAgainNote": {
+    "description": "Subtitle under the Try again button."
+  },
+  "crashResumePad": "Resume · pad {pad}",
+  "@crashResumePad": {
+    "description": "Crash screen primary button on an Expedition: fly on from the last staging pad. {pad} is the pad number.",
+    "placeholders": {
+      "pad": {
+        "type": "int"
+      }
+    }
+  },
+  "crashMaxTwoStars": "max 2★",
+  "@crashMaxTwoStars": {
+    "description": "Subtitle under Resume: the run is capped at 2 stars."
+  },
+  "crashRetry": "Retry",
+  "@crashRetry": {
+    "description": "Crash screen primary button: fly the mission again."
+  },
+  "rankUpPromoted": "PROMOTED",
+  "@rankUpPromoted": {
+    "description": "Rank-up card heading over the new rank name. All caps, one line."
+  },
+  "rankUpPromotionBonus": "Promotion bonus +{coins} 💰",
+  "@rankUpPromotionBonus": {
+    "description": "Rank-up card: one-off coin bonus for the promotion.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "rankUpNext": "Next: {rank} at {xp} XP",
+  "@rankUpNext": {
+    "description": "Rank-up card: the next rank and the XP it needs. {rank} is a rank name (not translated).",
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "rankUpNextWithItems": "Next: {rank} at {xp} XP · {items}",
+  "@rankUpNextWithItems": {
+    "description": "Rank-up card: the next rank, the XP it needs and the Garage items it unlocks. {rank} is a rank name, {items} a comma-separated list of item names (neither translated).",
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "xp": {
+        "type": "int"
+      },
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "rankUpFreeGear": "Free · new tow gear in your Garage",
+  "@rankUpFreeGear": {
+    "description": "Rank-up card: an unlocked item is gear (tow gear or a handling kit), now free in the Garage."
+  },
+  "rankUpFreeLook": "Free · in your Garage",
+  "@rankUpFreeLook": {
+    "description": "Rank-up card: an unlocked cosmetic, now free in the Garage."
+  },
+  "rankUpFitted": "FITTED",
+  "@rankUpFitted": {
+    "description": "Chip on the rank-up card: this gear is fitted to the ship. All caps, short."
+  },
+  "rankUpEquipped": "EQUIPPED",
+  "@rankUpEquipped": {
+    "description": "Chip on the rank-up card: this cosmetic is in use. All caps, short."
+  },
+  "rankUpFitNow": "Fit now",
+  "@rankUpFitNow": {
+    "description": "Small button on the rank-up card: fit this gear now."
+  },
+  "rankUpUseNow": "Use now",
+  "@rankUpUseNow": {
+    "description": "Small button on the rank-up card: use this cosmetic now."
+  },
+  "rankUpContinue": "Continue",
+  "@rankUpContinue": {
+    "description": "Rank-up card button: close the card."
+  },
   "commonBack": "Back",
   "commonClose": "Close",
   "commonCancel": "Cancel",
@@ -19,6 +1857,467 @@
     "placeholders": {
       "language": {
         "type": "String"
+      }
+    }
+  },
+  "hudCountdownGo": "GO",
+  "@hudCountdownGo": {
+    "description": "Last step of the 3 · 2 · 1 · GO start countdown, shown huge mid-screen. One short word, all caps."
+  },
+  "hudReactorCritical": "REACTOR CRITICAL — ESCAPE  {time}",
+  "@hudReactorCritical": {
+    "description": "In-flight alert plate after the reactor is destroyed: get to the pad before the timer runs out. All caps, keep short. {time} is a m:ss countdown.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:05"
+      }
+    }
+  },
+  "hudTurretsOffline": "TURRETS OFFLINE  {seconds}s",
+  "@hudTurretsOffline": {
+    "description": "In-flight status plate: enemy turrets are disabled for {seconds} more seconds. All caps, keep short; 's' is the seconds unit.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "hudFuel": "FUEL",
+  "@hudFuel": {
+    "description": "Label on the fuel gauge, and on the off-screen arrow pointing at a fuel canister. One short word, all caps."
+  },
+  "hudLowFuel": "LOW FUEL",
+  "@hudLowFuel": {
+    "description": "Blinking warning under the fuel gauge. All caps, keep short."
+  },
+  "hudTargetThree": "keep ≥{fuel}% fuel · {seconds}s left",
+  "@hudTargetThree": {
+    "description": "HUD line under the fuel gauge after ★★★: what keeps the 3-star rating. {fuel} is a whole percent, {seconds} the seconds left on the 3-star clock. Lower case, short.",
+    "placeholders": {
+      "fuel": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "hudTargetTwo": "keep ≥{fuel}% fuel",
+  "@hudTargetTwo": {
+    "description": "HUD line under the fuel gauge after ★★: what keeps the 2-star rating. {fuel} is a whole percent. Lower case, short.",
+    "placeholders": {
+      "fuel": {
+        "type": "int"
+      }
+    }
+  },
+  "hudTargetOne": "deliver the cargo",
+  "@hudTargetOne": {
+    "description": "HUD line under the fuel gauge after ★: one star just needs the delivery. Lower case, short."
+  },
+  "hudThrust": "THRUST",
+  "@hudThrust": {
+    "description": "Label on the hexagonal THRUST button (fires the engine) and title of its tutorial callout. Button label, all caps, very short."
+  },
+  "hudFire": "FIRE",
+  "@hudFire": {
+    "description": "Label on the FIRE button (the ship's cannon) and title of its tutorial callout. Button label, all caps, very short."
+  },
+  "hudTow": "TOW",
+  "@hudTow": {
+    "description": "Label on the small tow-line button: tap drops the towed pod, drag reels the line. Button label, all caps, very short."
+  },
+  "hudDrop": "DROP",
+  "@hudDrop": {
+    "description": "Label on the tow button with a tractor beam: tap drops the pod. Button label, all caps, very short."
+  },
+  "hudSalvageSpinning": "SALVAGE  ? ? ?",
+  "@hudSalvageSpinning": {
+    "description": "Salvage badge title while the mystery cache's roulette spins. 'Salvage' is the game's mystery box. All caps, short."
+  },
+  "hudSalvageOpening": "OPENING…",
+  "@hudSalvageOpening": {
+    "description": "Small tag on the salvage badge while the mystery cache opens. All caps, very short."
+  },
+  "hudSalvageBoon": "BOON",
+  "@hudSalvageBoon": {
+    "description": "Small tag on the salvage badge: the effect is a good one. Game term. All caps, very short."
+  },
+  "hudSalvageCurse": "CURSE",
+  "@hudSalvageCurse": {
+    "description": "Small tag on the salvage badge: the effect is a bad one. Game term. All caps, very short."
+  },
+  "hudSalvageBoonInstant": "BOON · INSTANT",
+  "@hudSalvageBoonInstant": {
+    "description": "Small tag on the salvage badge: a good effect that applies at once (no timer). All caps, very short."
+  },
+  "hudLeg": "Leg {leg}/{count}",
+  "@hudLeg": {
+    "description": "HUD level label on an Expedition (a multi-haul mission): which haul ('leg') of how many. Short.",
+    "placeholders": {
+      "leg": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hudDailyDispatch": "Daily dispatch · {modifier}",
+  "@hudDailyDispatch": {
+    "description": "Subtitle on the level intro card of the daily challenge ('Daily dispatch' is the daily mission). {modifier} is the day's modifier name (stays English).",
+    "placeholders": {
+      "modifier": {
+        "type": "String"
+      }
+    }
+  },
+  "markerTurret": "TURRET",
+  "@markerTurret": {
+    "description": "Tag over an enemy gun turret (and on the off-screen arrow to it) while FIRE is taught. All caps, very short."
+  },
+  "markerFuel": "+FUEL",
+  "@markerFuel": {
+    "description": "Tag under a ring marking a fuel canister to fly through. All caps, very short."
+  },
+  "markerHook": "HOOK",
+  "@markerHook": {
+    "description": "Tag over the cargo pod in the tutorial: fly over it to hook it on the tow line. All caps, very short."
+  },
+  "markerLower": "LOWER ▼",
+  "@markerLower": {
+    "description": "Tag over the towed pod when the ship is on the pad but the pod isn't: lower the pod onto the pad. All caps, very short."
+  },
+  "markerPod": "POD",
+  "@markerPod": {
+    "description": "Off-screen arrow label pointing at the cargo pod. All caps, very short."
+  },
+  "markerPad": "PAD",
+  "@markerPad": {
+    "description": "Off-screen arrow label pointing at the landing pad. All caps, very short."
+  },
+  "markerNoseUp": "NOSE UP",
+  "@markerNoseUp": {
+    "description": "Warning arrow round the ship when it points down: turn the nose back up. All caps, very short."
+  },
+  "markerLandBoth": "LAND BOTH",
+  "@markerLandBoth": {
+    "description": "Beacon over the landing pad: both the ship and the pod must be on the pad. All caps, very short."
+  },
+  "coachSteer": "STEER",
+  "@coachSteer": {
+    "description": "Title of the tutorial callout on the steering dial. All caps, very short."
+  },
+  "coachThrustDetail": "Hold to fire the engine",
+  "@coachThrustDetail": {
+    "description": "Tutorial callout beside the THRUST button. One short line."
+  },
+  "coachSteerDesktop": "Rotate the ship",
+  "@coachSteerDesktop": {
+    "description": "Tutorial callout beside the steering dial on desktop; the keys follow it. One short line."
+  },
+  "coachSteerTilt": "Tilt the phone like a wheel to rotate",
+  "@coachSteerTilt": {
+    "description": "Tutorial callout when steering by tilting the phone (held like a steering wheel). One short line."
+  },
+  "coachSteerPoint": "Drag toward where the nose should point",
+  "@coachSteerPoint": {
+    "description": "Tutorial callout on the steering dial in Point steering mode. One short line."
+  },
+  "coachSteerDrag": "Drag left or right to rotate",
+  "@coachSteerDrag": {
+    "description": "Tutorial callout on the steering dial. One short line."
+  },
+  "coachFireDesktop": "Knock out turrets",
+  "@coachFireDesktop": {
+    "description": "Tutorial callout beside FIRE on desktop; the keys follow it. One short line."
+  },
+  "coachFireTouch": "Tap to knock out turrets",
+  "@coachFireTouch": {
+    "description": "Tutorial callout beside the FIRE button. One short line."
+  },
+  "coachFireCost": "{percent} fuel / shot",
+  "@coachFireCost": {
+    "description": "Chip on the FIRE callout: each cannon shot costs fuel. {percent} is formatted, e.g. '0.5%'.",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "0.5%"
+      }
+    }
+  },
+  "coachCrateDesktop": "Loaded. Fire with",
+  "@coachCrateDesktop": {
+    "description": "Callout after picking up a weapon crate on desktop; the fire keys follow it as keycaps. One short line."
+  },
+  "coachCrateTouch": "Loaded. Tap {label} to fire",
+  "@coachCrateTouch": {
+    "description": "Callout after picking up a weapon crate. {label} is the weapon's short label on the FIRE button (e.g. SEEKER, stays English).",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "SEEKER"
+      }
+    }
+  },
+  "drillHoldLabel": "HOLD HERE",
+  "@drillHoldLabel": {
+    "description": "Tag on the first tutorial ring: hover inside it. All caps, very short. The first word alone labels the off-screen arrow."
+  },
+  "drillHoldTower": "Lift into the ring and hold her there. Feather the thrust: short taps, not one long burn.",
+  "@drillHoldTower": {
+    "description": "Radio line from the control tower (TOWER) on the first tutorial ring. 'her' is the ship. Max ~110 characters."
+  },
+  "drillReachLabel": "FLY HERE",
+  "@drillReachLabel": {
+    "description": "Tag on a tutorial ring to fly through. All caps, very short. The first word alone labels the off-screen arrow."
+  },
+  "drillReachTower": "Tilt a little toward the ring, not a lot. Small tilt, small push. Level out to stop.",
+  "@drillReachTower": {
+    "description": "Radio line from the control tower (TOWER) on the fly-through tutorial ring. Max ~110 characters."
+  },
+  "drillLandLabel": "SET DOWN",
+  "@drillLandLabel": {
+    "description": "Tag on the last tutorial ring: land inside it. All caps, very short. The first word alone labels the off-screen arrow."
+  },
+  "drillLandTower": "Now set her down in the ring. Nose up, ease off, let her settle.",
+  "@drillLandTower": {
+    "description": "Radio line from the control tower (TOWER) on the landing tutorial ring. 'her' is the ship. Max ~110 characters."
+  },
+  "tipNoseDown": "The nose was pointing down, so the engine pushed you into the rock. Keep the nose within a quarter turn of up.",
+  "@tipNoseDown": {
+    "description": "Crash screen advice line. Max 110 characters."
+  },
+  "tipHardLanding": "Came down too fast. Short taps of thrust slow the fall before the floor.",
+  "@tipHardLanding": {
+    "description": "Crash screen advice line. Max 110 characters."
+  },
+  "tipWallHit": "Hit the rock too fast. Slow touches only scrape, so ease in near walls.",
+  "@tipWallHit": {
+    "description": "Crash screen advice line. Max 110 characters."
+  },
+  "tipMachinery": "Moving machinery breaks the hull on any touch. Wait for the gap.",
+  "@tipMachinery": {
+    "description": "Crash screen advice line. Max 110 characters."
+  },
+  "tipShot": "A turret shell got you. Shoot first, or stay out of its sight line.",
+  "@tipShot": {
+    "description": "Crash screen advice line. Max 110 characters."
+  },
+  "tipMeltdown": "The reactor blew. After a reactor kill, head for the pad straight away.",
+  "@tipMeltdown": {
+    "description": "Crash screen advice line: the meltdown timer ran out after the player destroyed the enemy reactor. Max 110 characters."
+  },
+  "commsRouteArmed": "Route is on your screen. Hold at each red ⊕ and fire along its dashes. Red dots are under fire.",
+  "@commsRouteArmed": {
+    "description": "Radio line from dispatch (OPS) when the route guide is on in a level with turrets: the guide marks where to stop and shoot. Max ~110 characters."
+  },
+  "commsStarRules": "Stars: ★ deliver, ★★ save fuel, ★★★ save more and beat the clock. Your target is under the fuel bar.",
+  "@commsStarRules": {
+    "description": "Radio line from the control tower (TOWER) explaining the star rating on the second tutorial mission. Keep the ★ symbols. Max ~110 characters."
+  },
+  "commsShipIntro": "You're flying the {ship}. {blurb}",
+  "@commsShipIntro": {
+    "description": "Radio line from dispatch (OPS) on a ship's first flight. {ship} is the ship's name and {blurb} one English sentence about how it handles (both stay English).",
+    "placeholders": {
+      "ship": {
+        "type": "String",
+        "example": "Hopper"
+      },
+      "blurb": {
+        "type": "String"
+      }
+    }
+  },
+  "commsCanister": "Fuel canister marked. Fly through it to top up the tank.",
+  "@commsCanister": {
+    "description": "Radio line from dispatch (OPS) the first time a level has a fuel canister. Max ~110 characters."
+  },
+  "commsCameraTipTouch": "Camera: {mode}. Pinch to zoom; more in Pause → Settings → Camera.",
+  "@commsCameraTipTouch": {
+    "description": "Radio line (TOWER) on the first flight: names the camera mode and how to change it. {mode} is the camera mode's name from Settings. 'Pause → Settings → Camera' must match the menu names.",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "Look-ahead"
+      }
+    }
+  },
+  "commsCameraTipDesktop": "Camera: {mode}. Scroll to zoom; more in Pause → Settings → Camera.",
+  "@commsCameraTipDesktop": {
+    "description": "Desktop version of commsCameraTipTouch (mouse wheel instead of pinch). {mode} is the camera mode's name from Settings.",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "Look-ahead"
+      }
+    }
+  },
+  "commsDrillsSkipped": "Good enough for now. Go and hook the pod: hover low over it.",
+  "@commsDrillsSkipped": {
+    "description": "Radio line (TOWER) when the tutorial flight drills end early. 'Pod' is the cargo. Max ~110 characters."
+  },
+  "commsDrillsDone": "Nicely flown. Now the pod: hover low over it and the hook catches it.",
+  "@commsDrillsDone": {
+    "description": "Radio line (TOWER) after the tutorial flight drills. Max ~110 characters."
+  },
+  "commsNoseDown": "Nose down! The engine pushes where the nose points. Turn back toward up before you burn.",
+  "@commsNoseDown": {
+    "description": "Urgent radio line (TOWER) when the ship points down. Max ~110 characters."
+  },
+  "commsTiltFlat": "Hold the phone up like a wheel to steer by tilt.",
+  "@commsTiltFlat": {
+    "description": "Radio line (TOWER) when tilt steering is on but the phone is held flat. Max ~110 characters."
+  },
+  "commsScrapeHint": "Shields take slow touches. Hit the rock fast and you crash.",
+  "@commsScrapeHint": {
+    "description": "Radio line (TOWER) on the first gentle touch of a cave wall. Max ~110 characters."
+  },
+  "commsTowTipDesktop": "Line control is yours: E drops the pod, Z and X reel it in and out.",
+  "@commsTowTipDesktop": {
+    "description": "Radio line (TOWER) on desktop, once ever: the keys for the tow line. Keep the key names E, Z, X. Max ~110 characters."
+  },
+  "commsTowTipTouch": "Line control is yours: tap TOW to drop the pod, drag it to reel the line.",
+  "@commsTowTipTouch": {
+    "description": "Radio line (TOWER) once ever: the tow button. 'TOW' must match the button label (hudTow). Max ~110 characters."
+  },
+  "commsLegDelivered": "Pod {pod} delivered. Tanks full, this pad saves your place. Leg {leg} of {count}: pod marked.",
+  "@commsLegDelivered": {
+    "description": "Radio line (OPS) when one haul of an Expedition (multi-haul mission) lands: the tank is refilled and the pad is a checkpoint. {pod} is the pod just delivered, {leg} the next haul, {count} the number of hauls.",
+    "placeholders": {
+      "pod": {
+        "type": "int"
+      },
+      "leg": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commsLeakPatched": "Leak patched. Nice.",
+  "@commsLeakPatched": {
+    "description": "Radio line (TOWER): a landing fixed the Fuel Leak curse. Short."
+  },
+  "commsBeeGone": "Bee's gone. Good shake.",
+  "@commsBeeGone": {
+    "description": "Radio line (TOWER): spinning the ship shook off the Swarm Sting curse (a space bee). Short."
+  },
+  "commsCompactorEnding": "Compactor's wearing off. You'll grow back when there's room.",
+  "@commsCompactorEnding": {
+    "description": "Radio line (OPS): the Compactor boon (smaller ship) is ending. Max ~110 characters."
+  },
+  "commsOvershieldUsed": "Overshield took that one. It's gone now.",
+  "@commsOvershieldUsed": {
+    "description": "Radio line (OPS): the Overshield boon absorbed one crash and is used up. Short."
+  },
+  "shipsFitTooBig": "Too wide for these tunnels",
+  "@shipsFitTooBig": {
+    "description": "Mission briefing ship picker: why a ship can't fly this mission. One line, short."
+  },
+  "shipsFitLowLift": "Not enough lift here",
+  "@shipsFitLowLift": {
+    "description": "Mission briefing ship picker: why a ship can't fly this mission (gravity too strong). One line, short."
+  },
+  "shipsFitLowFuel": "Tank too small for this run",
+  "@shipsFitLowFuel": {
+    "description": "Mission briefing ship picker: why a ship can't fly this mission. One line, short."
+  },
+  "shipsFitNeedsCannon": "Needs a cannon for the turrets",
+  "@shipsFitNeedsCannon": {
+    "description": "Mission briefing ship picker: why a ship can't fly this mission. One line, short."
+  },
+  "shipsFitParOnly": "Type rating: fly the rated ship",
+  "@shipsFitParOnly": {
+    "description": "Mission briefing ship picker: a type-rating mission is flown only in the ship it rates. One line, short."
+  },
+  "xpDailyChallenge": "Daily challenge",
+  "@xpDailyChallenge": {
+    "description": "Mission complete XP breakdown line (label left of the XP number). Short."
+  },
+  "xpStreak": "Streak ×{days}",
+  "@xpStreak": {
+    "description": "XP breakdown line: daily streak bonus; {days} is the streak length in days.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "xpFirstDelivery": "First delivery",
+  "@xpFirstDelivery": {
+    "description": "XP breakdown line: first time this mission was delivered. Short."
+  },
+  "xpNewStars": "New stars ×{count}",
+  "@xpNewStars": {
+    "description": "XP breakdown line: stars earned for the first time on this run. Short.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "xpRepeatDelivery": "Repeat delivery",
+  "@xpRepeatDelivery": {
+    "description": "XP breakdown line: a replay that earned nothing new. Short."
+  },
+  "xpPersonalBest": "Personal best",
+  "@xpPersonalBest": {
+    "description": "XP breakdown line: fastest time on this mission. Short."
+  },
+  "xpCleanFlight": "Clean flight",
+  "@xpCleanFlight": {
+    "description": "XP breakdown line: delivered without a retry. Short."
+  },
+  "xpReplayLimit": "Daily replay XP limit reached",
+  "@xpReplayLimit": {
+    "description": "XP breakdown line when replays already used today's XP budget."
+  },
+  "xpReactorEscape": "Reactor escape",
+  "@xpReactorEscape": {
+    "description": "XP breakdown line: escaped a reactor meltdown. Short."
+  },
+  "xpGrit": "Grit: {curse}",
+  "@xpGrit": {
+    "description": "XP breakdown line: bonus for delivering while cursed by salvage; {curse} is the curse's English name.",
+    "placeholders": {
+      "curse": {
+        "type": "String"
+      }
+    }
+  },
+  "xpAchievement": "Achievement: {title}",
+  "@xpAchievement": {
+    "description": "XP breakdown line; {title} is the achievement's English name.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "garageGoalFreeAt": "{item} · free at {rank}",
+  "@garageGoalFreeAt": {
+    "description": "Hangar Garage tile subtitle: the next item unlocks for free at a pilot rank. {item} and {rank} are English names. One line.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "garageGoalCoinsToGo": "{item} · {coins} 💰 to go",
+  "@garageGoalCoinsToGo": {
+    "description": "Hangar Garage tile subtitle: coins still needed for the next item. {item} is an English name. One line.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "int"
       }
     }
   }

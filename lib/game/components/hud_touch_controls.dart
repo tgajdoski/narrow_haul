@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/camera/camera_director.dart';
 import 'package:narrow_haul/game/components/hud_button_layout.dart';
 import 'package:narrow_haul/game/components/hud_holo.dart';
+import 'package:narrow_haul/game/components/hud_strings.dart';
 import 'package:narrow_haul/game/components/hud_text.dart';
 import 'package:narrow_haul/game/ship/flight_tuning.dart';
 import 'package:narrow_haul/game/ship/weapons.dart';

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:narrow_haul/game/services/analytics_service.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// The game's site: one link for both stores (the iPhone smart banner and
@@ -43,18 +44,21 @@ Future<void> shareRun(
 }) async {
   Analytics.runShared(levelId, daily: daily);
   final messenger = ScaffoldMessenger.maybeOf(context);
+  final copied = context.l10n.miscCopiedToClipboard;
   final box = context.findRenderObject() as RenderBox?;
   final origin = box == null || !box.hasSize
       ? null
       : box.localToGlobal(Offset.zero) & box.size;
   try {
     await SharePlus.instance.share(
-      ShareParams(text: text, subject: 'Narrow Haul', sharePositionOrigin: origin),
+      ShareParams(
+        text: text,
+        subject: 'Narrow Haul',
+        sharePositionOrigin: origin,
+      ),
     );
   } catch (_) {
     await Clipboard.setData(ClipboardData(text: text));
-    messenger?.showSnackBar(
-      const SnackBar(content: Text('Copied to the clipboard')),
-    );
+    messenger?.showSnackBar(SnackBar(content: Text(copied)));
   }
 }

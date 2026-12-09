@@ -1,3 +1,4 @@
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/game/services/cosmetics_service.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/services/rank_service.dart';
@@ -29,11 +30,17 @@ class GarageGoal {
   String get label => byRank
       ? '${item.name} · free at ${item.requiredRank.title}'
       : '${item.name} · $coinsToGo 💰 to go';
+
+  /// [label] in [l]'s language (item and rank names stay English).
+  String labelIn(AppLocalizations l) => byRank
+      ? l.garageGoalFreeAt(item.name, item.requiredRank.title)
+      : l.garageGoalCoinsToGo(item.name, coinsToGo);
 }
 
 /// Gameplay gear (changes how the ship flies) as opposed to looks.
 bool isGear(CosmeticItem i) =>
-    i.category == CosmeticsService.catRope || i.category == CosmeticsService.catKit;
+    i.category == CosmeticsService.catRope ||
+    i.category == CosmeticsService.catKit;
 
 /// Pure view of the Garage for notices: what's new, affordable, owned but
 /// never fitted, and what to save for next. Built from plain values so
@@ -74,7 +81,9 @@ class GarageSnapshot {
   /// so the item is flagged again.
   String? stateKey(CosmeticItem i) {
     if (i.supporterOnly || _isDefault(i)) return null;
-    if (i.rankRequired > 0 && rankIndex >= i.rankRequired) return '${i.id}:rank';
+    if (i.rankRequired > 0 && rankIndex >= i.rankRequired) {
+      return '${i.id}:rank';
+    }
     if (owned.contains(i.id)) return null;
     if (i.rankRequired > rankIndex) return null;
     if (i.cost > 0 && i.cost <= coins) return '${i.id}:afford';
@@ -95,19 +104,28 @@ class GarageSnapshot {
 
   GarageMark markFor(CosmeticItem i) {
     if (isFresh(i)) {
-      return stateKey(i)!.endsWith(':rank') ? GarageMark.newUnlock : GarageMark.affordable;
+      return stateKey(i)!.endsWith(':rank')
+          ? GarageMark.newUnlock
+          : GarageMark.affordable;
     }
     if (isUnusedGear(i)) return GarageMark.notFitted;
     return GarageMark.none;
   }
 
-  List<CosmeticItem> get fresh => [for (final i in items) if (isFresh(i)) i];
+  List<CosmeticItem> get fresh => [
+    for (final i in items)
+      if (isFresh(i)) i,
+  ];
 
-  List<CosmeticItem> get unusedGear => [for (final i in items) if (isUnusedGear(i)) i];
+  List<CosmeticItem> get unusedGear => [
+    for (final i in items)
+      if (isUnusedGear(i)) i,
+  ];
 
   /// Fresh items in one Garage tab.
-  bool tabHasNews(String category) =>
-      items.any((i) => i.category == category && (isFresh(i) || isUnusedGear(i)));
+  bool tabHasNews(String category) => items.any(
+    (i) => i.category == category && (isFresh(i) || isUnusedGear(i)),
+  );
 
   /// Gear first (it changes the game), then the nearest rank unlock, then
   /// the cheapest look still out of reach.
@@ -115,7 +133,11 @@ class GarageSnapshot {
     CosmeticItem? cheapest(bool Function(CosmeticItem) where) {
       CosmeticItem? best;
       for (final i in items) {
-        if (i.supporterOnly || owned.contains(i.id) || i.rankRequired > rankIndex) continue;
+        if (i.supporterOnly ||
+            owned.contains(i.id) ||
+            i.rankRequired > rankIndex) {
+          continue;
+        }
         if (i.cost <= coins || !where(i)) continue;
         if (best == null || i.cost < best.cost) best = i;
       }
@@ -128,10 +150,15 @@ class GarageSnapshot {
     CosmeticItem? rankItem;
     for (final i in items) {
       if (i.rankRequired <= rankIndex) continue;
-      if (rankItem == null || i.rankRequired < rankItem.rankRequired) rankItem = i;
+      if (rankItem == null || i.rankRequired < rankItem.rankRequired) {
+        rankItem = i;
+      }
     }
     if (rankItem != null) {
-      return GarageGoal(rankItem, xpToGo: (rankItem.requiredRank.minXp - xp).clamp(1, 1 << 30));
+      return GarageGoal(
+        rankItem,
+        xpToGo: (rankItem.requiredRank.minXp - xp).clamp(1, 1 << 30),
+      );
     }
 
     final look = cheapest((_) => true);
@@ -168,9 +195,10 @@ List<CosmeticItem> newlyAffordable(
 /// Garage items a rank hands out (free once reached). None for the first
 /// rank: its items are the stock fit everyone starts with.
 List<CosmeticItem> unlocksAtRank(List<CosmeticItem> items, int rankIndex) => [
-      if (rankIndex > 0)
-        for (final i in items) if (i.rankRequired == rankIndex) i,
-    ];
+  if (rankIndex > 0)
+    for (final i in items)
+      if (i.rankRequired == rankIndex) i,
+];
 
 /// Live glue: builds a [GarageSnapshot] from the services and records what
 /// the player has looked at.
@@ -180,12 +208,18 @@ abstract final class GarageNotices {
     const items = CosmeticsService.all;
     return GarageSnapshot(
       items: items,
-      owned: {for (final i in items) if (CosmeticsService.isUnlocked(i)) i.id},
+      owned: {
+        for (final i in items)
+          if (CosmeticsService.isUnlocked(i)) i.id,
+      },
       rankIndex: CareerService.rank.index,
       xp: CareerService.xp,
       coins: p.getCosmeticCurrency(),
       seen: p.getGarageSeen(),
-      fitted: {for (final i in items) if (isGear(i) && p.isGearFitted(i.id)) i.id},
+      fitted: {
+        for (final i in items)
+          if (isGear(i) && p.isGearFitted(i.id)) i.id,
+      },
       equipped: {
         for (final c in const [
           CosmeticsService.catShip,

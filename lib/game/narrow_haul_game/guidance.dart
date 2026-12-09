@@ -32,7 +32,7 @@ extension GameGuidance on NarrowHaulGame {
           (_canisterHintThisFlight || !progress.canisterHintSeen),
       drill: _drills?.view,
       noseDown: _noseDownLesson && _noseDown.warning,
-    ));
+    ), strings: strings);
     _coach?.mark = g.coach;
     _levelInfoHud?.frameTarget = g.frameStarTarget;
 
@@ -69,11 +69,10 @@ extension GameGuidance on NarrowHaulGame {
         !demoMode &&
         (currentRoute?.shots.isNotEmpty ?? false)) {
       _comms?.say(
-        const CommsLine(
+        CommsLine(
           id: 'route',
           callsign: 'OPS',
-          text: 'Route is on your screen. Hold at each red ⊕ and fire along its '
-              'dashes. Red dots are under fire.',
+          text: strings.commsRouteArmed,
         ),
         delay: NarrowHaulGame._commsAfterIntro,
         expiresIn: NarrowHaulGame._commsHelpExpiry,
@@ -149,11 +148,10 @@ extension GameGuidance on NarrowHaulGame {
     }
     if (_starRulesStep && !retry) {
       comms.say(
-        const CommsLine(
+        CommsLine(
           id: 'stars',
           callsign: 'TOWER',
-          text: 'Stars: ★ deliver, ★★ save fuel, ★★★ save more and beat the '
-              'clock. Your target is under the fuel bar.',
+          text: strings.commsStarRules,
         ),
         delay: afterIntro,
       );
@@ -165,10 +163,10 @@ extension GameGuidance on NarrowHaulGame {
     _sayStory(BeatCue.start, after: afterIntro);
     if (_pickupHint() != null && !retry && !ProgressService.instance.canisterHintSeen) {
       comms.say(
-        const CommsLine(
+        CommsLine(
           id: 'canister',
           callsign: 'OPS',
-          text: 'Fuel canister marked. Fly through it to top up the tank.',
+          text: strings.commsCanister,
         ),
         delay: afterIntro,
         expiresIn: NarrowHaulGame._commsHelpExpiry,
@@ -186,9 +184,9 @@ extension GameGuidance on NarrowHaulGame {
         CommsLine(
           id: 'camera',
           callsign: 'TOWER',
-          text: 'Camera: ${FlightTuning.camera.label}. '
-              '${_desktop ? 'Scroll' : 'Pinch'} to zoom; '
-              'more in Pause → Settings → Camera.',
+          text: _desktop
+              ? strings.commsCameraTipDesktop(cameraLabel(strings, FlightTuning.camera))
+              : strings.commsCameraTipTouch(cameraLabel(strings, FlightTuning.camera)),
         ),
         delay: afterIntro,
         expiresIn: NarrowHaulGame._commsHelpExpiry,
@@ -222,7 +220,7 @@ extension GameGuidance on NarrowHaulGame {
       _drillsOver = false;
     }
     _drills = _tutorialHints && !_drillsOver && data.drills.isNotEmpty
-        ? DrillCourse(data.drills, start: _drillStart)
+        ? DrillCourse(data.drills, start: _drillStart, strings: strings)
         : null;
   }
 
@@ -269,10 +267,7 @@ extension GameGuidance on NarrowHaulGame {
       CommsLine(
         id: 'drills_end',
         callsign: 'TOWER',
-        text: skipped
-            ? 'Good enough for now. Go and hook the pod: hover low over it.'
-            : 'Nicely flown. Now the pod: hover low over it and the hook '
-                'catches it.',
+        text: skipped ? strings.commsDrillsSkipped : strings.commsDrillsDone,
       ),
       urgent: true,
     );
@@ -293,11 +288,10 @@ extension GameGuidance on NarrowHaulGame {
     if (!_noseDownLesson) return;
     Haptics.light();
     _comms?.say(
-      const CommsLine(
+      CommsLine(
         id: 'nose_down',
         callsign: 'TOWER',
-        text: 'Nose down! The engine pushes where the nose points. '
-            'Turn back toward up before you burn.',
+        text: strings.commsNoseDown,
       ),
       urgent: true,
       expiresIn: 2,
@@ -340,7 +334,7 @@ extension GameGuidance on NarrowHaulGame {
   String? _shipHint() {
     final spec = ship?.spec;
     if (spec == null || demoMode || !LevelRegistry.isShipNew(spec.id)) return null;
-    return "You're flying the ${spec.name}. ${spec.blurb}";
+    return strings.commsShipIntro(spec.name, spec.blurb);
   }
 
   /// Until the first canister ever is collected, on levels that have one.

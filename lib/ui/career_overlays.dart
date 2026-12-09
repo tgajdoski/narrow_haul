@@ -9,6 +9,7 @@ import 'package:narrow_haul/game/services/achievement_service.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/services/rank_service.dart';
 import 'package:narrow_haul/game/ship/ship_spec.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/feedback_mail.dart';
 import 'package:narrow_haul/ui/career_widgets.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
@@ -30,7 +31,7 @@ class AchievementsOverlay extends StatelessWidget {
     final unlocked = AchievementService.unlocked;
     final all = AchievementService.all;
     return SpaceScreen(
-      title: 'Awards',
+      title: context.l10n.awardsTitle,
       accent: SpaceColors.violet,
       onBack: () => game.closeScreen(OverlayIds.achievements),
       trailing: [
@@ -144,27 +145,40 @@ class _PilotLogbookOverlayState extends State<PilotLogbookOverlay> {
     final xp = progress.getXp();
     final current = rankFor(xp);
     final playtime = progress.getStat(ProgressService.statPlaytimeSeconds);
+    final s = context.l10n;
     final stats = <(String, String)>[
-      ('Flight hours', '${(playtime / 3600).toStringAsFixed(1)} h'),
-      ('Flights', '${progress.getStat(ProgressService.statFlights)}'),
-      ('Deliveries', '${progress.getStat(ProgressService.statDeliveries)}'),
-      ('Crashes', '${progress.getStat(ProgressService.statCrashes)}'),
-      ('Fuel burned', '${progress.getTotalFuelSpent().round()} u'),
       (
-        'Stars',
+        s.logbookFlightHours,
+        s.logbookHoursValue((playtime / 3600).toStringAsFixed(1)),
+      ),
+      (s.logbookFlights, '${progress.getStat(ProgressService.statFlights)}'),
+      (
+        s.logbookDeliveries,
+        '${progress.getStat(ProgressService.statDeliveries)}',
+      ),
+      (s.logbookCrashes, '${progress.getStat(ProgressService.statCrashes)}'),
+      (
+        s.logbookFuelBurned,
+        s.logbookFuelValue(progress.getTotalFuelSpent().round()),
+      ),
+      (
+        s.logbookStars,
         '${LevelRegistry.totalStars()} / ${LevelRegistry.careerLevels * 3}',
       ),
-      ('Total XP', '$xp'),
-      ('Daily streak', '🔥 ${progress.getDailyStreak()}'),
+      (s.logbookTotalXp, '$xp'),
+      (s.logbookDailyStreak, '🔥 ${progress.getDailyStreak()}'),
     ];
 
     // The story so far: every world's intro and outro (docs/STORY.md).
     final chapters = [
-      for (final w in LevelRegistry.worlds) ...[?Chapter.intro(w), ?Chapter.outro(w)],
+      for (final w in LevelRegistry.worlds) ...[
+        ?Chapter.intro(w),
+        ?Chapter.outro(w),
+      ],
     ];
 
     return SpaceScreen(
-      title: 'Pilot Logbook',
+      title: s.logbookTitle,
       accent: SpaceColors.gold,
       onBack: () => widget.game.closeScreen(OverlayIds.pilotProfile),
       trailing: [
@@ -195,7 +209,7 @@ class _PilotLogbookOverlayState extends State<PilotLogbookOverlay> {
                   child: CareerProgress(xp: xp, badgeSize: 54),
                 ),
                 const SizedBox(height: 14),
-                const PanelTitle('Flight record', color: SpaceColors.gold),
+                PanelTitle(s.logbookFlightRecord, color: SpaceColors.gold),
                 const SizedBox(height: 4),
                 for (final (label, value) in stats)
                   Padding(
@@ -217,13 +231,16 @@ class _PilotLogbookOverlayState extends State<PilotLogbookOverlay> {
                   ),
                 const SizedBox(height: 14),
                 PanelTitle(
-                  'Mission log  ${chapters.where((c) => !c.unseen).length}/${chapters.length}',
+                  s.logbookMissionLog(
+                    chapters.where((c) => !c.unseen).length,
+                    chapters.length,
+                  ),
                   color: SpaceColors.gold,
                 ),
                 const SizedBox(height: 4),
                 for (final c in chapters) _MissionLogRow(chapter: c),
                 const SizedBox(height: 14),
-                const PanelTitle('Type ratings', color: SpaceColors.gold),
+                PanelTitle(s.logbookTypeRatings, color: SpaceColors.gold),
                 const SizedBox(height: 4),
                 for (final ship in kShips.values)
                   _TypeRatingRow(
@@ -232,22 +249,30 @@ class _PilotLogbookOverlayState extends State<PilotLogbookOverlay> {
                   ),
                 const SizedBox(height: 14),
                 PanelTitle(
-                  'Relic catalogue  ${kSalvage.where((e) => progress.salvageFound(e.id) > 0).length}/${kSalvage.length}',
+                  s.logbookRelicCatalogue(
+                    kSalvage
+                        .where((e) => progress.salvageFound(e.id) > 0)
+                        .length,
+                    kSalvage.length,
+                  ),
                   color: SpaceColors.gold,
                 ),
                 const SizedBox(height: 4),
                 for (final effect in kSalvage)
-                  _SalvageLogRow(spec: effect, found: progress.salvageFound(effect.id)),
+                  _SalvageLogRow(
+                    spec: effect,
+                    found: progress.salvageFound(effect.id),
+                  ),
                 const SizedBox(height: 18),
-                const PanelTitle('Ideas or trouble?', color: SpaceColors.gold),
+                PanelTitle(s.logbookIdeasTitle, color: SpaceColors.gold),
                 const SizedBox(height: 4),
-                const Text(
-                  'Tell the developer what to fix or what you would like next.',
-                  style: TextStyle(color: Colors.white54, fontSize: 12),
+                Text(
+                  s.logbookIdeasBody,
+                  style: const TextStyle(color: Colors.white54, fontSize: 12),
                 ),
                 const SizedBox(height: 8),
                 HoloButton(
-                  label: 'Write to us',
+                  label: s.logbookWriteToUs,
                   icon: Icons.mail_outline_rounded,
                   variant: HoloVariant.ghost,
                   height: 38,
@@ -319,7 +344,7 @@ class _PilotLogbookOverlayState extends State<PilotLogbookOverlay> {
                           ),
                         ),
                         Text(
-                          reached ? '✓' : '${r.minXp} XP',
+                          reached ? '✓' : s.logbookRankXp(r.minXp),
                           style: TextStyle(
                             color: reached ? SpaceColors.green : Colors.white38,
                             fontSize: 11,
@@ -376,7 +401,7 @@ class _TypeRatingRow extends StatelessWidget {
             ),
           ),
           Text(
-            rated ? '✓ Rated' : 'Not rated',
+            rated ? context.l10n.logbookRated : context.l10n.logbookNotRated,
             style: TextStyle(
               color: rated ? SpaceColors.green : Colors.white38,
               fontSize: 11,
@@ -401,7 +426,7 @@ class _MissionLogRow extends StatelessWidget {
       barrierColor: Colors.transparent,
       pageBuilder: (ctx, _, _) => ChapterCard(
         chapter: chapter,
-        doneLabel: 'Close',
+        doneLabel: context.l10n.commonClose,
         onDone: () => Navigator.of(ctx).pop(),
       ),
     );
@@ -417,7 +442,11 @@ class _MissionLogRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(
           children: [
-            Icon(read ? Icons.menu_book_rounded : Icons.lock_outline_rounded, size: 18, color: color),
+            Icon(
+              read ? Icons.menu_book_rounded : Icons.lock_outline_rounded,
+              size: 18,
+              color: color,
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -425,7 +454,11 @@ class _MissionLogRow extends StatelessWidget {
                 children: [
                   Text(
                     read ? chapter.title : '? ? ?',
-                    style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 12),
+                    style: TextStyle(
+                      color: color,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                    ),
                   ),
                   Text(
                     chapter.kicker,
@@ -459,7 +492,9 @@ class _SalvageLogRow extends StatelessWidget {
         children: [
           SizedBox.square(
             dimension: 26,
-            child: CustomPaint(painter: _SalvageGlyphPainter(known ? spec.effect : null, color)),
+            child: CustomPaint(
+              painter: _SalvageGlyphPainter(known ? spec.effect : null, color),
+            ),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -468,10 +503,18 @@ class _SalvageLogRow extends StatelessWidget {
               children: [
                 Text(
                   known ? spec.name : '? ? ?',
-                  style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 12),
+                  style: TextStyle(
+                    color: color,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                  ),
                 ),
                 Text(
-                  known ? spec.blurb : (spec.good ? 'An undiscovered boon.' : 'An undiscovered curse.'),
+                  known
+                      ? spec.blurb
+                      : (spec.good
+                            ? context.l10n.logbookUndiscoveredBoon
+                            : context.l10n.logbookUndiscoveredCurse),
                   style: const TextStyle(color: Colors.white38, fontSize: 11),
                 ),
               ],
@@ -490,9 +533,15 @@ class _SalvageGlyphPainter extends CustomPainter {
   final Color color;
 
   @override
-  void paint(Canvas canvas, Size size) =>
-      drawSalvageGlyph(canvas, size.center(Offset.zero), size.shortestSide * 0.8, effect, color);
+  void paint(Canvas canvas, Size size) => drawSalvageGlyph(
+    canvas,
+    size.center(Offset.zero),
+    size.shortestSide * 0.8,
+    effect,
+    color,
+  );
 
   @override
-  bool shouldRepaint(_SalvageGlyphPainter old) => old.effect != effect || old.color != color;
+  bool shouldRepaint(_SalvageGlyphPainter old) =>
+      old.effect != effect || old.color != color;
 }

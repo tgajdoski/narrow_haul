@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/ship/loadout.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 
 /// Tow gear stats on a Garage tile: the trade-off line and four bars.
@@ -13,6 +13,7 @@ class RopeStatsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final st = RopeStats.of(rope);
     final cmp = compareTo == null || compareTo!.id == rope.id
         ? null
@@ -31,11 +32,20 @@ class RopeStatsView extends StatelessWidget {
             spacing: 12,
             runSpacing: 4,
             children: [
-              StatBar(label: 'REACH', value: st.reach, was: cmp?.reach),
+              StatBar(label: l.statsReach, value: st.reach, was: cmp?.reach),
               // Give is a trait, not a strength: shown without a verdict.
-              StatBar(label: 'GIVE', value: st.give, was: cmp?.give, neutral: true),
-              StatBar(label: 'STEADY', value: st.steadiness, was: cmp?.steadiness),
-              StatBar(label: 'FUEL', value: st.economy, was: cmp?.economy),
+              StatBar(
+                label: l.statsGive,
+                value: st.give,
+                was: cmp?.give,
+                neutral: true,
+              ),
+              StatBar(
+                label: l.statsSteady,
+                value: st.steadiness,
+                was: cmp?.steadiness,
+              ),
+              StatBar(label: l.statsFuel, value: st.economy, was: cmp?.economy),
             ],
           ),
         ],
@@ -54,6 +64,7 @@ class KitStatsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final st = KitStats.of(kit);
     final cmp = compareTo == null || compareTo!.id == kit.id
         ? null
@@ -72,9 +83,9 @@ class KitStatsView extends StatelessWidget {
             spacing: 12,
             runSpacing: 4,
             children: [
-              StatBar(label: 'TURN', value: st.turn, was: cmp?.turn),
-              StatBar(label: 'STEADY', value: st.steady, was: cmp?.steady),
-              StatBar(label: 'FUEL', value: st.economy, was: cmp?.economy),
+              StatBar(label: l.statsTurn, value: st.turn, was: cmp?.turn),
+              StatBar(label: l.statsSteady, value: st.steady, was: cmp?.steady),
+              StatBar(label: l.statsFuel, value: st.economy, was: cmp?.economy),
             ],
           ),
         ],

@@ -4,6 +4,7 @@ import '../game/services/analytics_service.dart';
 import '../game/services/monetization_service.dart';
 import '../game/services/progress_service.dart';
 import '../game/ship/weapons.dart';
+import '../l10n/l10n.dart';
 import 'store_feedback.dart';
 import 'space_ui.dart';
 import 'rewarded_button.dart';
@@ -65,6 +66,7 @@ class _ArmoryListState extends State<ArmoryList> {
   @override
   Widget build(BuildContext context) {
     final m = MonetizationService.instance;
+    final l = context.l10n;
     return ValueListenableBuilder<int>(
       valueListenable: m.entitlements,
       builder: (context, _, _) {
@@ -80,13 +82,11 @@ class _ArmoryListState extends State<ArmoryList> {
         return ListView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(4, 4, 4, 8),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
               child: Text(
-                'Supply crates turn up on some levels: their ammo is free and '
-                'keeps 3★ possible. Ammo you carry from here works on any '
-                'level (not in the daily), but caps that run at 2★.',
-                style: TextStyle(color: Colors.white54, fontSize: 12),
+                l.armoryIntro,
+                style: const TextStyle(color: Colors.white54, fontSize: 12),
               ),
             ),
             for (final w in kWeapons)
@@ -99,11 +99,11 @@ class _ArmoryListState extends State<ArmoryList> {
               ),
             if (packs.isNotEmpty) ...[
               const SizedBox(height: 12),
-              const Padding(
-                padding: EdgeInsets.only(left: 4, bottom: 4),
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 4),
                 child: Text(
-                  'AMMO PACKS',
-                  style: TextStyle(
+                  l.armoryAmmoPacks,
+                  style: const TextStyle(
                     color: Color(0xFFFFC857),
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
@@ -144,6 +144,7 @@ class _WeaponTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final st = WeaponStats.of(weapon);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -176,7 +177,7 @@ class _WeaponTile extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        carried > 0 ? ammoText(weapon, carried) : 'none',
+                        carried > 0 ? ammoText(weapon, carried) : l.armoryNone,
                         style: TextStyle(
                           color: carried > 0
                               ? const Color(0xFFFFC857)
@@ -197,10 +198,10 @@ class _WeaponTile extends StatelessWidget {
                     spacing: 12,
                     runSpacing: 4,
                     children: [
-                      _Bar(label: 'POWER', value: st.power),
-                      _Bar(label: 'REACH', value: st.reach),
-                      _Bar(label: 'MINING', value: st.mining),
-                      _Bar(label: 'AIM', value: st.precision),
+                      _Bar(label: l.statsPower, value: st.power),
+                      _Bar(label: l.statsReach, value: st.reach),
+                      _Bar(label: l.statsMining, value: st.mining),
+                      _Bar(label: l.statsAim, value: st.precision),
                     ],
                   ),
                 ],
@@ -211,8 +212,10 @@ class _WeaponTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 HoloButton(
-                  label:
-                      '+${ammoText(weapon, weapon.coinPack.toDouble())} · 💰 ${weapon.coinCost}',
+                  label: l.armoryBuyWithCoins(
+                    ammoText(weapon, weapon.coinPack.toDouble()),
+                    weapon.coinCost,
+                  ),
                   accent: SpaceColors.green,
                   height: 34,
                   fontSize: 11,
@@ -224,7 +227,9 @@ class _WeaponTile extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: HoloButton(
-                      label: '+${ammoText(weapon, rewardedAmmoUnits(weapon))}',
+                      label: l.armoryWatchForAmmo(
+                        ammoText(weapon, rewardedAmmoUnits(weapon)),
+                      ),
                       icon: Icons.ondemand_video_rounded,
                       accent: SpaceColors.gold,
                       height: 34,
@@ -315,13 +320,20 @@ class _Bar extends StatelessWidget {
       children: [
         SizedBox(
           width: 44,
-          child: Text(
-            label,
-            style: const TextStyle(
-              color: Colors.white38,
-              fontSize: 9,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 0.5,
+          // One line always (longer labels in other languages shrink).
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              label,
+              maxLines: 1,
+              softWrap: false,
+              style: const TextStyle(
+                color: Colors.white38,
+                fontSize: 9,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 0.5,
+              ),
             ),
           ),
         ),

@@ -13,6 +13,7 @@ import 'package:narrow_haul/game/services/monetization_service.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/ship/loadout.dart';
 import 'package:narrow_haul/game/ship/ship_spec.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/armory.dart';
 import 'package:narrow_haul/ui/garage_ships.dart';
 import 'package:narrow_haul/ui/garage_stats.dart';
@@ -70,13 +71,22 @@ class _GarageOverlayState extends State<GarageOverlay> {
   int _shipAt = 0;
 
   static const _tabs = [
-    (_ships, 'Ships', Icons.flight_rounded),
-    (CosmeticsService.catShip, 'Liveries', Icons.rocket_rounded),
-    (CosmeticsService.catRope, 'Tow gear', Icons.link_rounded),
-    (CosmeticsService.catKit, 'Handling', Icons.tune_rounded),
-    (CosmeticsService.catPlume, 'Plumes', Icons.local_fire_department_outlined),
-    (_armory, 'Armory', Icons.gps_fixed_rounded),
+    (_ships, Icons.flight_rounded),
+    (CosmeticsService.catShip, Icons.rocket_rounded),
+    (CosmeticsService.catRope, Icons.link_rounded),
+    (CosmeticsService.catKit, Icons.tune_rounded),
+    (CosmeticsService.catPlume, Icons.local_fire_department_outlined),
+    (_armory, Icons.gps_fixed_rounded),
   ];
+
+  static String _tabLabel(String id, AppLocalizations l) => switch (id) {
+    _ships => l.garageTabShips,
+    CosmeticsService.catShip => l.garageTabLiveries,
+    CosmeticsService.catRope => l.garageTabTowGear,
+    CosmeticsService.catKit => l.garageTabHandling,
+    CosmeticsService.catPlume => l.garageTabPlumes,
+    _ => l.garageTabArmory,
+  };
 
   @override
   void initState() {
@@ -88,7 +98,7 @@ class _GarageOverlayState extends State<GarageOverlay> {
   /// Open on what's new; else on gear the player owns but never flew.
   static String _firstTab(GarageSnapshot snap) {
     if (FleetService.fresh.isNotEmpty) return _ships;
-    for (final (id, _, _) in _tabs) {
+    for (final (id, _) in _tabs) {
       if (snap.fresh.any((i) => i.category == id)) return id;
     }
     final unused = snap.unusedGear;
@@ -108,7 +118,10 @@ class _GarageOverlayState extends State<GarageOverlay> {
     }
     if (category == _armory) return;
     final snap = GarageNotices.current();
-    final fresh = [for (final i in snap.fresh) if (i.category == category) i];
+    final fresh = [
+      for (final i in snap.fresh)
+        if (i.category == category) i,
+    ];
     for (final i in fresh) {
       _shownMarks[i.id] = snap.markFor(i);
     }
@@ -161,21 +174,19 @@ class _GarageOverlayState extends State<GarageOverlay> {
   }
 
   static bool _hasTurntable(String category) =>
-      category == CosmeticsService.catShip || category == CosmeticsService.catPlume;
+      category == CosmeticsService.catShip ||
+      category == CosmeticsService.catPlume;
 
   /// Why a locked tile can't be had yet, as a SnackBar.
   void _explainLocked(CosmeticItem item, int coins) {
     _showOnTurntable(item);
+    final l = context.l10n;
     final String message;
     if (CosmeticsService.isRankLocked(item)) {
       final xp = (item.requiredRank.minXp - CareerService.xp).clamp(0, 1 << 30);
-      message =
-          '${item.name} is free at ${item.requiredRank.title} — $xp XP to go. '
-          'Fly missions to earn XP.';
+      message = l.garageRankLocked(item.name, item.requiredRank.title, xp);
     } else {
-      message =
-          'Need ${item.cost - coins} more 💰 for ${item.name}. '
-          'Stars and promotions pay coins.';
+      message = l.garageNeedCoins(item.cost - coins, item.name);
     }
     ScaffoldMessenger.maybeOf(context)
       ?..hideCurrentSnackBar()
@@ -192,20 +203,15 @@ class _GarageOverlayState extends State<GarageOverlay> {
     return 2;
   }
 
-  static String? _caption(String category) => switch (category) {
-    _ships =>
-      'Each ship flies differently · fly any you own where it fits · '
-          'stars stay fair (fuel scaled by range)',
-    CosmeticsService.catShip ||
-    CosmeticsService.catPlume => 'Looks only · no effect on flight',
-    CosmeticsService.catRope =>
-      'Sidegrades: each line trades one strength for a weakness · '
-          '▲▼ compare with the one you fly now',
-    CosmeticsService.catKit =>
-      'Sidegrades: easier handling, paid in fuel or tank · '
-          '▲▼ compare with the one you fly now',
-    _ => null,
-  };
+  static String? _caption(String category, AppLocalizations l) =>
+      switch (category) {
+        _ships => l.garageCaptionShips,
+        CosmeticsService.catShip ||
+        CosmeticsService.catPlume => l.garageCaptionLooks,
+        CosmeticsService.catRope => l.garageCaptionRopes,
+        CosmeticsService.catKit => l.garageCaptionKits,
+        _ => null,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -221,14 +227,15 @@ class _GarageOverlayState extends State<GarageOverlay> {
             final r = a.rankRequired.compareTo(b.rankRequired);
             return r != 0 ? r : a.cost.compareTo(b.cost);
           });
-    final caption = _caption(_selectedCategory);
+    final l = context.l10n;
+    final caption = _caption(_selectedCategory, l);
     final confirm = _confirm;
 
     return Stack(
       children: [
         Positioned.fill(
           child: SpaceScreen(
-            title: 'Garage',
+            title: l.garageTitle,
             accent: _garageAccent,
             onBack: () => widget.game.closeScreen(OverlayIds.cosmetics),
             trailing: [
@@ -244,13 +251,14 @@ class _GarageOverlayState extends State<GarageOverlay> {
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                   child: Row(
                     children: [
-                      for (final (id, label, icon) in _tabs) ...[
+                      for (final (id, icon) in _tabs) ...[
                         Expanded(
                           child: _SegmentTab(
-                            label: label,
+                            label: _tabLabel(id, l),
                             icon: icon,
                             selected: _selectedCategory == id,
-                            dot: id != _selectedCategory &&
+                            dot:
+                                id != _selectedCategory &&
                                 id != _armory &&
                                 (id == _ships
                                     ? FleetService.fresh.isNotEmpty
@@ -270,7 +278,10 @@ class _GarageOverlayState extends State<GarageOverlay> {
                       caption,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: Colors.white54, fontSize: 11),
+                      style: const TextStyle(
+                        color: Colors.white54,
+                        fontSize: 11,
+                      ),
                     ),
                   ),
                 Expanded(
@@ -281,7 +292,9 @@ class _GarageOverlayState extends State<GarageOverlay> {
                           accent: _garageAccent,
                           news: _shipNews,
                           onOffer: (s) {
-                            if (_shipOffer == null) Analytics.offerShown('ship_offer');
+                            if (_shipOffer == null) {
+                              Analytics.offerShown('ship_offer');
+                            }
                             setState(() => _shipOffer = s);
                           },
                           onChanged: () => setState(() {}),
@@ -299,13 +312,17 @@ class _GarageOverlayState extends State<GarageOverlay> {
                             );
                             // Looks tabs: the ship on its stand beside the
                             // list, where the screen is wide enough.
-                            if (!_hasTurntable(_selectedCategory) || box.maxWidth < 600) {
+                            if (!_hasTurntable(_selectedCategory) ||
+                                box.maxWidth < 600) {
                               return list;
                             }
                             return Row(
                               children: [
                                 SizedBox(
-                                  width: (box.maxWidth * 0.36).clamp(200.0, 360.0),
+                                  width: (box.maxWidth * 0.36).clamp(
+                                    200.0,
+                                    360.0,
+                                  ),
                                   child: _turntable(),
                                 ),
                                 Expanded(child: list),
@@ -350,7 +367,9 @@ class _GarageOverlayState extends State<GarageOverlay> {
     final livery = look(CosmeticsService.catShip);
     final plume = look(CosmeticsService.catPlume);
     final shown = CosmeticsService.all.where(
-      (i) => i.id == (_selectedCategory == CosmeticsService.catPlume ? plume : livery),
+      (i) =>
+          i.id ==
+          (_selectedCategory == CosmeticsService.catPlume ? plume : livery),
     );
     final item = shown.isEmpty ? null : shown.first;
     final owned = item == null || CosmeticsService.isUnlocked(item);
@@ -361,7 +380,8 @@ class _GarageOverlayState extends State<GarageOverlay> {
             iconSize: 20,
             color: Colors.white70,
             icon: Icon(icon),
-            onPressed: () => setState(() => _shipAt = (_shipAt + step) % _fleet.length),
+            onPressed: () =>
+                setState(() => _shipAt = (_shipAt + step) % _fleet.length),
           );
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 0, 6),
@@ -388,7 +408,9 @@ class _GarageOverlayState extends State<GarageOverlay> {
                     ),
                     if (item != null)
                       MarqueeText(
-                        owned ? item.name : '${item.name} · preview',
+                        owned
+                            ? item.name
+                            : context.l10n.garageTurntablePreview(item.name),
                         style: TextStyle(
                           color: owned ? Colors.white60 : SpaceColors.gold,
                           fontSize: 11,
@@ -414,7 +436,8 @@ class _GarageOverlayState extends State<GarageOverlay> {
     final affordable = item.cost <= currency;
     // Coin items can be test-flown for one level via an ad.
     final canTry = !unlocked && !trying && !item.supporterOnly && !rankLocked;
-    final locked = !unlocked && !item.supporterOnly && (rankLocked || !affordable);
+    final locked =
+        !unlocked && !item.supporterOnly && (rankLocked || !affordable);
     var mark = _shownMarks[item.id] ?? snap.markFor(item);
     // Bought or fitted since the tab opened: the news is spent.
     if (mark == GarageMark.affordable && unlocked) mark = GarageMark.none;
@@ -432,8 +455,7 @@ class _GarageOverlayState extends State<GarageOverlay> {
           : CosmeticsService.getSavedEquippedId(item.category),
       tryButton: canTry
           ? _TryButton(
-              onReward: () =>
-                  setState(() => CosmeticsService.startTrial(item)),
+              onReward: () => setState(() => CosmeticsService.startTrial(item)),
             )
           : null,
       onLocked: () => _explainLocked(item, currency),
@@ -470,15 +492,16 @@ class _BuyConfirm extends StatelessWidget {
   Widget build(BuildContext context) {
     final equippedId = CosmeticsService.getSavedEquippedId(item.category);
     final gear = isGear(item);
+    final l = context.l10n;
     return HoloDialog(
       accent: _garageAccent,
       maxWidth: 440,
-      title: gear ? 'Buy & fit' : 'Buy & wear',
+      title: gear ? l.garageBuyFit : l.garageBuyWear,
       footer: Row(
         children: [
           Expanded(
             child: HoloButton(
-              label: 'Cancel',
+              label: l.commonCancel,
               variant: HoloVariant.ghost,
               height: 40,
               onPressed: onCancel,
@@ -487,7 +510,7 @@ class _BuyConfirm extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: HoloButton.primary(
-              label: 'Buy · ${item.cost} 💰',
+              label: l.garageBuyPrice(item.cost),
               height: 40,
               onPressed: onBuy,
             ),
@@ -514,21 +537,25 @@ class _BuyConfirm extends StatelessWidget {
             ],
           ),
           if (item.category == CosmeticsService.catRope)
-            RopeStatsView(rope: ropeById(item.id), compareTo: ropeById(equippedId)),
+            RopeStatsView(
+              rope: ropeById(item.id),
+              compareTo: ropeById(equippedId),
+            ),
           if (item.category == CosmeticsService.catKit)
             KitStatsView(kit: kitById(item.id), compareTo: kitById(equippedId)),
           if (!gear)
-            const Padding(
-              padding: EdgeInsets.only(top: 4),
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
               child: Text(
-                'A new look. It does not change how the ship flies.',
+                l.garageLookNote,
                 style: TextStyle(color: Colors.white60, fontSize: 12),
               ),
             ),
           const SizedBox(height: 8),
           Text(
-            'You have $coins 💰 · ${coins - item.cost} 💰 left after. '
-            '${gear ? 'You can switch back to any gear you own at any time.' : 'Switch looks any time.'}',
+            gear
+                ? l.garageBalanceGear(coins, coins - item.cost)
+                : l.garageBalanceLook(coins, coins - item.cost),
             style: const TextStyle(color: Colors.white54, fontSize: 12),
           ),
         ],

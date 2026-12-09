@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 
 const _guideColor = SpaceColors.cyan;
@@ -15,6 +16,7 @@ class RouteHelpButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!game.canShowRoute) return const SizedBox.shrink();
+    final l = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -24,7 +26,7 @@ class RouteHelpButtons extends StatelessWidget {
             if (!game.routeGuideOn) ...[
               Expanded(
                 child: HoloButton(
-                  label: 'Show route',
+                  label: l.routeShowRoute,
                   icon: Icons.route_rounded,
                   height: 40,
                   fontSize: 11.5,
@@ -35,7 +37,7 @@ class RouteHelpButtons extends StatelessWidget {
             ],
             Expanded(
               child: HoloButton(
-                label: 'Watch a demo',
+                label: l.routeWatchDemo,
                 icon: Icons.smart_display_outlined,
                 height: 40,
                 fontSize: 11.5,
@@ -45,10 +47,10 @@ class RouteHelpButtons extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 4),
-        const Text(
-          'A guided flight can earn up to 2★',
+        Text(
+          l.routeGuidedCap,
           textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.white38, fontSize: 11),
+          style: const TextStyle(color: Colors.white38, fontSize: 11),
         ),
       ],
     );
@@ -63,6 +65,7 @@ class DemoFlightOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -72,7 +75,7 @@ class DemoFlightOverlay extends StatelessWidget {
               alignment: Alignment.topCenter,
               child: HoloChip(
                 icon: Icons.smart_display_outlined,
-                label: 'DEMO FLIGHT',
+                label: l.routeDemoFlight,
                 color: _guideColor,
                 highlight: true,
               ),
@@ -85,7 +88,7 @@ class DemoFlightOverlay extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     HoloButton(
-                      label: 'Hangar',
+                      label: l.commonHangar,
                       icon: Icons.home_rounded,
                       sound: UiSound.back,
                       expand: false,
@@ -93,7 +96,7 @@ class DemoFlightOverlay extends StatelessWidget {
                     ),
                     const SizedBox(width: 12),
                     HoloButton.primary(
-                      label: done ? 'Fly it yourself' : 'Take the controls',
+                      label: done ? l.routeFlyItYourself : l.routeTakeControls,
                       icon: Icons.flight_takeoff_rounded,
                       accent: done ? SpaceColors.coral : _guideColor,
                       sound: UiSound.launch,
@@ -129,8 +132,8 @@ class _RouteGuideToggleState extends State<RouteGuideToggle> {
     final game = widget.game;
     return HoloToggle(
       icon: Icons.route_rounded,
-      title: 'Route guide',
-      subtitle: 'Guided flights earn up to 2★',
+      title: context.l10n.routeGuide,
+      subtitle: context.l10n.routeGuideBlurb,
       value: game.routeGuideOn,
       onChanged: (v) => setState(() => game.setRouteGuide(v)),
     );
@@ -154,10 +157,10 @@ class _RaceGhostToggleState extends State<RaceGhostToggle> {
     final best = game.personalBestRoute?.seconds;
     return HoloToggle(
       icon: Icons.flag_rounded,
-      title: 'Race my best',
+      title: context.l10n.routeRaceMyBest,
       subtitle: best == null
-          ? 'Your best flight as a gold ghost'
-          : 'Gold ghost · ${formatFlightTime(best)} · stars unaffected',
+          ? context.l10n.routeRaceBlurbNone
+          : context.l10n.routeRaceBlurb(formatFlightTime(best)),
       value: game.raceGhostOn,
       onChanged: (v) => setState(() => game.setRaceGhost(v)),
     );

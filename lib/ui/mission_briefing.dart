@@ -14,8 +14,11 @@ import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/ship/fleet.dart';
 import 'package:narrow_haul/game/ship/ship_spec.dart';
 import 'package:narrow_haul/game/story/story.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/career_widgets.dart';
 import 'package:narrow_haul/ui/garage_overlay.dart' show GarageOverlay;
+import 'package:narrow_haul/ui/garage_ships.dart'
+    show localizedFitReason, localizedShipTrait;
 import 'package:narrow_haul/ui/ship_showcase.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/ui/store_feedback.dart';
@@ -36,13 +39,15 @@ class MissionBriefingOverlay extends StatefulWidget {
 }
 
 /// Who shares today's dispatch, and when the next one goes out.
-String _dispatchLine() {
+String _dispatchLine(AppLocalizations s) {
   final tier = NarrowHaulGame.dispatchTier();
-  final left = nextDispatchAt(ProgressService.clock()).difference(ProgressService.clock().toUtc());
+  final left = nextDispatchAt(
+    ProgressService.clock(),
+  ).difference(ProgressService.clock().toUtc());
   final h = left.inHours;
   final m = left.inMinutes % 60;
-  final next = h > 0 ? '${h}h ${m}m' : '${m}m';
-  return 'Every ${tier.title} pilot flies this one today · next dispatch in $next';
+  final next = h > 0 ? s.briefingHoursMinutes(h, m) : s.briefingMinutes(m);
+  return s.briefingDispatchLine(tier.title, next);
 }
 
 class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
@@ -68,13 +73,16 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
     final def = LevelRegistry.defAt(index);
     final (world, inWorld) = LevelRegistry.worldOf(index);
     final progress = ProgressService.instance;
+    final s = context.l10n;
 
     // A world's first mission opens its story chapter, once per save.
-    final chapter = daily || inWorld != 0 || _chapterRead ? null : Chapter.intro(world);
+    final chapter = daily || inWorld != 0 || _chapterRead
+        ? null
+        : Chapter.intro(world);
     if (chapter != null && chapter.unseen) {
       return ChapterCard(
         chapter: chapter,
-        doneLabel: 'Briefing',
+        doneLabel: s.briefingChapterDone,
         onDone: () => setState(() => _chapterRead = true),
       );
     }
@@ -92,7 +100,12 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
     final accent = daily
         ? SpaceColors.gold
         : (gameThemes[def.themeId] ?? tutorialTheme).uiAccent;
-    final facts = briefingFacts(index, daily: config, testFlight: testFlight);
+    final facts = briefingFacts(
+      index,
+      daily: config,
+      testFlight: testFlight,
+      strings: s,
+    );
     final par = LevelRegistry.shipFor(index);
     final ship = daily ? par : FleetService.flownShipFor(index);
     final newShip = !testFlight && isNewShip(ship);
@@ -115,17 +128,20 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
             par: par,
             accent: accent,
             onPick: (s) => _pick(index, s),
-            onMore: () => game.openGarageFromBriefing(tab: GarageOverlay.shipsTab),
+            onMore: () =>
+                game.openGarageFromBriefing(tab: GarageOverlay.shipsTab),
           );
-    final (three, two) = starTargets(def.stars);
+    final (three, two) = starTargets(def.stars, strings: s);
 
     final title = daily
-        ? 'Daily · ${testFlight ? DailyChallengeConfig.testFlightName : config!.modifierName}'
-        : 'Mission ${inWorld + 1} · ${world.name}';
+        ? s.briefingDailyTitle(
+            testFlight
+                ? DailyChallengeConfig.testFlightName
+                : config!.modifierName,
+          )
+        : s.briefingMissionTitle(inWorld + 1, world.name);
     final note = daily
-        ? (testFlight
-              ? 'You fly a different ship today.'
-              : config!.modifierDesc)
+        ? (testFlight ? s.briefingTestFlightNote : config!.modifierDesc)
         : newShip
         ? ship.blurb
         : null;
@@ -159,8 +175,11 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
             const SizedBox(width: 8),
             Text(
               bestFuel == null
-                  ? 'Best ${formatFlightTime(best)}'
-                  : 'Best ${formatFlightTime(best)} · ${(bestFuel * 100).round()}% fuel',
+                  ? s.briefingBest(formatFlightTime(best))
+                  : s.briefingBestFuel(
+                      formatFlightTime(best),
+                      (bestFuel * 100).round(),
+                    ),
               style: const TextStyle(color: Colors.white54, fontSize: 12),
             ),
           ],
@@ -183,10 +202,8 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
           ),
         const SizedBox(width: 6),
         Flexible(
-          child: Text(
+          child: MarqueeText(
             text,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
             style: const TextStyle(color: Colors.white70, fontSize: 12),
           ),
         ),
@@ -207,7 +224,7 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
         if (!daily && LevelRegistry.needsFullGame(index)) ...[
           const SizedBox(height: 4),
           Text(
-            'Part of the Full Game: one purchase, every Expedition for good, and no ads.',
+            s.briefingFullGameNote,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: hudLabel(10.5, color: SpaceColors.gold, spacing: 0.6),
@@ -231,8 +248,9 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
           runSpacing: 6,
           children: [
             // The ship chips stand in for the ship fact when they show.
-            if (picker != null && picker.shows) ...picker.chips(context),
-            for (final f in picker != null && picker.shows ? facts.skip(1) : facts)
+            if (picker != null && picker.shows) ...picker.chips(context, s),
+            for (final f
+                in picker != null && picker.shows ? facts.skip(1) : facts)
               HoloChip(
                 icon: f.icon,
                 label: f.label,
@@ -244,13 +262,15 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
                 key: const ValueKey('briefing-race-ghost'),
                 icon: Icons.flag_rounded,
                 label: progress.raceGhostOn
-                    ? 'Race my best · ${formatFlightTime(ghostTime)}'
-                    : 'Race my best · off',
+                    ? s.briefingRaceMyBest(formatFlightTime(ghostTime))
+                    : s.briefingRaceMyBestOff,
                 color: SpaceColors.gold,
                 highlight: progress.raceGhostOn,
                 onTap: () {
                   final on = !progress.raceGhostOn;
-                  AudioService.playUi(on ? UiSound.toggleOn : UiSound.toggleOff);
+                  AudioService.playUi(
+                    on ? UiSound.toggleOn : UiSound.toggleOff,
+                  );
                   game.setRaceGhost(on);
                   setState(() {});
                 },
@@ -273,13 +293,17 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
           const SizedBox(height: 6),
           Text(
             reward.bonus > 0
-                ? '+${reward.xp} XP · streak +${reward.bonus} XP · 🔥${reward.streak}'
-                : '+${reward.xp} XP · first clear today',
+                ? s.briefingDailyXpStreak(
+                    reward.xp,
+                    reward.bonus,
+                    reward.streak,
+                  )
+                : s.briefingDailyXpFirst(reward.xp),
             style: hudLabel(11, color: SpaceColors.gold, spacing: 1.2),
           ),
           const SizedBox(height: 3),
           MarqueeText(
-            _dispatchLine(),
+            _dispatchLine(s),
             style: const TextStyle(color: Colors.white54, fontSize: 11.5),
           ),
         ],
@@ -293,7 +317,8 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
       _offerLoggedFor = index; // once per mission shown, not per rebuild
       Analytics.offerShown('briefing_full_game');
     }
-    final waiting = !daily &&
+    final waiting =
+        !daily &&
         !paywalled &&
         LevelRegistry.isExpedition(index) &&
         !LevelRegistry.isLevelUnlocked(index);
@@ -301,8 +326,8 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
     final Widget launch = paywalled
         ? HoloButton.primary(
             key: const ValueKey('buy-full-game'),
-            label: 'Full Game · ${money.priceOf(ProductIds.fullGame)}',
-            subtitle: 'every Expedition · no ads',
+            label: s.briefingBuyFullGame(money.priceOf(ProductIds.fullGame)),
+            subtitle: s.briefingBuyFullGameSub,
             icon: Icons.all_inclusive_rounded,
             accent: SpaceColors.gold,
             sound: UiSound.select,
@@ -314,13 +339,13 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
           )
         : waiting
         ? HoloButton(
-            label: 'Fly the one before first',
+            label: s.briefingFlyPreviousFirst,
             icon: Icons.lock_outline,
             sound: UiSound.back,
             onPressed: game.closeBriefing,
           )
         : HoloButton.primary(
-            label: 'Launch',
+            label: s.briefingLaunch,
             icon: Icons.rocket_launch_rounded,
             accent: accent,
             sound: UiSound.launch,
@@ -334,7 +359,7 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
       children: [
         Expanded(
           child: HoloButton(
-            label: 'Back',
+            label: s.commonBack,
             icon: Icons.arrow_back_rounded,
             sound: UiSound.back,
             onPressed: game.closeBriefing,
@@ -345,8 +370,8 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
           Expanded(
             flex: 2,
             child: HoloButton(
-              label: 'With route',
-              subtitle: 'max 2★',
+              label: s.briefingWithRoute,
+              subtitle: s.briefingWithRouteSub,
               icon: Icons.route_rounded,
               accent: accent,
               sound: UiSound.launch,
@@ -376,8 +401,12 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
                     child: ShipShowcase(
                       key: const ValueKey('briefing-ship'),
                       ship: ship,
-                      livery: CosmeticsService.getEquippedId(CosmeticsService.catShip),
-                      plume: CosmeticsService.getEquippedId(CosmeticsService.catPlume),
+                      livery: CosmeticsService.getEquippedId(
+                        CosmeticsService.catShip,
+                      ),
+                      plume: CosmeticsService.getEquippedId(
+                        CosmeticsService.catPlume,
+                      ),
                       accent: accent,
                       interactive: false,
                     ),
@@ -425,11 +454,13 @@ class _ShipPicker {
 
   /// Worth a chip: there's a choice to make, or ships still to get.
   bool get shows =>
-      !_parOnly && (FleetService.owned.any((s) => s.id != par.id) || _moreToGet);
+      !_parOnly &&
+      (FleetService.owned.any((s) => s.id != par.id) || _moreToGet);
 
   static const _more = 'more';
 
   Future<void> _open(BuildContext chip) async {
+    final t = chip.l10n;
     final box = chip.findRenderObject()! as RenderBox;
     final overlay = Overlay.of(chip).context.findRenderObject()! as RenderBox;
     final rect = Rect.fromPoints(
@@ -443,7 +474,10 @@ class _ShipPicker {
       position: RelativeRect.fromRect(rect, Offset.zero & overlay.size),
       items: [
         for (final s in FleetService.fleet)
-          if ((FleetService.owns(s.id) || s.id == par.id, FleetService.fitOn(index, s))
+          if ((
+                FleetService.owns(s.id) || s.id == par.id,
+                FleetService.fitOn(index, s),
+              )
               case (final owned, final fit))
             PopupMenuItem<String>(
               key: ValueKey('pick-${s.id}'),
@@ -463,17 +497,23 @@ class _ShipPicker {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    s.id == par.id ? '${s.name} · par' : s.name,
+                    s.id == par.id ? t.briefingShipPar(s.name) : s.name,
                     style: style.copyWith(
                       color: owned && fit.flies ? Colors.white : Colors.white38,
                     ),
                   ),
                   const SizedBox(width: 10),
                   Flexible(
-                    child: Text(
-                      !owned ? 'not in your hangar' : fit.flies ? shipTrait(s) : fit.reason,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: Colors.white38, fontSize: 11),
+                    child: MarqueeText(
+                      !owned
+                          ? t.briefingShipNotOwned
+                          : fit.flies
+                          ? localizedShipTrait(s, t)
+                          : localizedFitReason(fit, t),
+                      style: const TextStyle(
+                        color: Colors.white38,
+                        fontSize: 11,
+                      ),
                     ),
                   ),
                 ],
@@ -485,7 +525,7 @@ class _ShipPicker {
             value: _more,
             height: 36,
             child: Text(
-              'Get more ships…',
+              t.briefingGetMoreShips,
               style: style.copyWith(color: SpaceColors.gold),
             ),
           ),
@@ -499,19 +539,27 @@ class _ShipPicker {
     }
   }
 
-  List<Widget> chips(BuildContext context) => [
-        Builder(
-          builder: (chip) => HoloChip(
-            key: const ValueKey('ship-picker'),
-            icon: Icons.rocket_rounded,
-            label: '${flown.id == par.id ? '${flown.name} · par' : flown.name}'
-                '${isNewShip(flown) ? ' · new' : ''}  ▾',
-            color: isNewShip(flown) ? SpaceColors.coral : accent,
-            highlight: isNewShip(flown) || flown.id != par.id,
-            onTap: () => _open(chip),
-          ),
-        ),
-      ];
+  String _chipLabel(AppLocalizations s) {
+    final name = flown.id == par.id
+        ? s.briefingShipPar(flown.name)
+        : flown.name;
+    return isNewShip(flown)
+        ? s.briefingShipChipNew(name)
+        : s.briefingShipChip(name);
+  }
+
+  List<Widget> chips(BuildContext context, AppLocalizations s) => [
+    Builder(
+      builder: (chip) => HoloChip(
+        key: const ValueKey('ship-picker'),
+        icon: Icons.rocket_rounded,
+        label: _chipLabel(s),
+        color: isNewShip(flown) ? SpaceColors.coral : accent,
+        highlight: isNewShip(flown) || flown.id != par.id,
+        onTap: () => _open(chip),
+      ),
+    ),
+  ];
 }
 
 /// Briefing: the tow gear and kit this flight takes, and a nudge (with a
@@ -523,6 +571,7 @@ class _LoadoutLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.l10n;
     final rope = CosmeticsService.byId(
       CosmeticsService.getEquippedId(CosmeticsService.catRope),
     );
@@ -533,8 +582,8 @@ class _LoadoutLine extends StatelessWidget {
     final nudge = unused.isEmpty
         ? null
         : unused.length == 1
-        ? 'You own ${unused.first.name}: not fitted'
-        : 'You own ${unused.length} gear items you haven\'t fitted';
+        ? s.briefingOwnGearOne(unused.first.name)
+        : s.briefingOwnGearMany(unused.length);
     return Row(
       children: [
         Icon(Icons.link_rounded, size: 15, color: accent),
@@ -545,20 +594,26 @@ class _LoadoutLine extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               MarqueeText(
-                'Loadout: ${rope?.name ?? 'Steel Winch Cable'} · ${kit?.name ?? 'Standard Fit'}',
+                s.briefingLoadout(
+                  rope?.name ?? 'Steel Winch Cable',
+                  kit?.name ?? 'Standard Fit',
+                ),
                 style: const TextStyle(color: Colors.white70, fontSize: 12),
               ),
               if (nudge != null)
                 MarqueeText(
                   nudge,
-                  style: const TextStyle(color: SpaceColors.gold, fontSize: 11.5),
+                  style: const TextStyle(
+                    color: SpaceColors.gold,
+                    fontSize: 11.5,
+                  ),
                 ),
             ],
           ),
         ),
         const SizedBox(width: 8),
         HoloButton(
-          label: nudge != null ? 'Fit gear' : 'Garage',
+          label: nudge != null ? s.briefingFitGear : s.briefingGarage,
           icon: Icons.build_circle_outlined,
           accent: nudge != null ? SpaceColors.gold : accent,
           height: 32,

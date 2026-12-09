@@ -12,6 +12,7 @@ import 'package:narrow_haul/game/ship/ship_spec.dart';
 import 'package:narrow_haul/ui/career_widgets.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/game/overlay_ids.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 part 'level_select/world_tabs.dart';
 part 'level_select/map_node.dart';
@@ -26,7 +27,7 @@ class LevelSelectOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     final total = LevelRegistry.careerLevels;
     return SpaceScreen(
-      title: 'Missions',
+      title: context.l10n.mapTitle,
       onBack: () => game.closeScreen(OverlayIds.levelSelect),
       trailing: [
         HoloChip(
@@ -224,7 +225,8 @@ class _WorldMapState extends State<_WorldMap> {
                     ),
                   ),
                 for (int i = 0; i < flatDefs.length; i++)
-                  if (LevelRegistry.isLevelUnlocked(i) || LevelRegistry.offersFullGame(i))
+                  if (LevelRegistry.isLevelUnlocked(i) ||
+                      LevelRegistry.offersFullGame(i))
                     Positioned(
                       left: nodePositions[i].dx - 70,
                       top: nodePositions[i].dy + 47,

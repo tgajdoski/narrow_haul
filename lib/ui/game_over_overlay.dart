@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
 import 'package:narrow_haul/game/services/monetization_service.dart';
@@ -16,6 +16,7 @@ class GameOverOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final g = game;
+    final s = context.l10n;
     return ValueListenableBuilder<bool>(
       valueListenable: MonetizationService.instance.rewardedReady,
       builder: (context, adReady, _) {
@@ -36,14 +37,17 @@ class GameOverOverlay extends StatelessWidget {
               shadows: [Shadow(color: SpaceColors.coral, blurRadius: 16)],
             ),
             const SizedBox(height: 6),
-            Text(
-              'HULL BREACH',
-              style: hudLabel(24, color: SpaceColors.coral, spacing: 4)
-                  .copyWith(
-                    shadows: const [
-                      Shadow(color: Color(0x88E07A5F), blurRadius: 14),
-                    ],
-                  ),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                s.crashHullBreach,
+                style: hudLabel(24, color: SpaceColors.coral, spacing: 4)
+                    .copyWith(
+                      shadows: const [
+                        Shadow(color: Color(0x88E07A5F), blurRadius: 14),
+                      ],
+                    ),
+              ),
             ),
             const SizedBox(height: 4),
             Text(
@@ -63,8 +67,8 @@ class GameOverOverlay extends StatelessWidget {
           children: [
             if (g.canContinue) ...[
               RewardedButton(
-                label: 'Continue',
-                note: 'Ad · from before the crash · max 2★',
+                label: s.crashContinue,
+                note: s.crashContinueNote,
                 icon: Icons.play_circle_outline_rounded,
                 placement: AdPlacement.continueAfterCrash,
                 onReward: g.continueAfterCrash,
@@ -74,7 +78,7 @@ class GameOverOverlay extends StatelessWidget {
             if (g.canOfferAmmo) ...[
               RewardedButton(
                 label: 'Demolition Charge',
-                note: 'Ad · blast a way through · max 2★',
+                note: s.crashChargeNote,
                 icon: Icons.local_fire_department_rounded,
                 placement: AdPlacement.ammo,
                 onReward: g.grantRewardedCharge,
@@ -93,7 +97,7 @@ class GameOverOverlay extends StatelessWidget {
             children: [
               Expanded(
                 child: HoloButton(
-                  label: 'Hangar',
+                  label: s.commonHangar,
                   icon: Icons.home_rounded,
                   sound: UiSound.back,
                   onPressed: g.backToMenu,
@@ -104,7 +108,7 @@ class GameOverOverlay extends StatelessWidget {
                 // Training: rewind for free, as often as needed.
                 Expanded(
                   child: HoloButton(
-                    label: 'Restart',
+                    label: s.crashRestart,
                     icon: Icons.replay_rounded,
                     sound: UiSound.launch,
                     onPressed: g.restartLevel,
@@ -115,8 +119,8 @@ class GameOverOverlay extends StatelessWidget {
                   flex: 2,
                   child: HoloButton.primary(
                     key: const ValueKey('free-continue'),
-                    label: 'Try again',
-                    subtitle: 'from just before the crash',
+                    label: s.crashTryAgain,
+                    subtitle: s.crashTryAgainNote,
                     icon: Icons.fast_rewind_rounded,
                     accent: SpaceColors.coral,
                     sound: UiSound.launch,
@@ -128,7 +132,7 @@ class GameOverOverlay extends StatelessWidget {
                 // An Expedition flies on from its last staging pad.
                 Expanded(
                   child: HoloButton(
-                    label: 'Restart',
+                    label: s.crashRestart,
                     icon: Icons.replay_rounded,
                     sound: UiSound.launch,
                     onPressed: g.restartLevel,
@@ -139,8 +143,8 @@ class GameOverOverlay extends StatelessWidget {
                   flex: 2,
                   child: HoloButton.primary(
                     key: const ValueKey('resume-pad'),
-                    label: 'Resume · pad ${g.checkpointPad}',
-                    subtitle: 'max 2★',
+                    label: s.crashResumePad(g.checkpointPad),
+                    subtitle: s.crashMaxTwoStars,
                     icon: Icons.flag_rounded,
                     accent: SpaceColors.coral,
                     sound: UiSound.launch,
@@ -152,7 +156,7 @@ class GameOverOverlay extends StatelessWidget {
                 Expanded(
                   flex: 2,
                   child: HoloButton.primary(
-                    label: 'Retry',
+                    label: s.crashRetry,
                     icon: Icons.replay_rounded,
                     accent: SpaceColors.coral,
                     sound: UiSound.launch,
@@ -191,7 +195,10 @@ class _CrashAdvice extends StatelessWidget {
       decoration: BoxDecoration(
         color: SpaceColors.gold.withValues(alpha: 0.08),
         border: Border(
-          left: BorderSide(color: SpaceColors.gold.withValues(alpha: 0.8), width: 3),
+          left: BorderSide(
+            color: SpaceColors.gold.withValues(alpha: 0.8),
+            width: 3,
+          ),
         ),
       ),
       child: Row(
@@ -200,14 +207,22 @@ class _CrashAdvice extends StatelessWidget {
         children: [
           const Padding(
             padding: EdgeInsets.only(top: 1),
-            child: Icon(Icons.lightbulb_outline_rounded, size: 15, color: SpaceColors.gold),
+            child: Icon(
+              Icons.lightbulb_outline_rounded,
+              size: 15,
+              color: SpaceColors.gold,
+            ),
           ),
           const SizedBox(width: 7),
           Flexible(
             child: Text(
               text,
               textAlign: center ? TextAlign.center : TextAlign.start,
-              style: const TextStyle(color: Colors.white70, fontSize: 12.5, height: 1.3),
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 12.5,
+                height: 1.3,
+              ),
             ),
           ),
         ],

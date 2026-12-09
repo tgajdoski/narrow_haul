@@ -3,9 +3,11 @@ import 'dart:math' as math;
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/components/hud_holo.dart';
+import 'package:narrow_haul/game/components/hud_strings.dart';
 import 'package:narrow_haul/game/components/hud_text.dart';
 import 'package:narrow_haul/game/guidance/flight_drills.dart';
 import 'package:narrow_haul/game/guidance/flight_guidance.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 /// The nose-down warning on the ship: unit vectors (world = screen axes)
 /// along the nose and along local up.
@@ -96,6 +98,7 @@ class WorldMarkerHud extends PositionComponent {
     final proj = project;
     if (proj == null || size.x <= 0) return;
     final safe = _safe;
+    final strings = hudStrings;
 
     // Turrets: lock-on brackets that close in as they appear.
     if (_turretIn > 0 && turrets.isNotEmpty) {
@@ -110,7 +113,7 @@ class WorldMarkerHud extends PositionComponent {
           _brackets(canvas, p, half, HudColors.fire.withValues(alpha: 0.9 * _turretIn));
           final tp = _tag(
             'turret',
-            'TURRET',
+            strings.markerTurret,
             HudColors.fire.withValues(alpha: quantizeAlpha(_turretIn)),
           );
           tp.paint(canvas, p + Offset(-tp.width / 2, -half - tp.height - 3));
@@ -123,7 +126,7 @@ class WorldMarkerHud extends PositionComponent {
         }
       }
       if (nearestOff != null) {
-        _chevron(canvas, nearestOff, HudColors.fire.withValues(alpha: _turretIn), 'TURRET');
+        _chevron(canvas, nearestOff, HudColors.fire.withValues(alpha: _turretIn), strings.markerTurret);
       }
     }
 
@@ -134,10 +137,10 @@ class WorldMarkerHud extends PositionComponent {
       if (safe.contains(p)) {
         final r = 0.9 * zoom * (1 + 0.08 * math.sin(_t * 4));
         _dashedRing(canvas, p, r, HudColors.green.withValues(alpha: 0.85));
-        final tp = _tag('fuel', '+FUEL', HudColors.green);
+        final tp = _tag('fuel', strings.markerFuel, HudColors.green);
         tp.paint(canvas, p + Offset(-tp.width / 2, r + 4));
       } else {
-        _chevron(canvas, p, HudColors.green, 'FUEL');
+        _chevron(canvas, p, HudColors.green, strings.hudFuel);
       }
     }
 
@@ -156,7 +159,7 @@ class WorldMarkerHud extends PositionComponent {
     final cue = noseUp;
     final at = shipAt;
     if (cue != null && at != null && _noseUpIn > 0) {
-      _noseUpArrow(canvas, proj(at), cue);
+      _noseUpArrow(canvas, proj(at), cue, strings);
     }
 
     // Pod.
@@ -165,14 +168,14 @@ class WorldMarkerHud extends PositionComponent {
     if (podAt != null && tag != null) {
       final p = proj(podAt);
       final color = tag == PodTag.hook ? HudColors.cyanBright : HudColors.amber;
-      final label = tag == PodTag.hook ? 'HOOK' : 'LOWER ▼';
+      final label = tag == PodTag.hook ? strings.markerHook : strings.markerLower;
       if (safe.contains(p)) {
         final half = podRadius * zoom + 10 + 3 * math.sin(_t * 4);
         _brackets(canvas, p, half, color);
-        final tp = _tag('pod_$label', label, color);
+        final tp = _tag('pod_${tag.name}', label, color);
         tp.paint(canvas, p + Offset(-tp.width / 2, -half - tp.height - 3));
       } else {
-        _chevron(canvas, p, color, 'POD');
+        _chevron(canvas, p, color, strings.markerPod);
       }
     }
 
@@ -182,9 +185,9 @@ class WorldMarkerHud extends PositionComponent {
     if (padAt != null && padTag != null) {
       final p = proj(padAt);
       if (safe.inflate(40).contains(p)) {
-        _padBeacon(canvas, p, padTag);
+        _padBeacon(canvas, p, padTag, strings);
       } else {
-        _chevron(canvas, p, HudColors.green, 'PAD');
+        _chevron(canvas, p, HudColors.green, strings.markerPad);
       }
     }
   }
@@ -228,11 +231,11 @@ class WorldMarkerHud extends PositionComponent {
         );
       }
     }
-    final tp = _tag('drill_${d.label}', '${d.number}/${d.count}  ${d.label}', color);
+    final tp = _tag('drill_${d.kind.name}', '${d.number}/${d.count}  ${d.label}', color);
     tp.paint(canvas, c + Offset(-tp.width / 2, -r - tp.height - 8));
   }
 
-  void _noseUpArrow(Canvas canvas, Offset c, NoseUpCue cue) {
+  void _noseUpArrow(Canvas canvas, Offset c, NoseUpCue cue, AppLocalizations strings) {
     final a = Curves.easeOutCubic.transform(_noseUpIn);
     final pulse = 0.5 + 0.5 * math.sin(_t * 10);
     final color = Color.lerp(HudColors.amber, HudColors.fire, pulse)!.withValues(alpha: a);
@@ -270,7 +273,7 @@ class WorldMarkerHud extends PositionComponent {
       HudColors.fire,
       (pulse * 4).round() / 4,
     )!.withValues(alpha: quantizeAlpha(a));
-    final tp = _tag('nose_up', 'NOSE UP', labelColor, size: 10);
+    final tp = _tag('nose_up', strings.markerNoseUp, labelColor, size: 10);
     final labelAt = c + out * (r + 16);
     tp.paint(canvas, labelAt - Offset(tp.width / 2, tp.height / 2));
   }
@@ -341,9 +344,9 @@ class WorldMarkerHud extends PositionComponent {
     tp.paint(canvas, inward - Offset(tp.width / 2, tp.height / 2));
   }
 
-  void _padBeacon(Canvas canvas, Offset deck, PadTag tag) {
+  void _padBeacon(Canvas canvas, Offset deck, PadTag tag, AppLocalizations strings) {
     final both = tag.shipIn && tag.podIn;
-    final title = _tag('pad_title', 'LAND BOTH', HudColors.green);
+    final title = _tag('pad_title', strings.markerLandBoth, HudColors.green);
     const slot = 9.0;
     final w = math.max(title.width + 20, slot * 4 + 34);
     final h = title.height + slot * 2 + 16;

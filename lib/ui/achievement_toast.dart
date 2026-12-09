@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/services/achievement_service.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 
 /// Slides a banner in from the top when an achievement is announced
@@ -79,9 +80,9 @@ class _AchievementToastHostState extends State<AchievementToastHost> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Text(
-                                  'ACHIEVEMENT UNLOCKED',
-                                  style: TextStyle(
+                                Text(
+                                  context.l10n.miscAchievementUnlocked,
+                                  style: const TextStyle(
                                     color: Color(0xFFFFD166),
                                     fontSize: 9,
                                     letterSpacing: 2,
@@ -89,7 +90,10 @@ class _AchievementToastHostState extends State<AchievementToastHost> {
                                   ),
                                 ),
                                 Text(
-                                  '${a.title}  ·  +100 XP',
+                                  context.l10n.miscAchievementToastLine(
+                                    a.title,
+                                    100,
+                                  ),
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 13,

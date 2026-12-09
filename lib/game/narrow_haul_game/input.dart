@@ -76,10 +76,10 @@ extension GameInput on NarrowHaulGame {
     if (_tiltFlatFor > 1) {
       _tiltFlatFor = double.negativeInfinity; // once per flight
       _comms?.say(
-        const CommsLine(
+        CommsLine(
           id: 'tilt_flat',
           callsign: 'TOWER',
-          text: 'Hold the phone up like a wheel to steer by tilt.',
+          text: strings.commsTiltFlat,
         ),
         expiresIn: NarrowHaulGame._commsHelpExpiry,
       );

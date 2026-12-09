@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:narrow_haul/game/level/level_registry.dart';
 import 'package:narrow_haul/game/services/achievement_service.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 /// Epaulette / wings badge drawn for each rank (see `rank_insignia.dart`).
 enum InsigniaKind {
@@ -44,16 +45,84 @@ class PilotRank {
 
 /// The 10-rank ladder. XP past [kRanks.last] earns prestige stars.
 const List<PilotRank> kRanks = [
-  PilotRank(index: 0, title: 'Student Pilot', minXp: 0, insignia: InsigniaKind.wingsOutline, perk: 'Welcome aboard'),
-  PilotRank(index: 1, title: 'Private Pilot', minXp: 400, insignia: InsigniaKind.wingsSilver, perk: 'Silver wings'),
-  PilotRank(index: 2, title: 'Commercial Pilot', minXp: 1200, insignia: InsigniaKind.wingsGold, perk: '+5% currency · Daily contracts', currencyBonus: 0.05),
-  PilotRank(index: 3, title: 'Second Officer', minXp: 2500, insignia: InsigniaKind.stripes1, perk: 'Long Line tow gear', currencyBonus: 0.05),
-  PilotRank(index: 4, title: 'First Officer', minXp: 4000, insignia: InsigniaKind.stripes2, perk: '+10% currency · Carbon livery', currencyBonus: 0.10),
-  PilotRank(index: 5, title: 'Senior First Officer', minXp: 6000, insignia: InsigniaKind.stripes3, perk: 'Afterburner plume', currencyBonus: 0.10),
-  PilotRank(index: 6, title: 'Captain', minXp: 8500, insignia: InsigniaKind.stripes4, perk: "+15% currency · Captain's Gold Trim livery", currencyBonus: 0.15),
-  PilotRank(index: 7, title: 'Senior Captain', minXp: 11500, insignia: InsigniaKind.stripes4Star, perk: 'Command star', currencyBonus: 0.15),
-  PilotRank(index: 8, title: 'Training Captain', minXp: 15000, insignia: InsigniaKind.stripes4Laurel, perk: 'Instructor laurels', currencyBonus: 0.15),
-  PilotRank(index: 9, title: 'Chief Pilot', minXp: 20000, insignia: InsigniaKind.stripes4LaurelStar, perk: '+20% currency · Aurora plume', currencyBonus: 0.20),
+  PilotRank(
+    index: 0,
+    title: 'Student Pilot',
+    minXp: 0,
+    insignia: InsigniaKind.wingsOutline,
+    perk: 'Welcome aboard',
+  ),
+  PilotRank(
+    index: 1,
+    title: 'Private Pilot',
+    minXp: 400,
+    insignia: InsigniaKind.wingsSilver,
+    perk: 'Silver wings',
+  ),
+  PilotRank(
+    index: 2,
+    title: 'Commercial Pilot',
+    minXp: 1200,
+    insignia: InsigniaKind.wingsGold,
+    perk: '+5% currency · Daily contracts',
+    currencyBonus: 0.05,
+  ),
+  PilotRank(
+    index: 3,
+    title: 'Second Officer',
+    minXp: 2500,
+    insignia: InsigniaKind.stripes1,
+    perk: 'Long Line tow gear',
+    currencyBonus: 0.05,
+  ),
+  PilotRank(
+    index: 4,
+    title: 'First Officer',
+    minXp: 4000,
+    insignia: InsigniaKind.stripes2,
+    perk: '+10% currency · Carbon livery',
+    currencyBonus: 0.10,
+  ),
+  PilotRank(
+    index: 5,
+    title: 'Senior First Officer',
+    minXp: 6000,
+    insignia: InsigniaKind.stripes3,
+    perk: 'Afterburner plume',
+    currencyBonus: 0.10,
+  ),
+  PilotRank(
+    index: 6,
+    title: 'Captain',
+    minXp: 8500,
+    insignia: InsigniaKind.stripes4,
+    perk: "+15% currency · Captain's Gold Trim livery",
+    currencyBonus: 0.15,
+  ),
+  PilotRank(
+    index: 7,
+    title: 'Senior Captain',
+    minXp: 11500,
+    insignia: InsigniaKind.stripes4Star,
+    perk: 'Command star',
+    currencyBonus: 0.15,
+  ),
+  PilotRank(
+    index: 8,
+    title: 'Training Captain',
+    minXp: 15000,
+    insignia: InsigniaKind.stripes4Laurel,
+    perk: 'Instructor laurels',
+    currencyBonus: 0.15,
+  ),
+  PilotRank(
+    index: 9,
+    title: 'Chief Pilot',
+    minXp: 20000,
+    insignia: InsigniaKind.stripes4LaurelStar,
+    perk: '+20% currency · Aurora plume',
+    currencyBonus: 0.20,
+  ),
 ];
 
 /// XP per prestige star once the top rank is reached.
@@ -143,29 +212,33 @@ XpBreakdown computeRunXp({
   bool dailyFirstToday = false,
   int dailyStreak = 0,
   int replayXpUsedToday = 0,
+  AppLocalizations? strings,
 }) {
+  final t = strings ?? kEnglishStrings;
   final lines = <XpLine>[];
   bool progressRun;
 
   if (challenge) {
     progressRun = dailyFirstToday;
     if (dailyFirstToday) {
-      lines.add(const XpLine('Daily challenge', kDailyXp));
+      lines.add(XpLine(t.xpDailyChallenge, kDailyXp));
       final bonus = dailyStreakBonusXp(dailyStreak);
       if (bonus > 0) {
-        lines.add(XpLine('Streak ×${math.min(dailyStreak, 7)}', bonus));
+        lines.add(XpLine(t.xpStreak(math.min(dailyStreak, 7)), bonus));
       }
     }
   } else {
     progressRun = firstClear || newStars > 0;
-    if (firstClear) lines.add(XpLine('First delivery', (60 * tier).round()));
+    if (firstClear) lines.add(XpLine(t.xpFirstDelivery, (60 * tier).round()));
     if (newStars > 0) {
-      lines.add(XpLine('New stars ×$newStars', (30 * tier * newStars).round()));
+      lines.add(XpLine(t.xpNewStars(newStars), (30 * tier * newStars).round()));
     }
-    if (!progressRun) lines.add(XpLine('Repeat delivery', (10 * tier).round()));
-    if (personalBest && !firstClear) lines.add(const XpLine('Personal best', 20));
+    if (!progressRun) {
+      lines.add(XpLine(t.xpRepeatDelivery, (10 * tier).round()));
+    }
+    if (personalBest && !firstClear) lines.add(XpLine(t.xpPersonalBest, 20));
   }
-  if (cleanFlight) lines.add(const XpLine('Clean flight', 15));
+  if (cleanFlight) lines.add(XpLine(t.xpCleanFlight, 15));
 
   if (progressRun) return XpBreakdown(lines);
 
@@ -177,7 +250,7 @@ XpBreakdown computeRunXp({
     budget -= xp;
     if (xp > 0) clipped.add(XpLine(l.label, xp));
   }
-  if (clipped.isEmpty) clipped.add(const XpLine('Daily replay XP limit reached', 0));
+  if (clipped.isEmpty) clipped.add(XpLine(t.xpReplayLimit, 0));
   return XpBreakdown(clipped);
 }
 

@@ -4,6 +4,7 @@ import 'package:narrow_haul/game/level/level_registry.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/services/rank_service.dart';
 import 'package:narrow_haul/game/ship/ship_spec.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 /// Contracts ("flying for hire") unlock with the Commercial Pilot licence.
 const int kContractsRankIndex = 2;
@@ -39,44 +40,52 @@ class Contract {
   final int param;
 
   int get xp => switch (kind) {
-        ContractKind.deliverInWorld => 100,
-        ContractKind.fuelFinish => 100,
-        ContractKind.cleanFlights => 75,
-        ContractKind.personalBest => 100,
-        ContractKind.earnStars => 150,
-        ContractKind.quickDelivery => 100,
-        ContractKind.dailyChallenge => 75,
-        ContractKind.destroyTurrets => 100,
-        ContractKind.salvageDelivery => 75,
-        ContractKind.cursedDelivery => 100,
-      };
+    ContractKind.deliverInWorld => 100,
+    ContractKind.fuelFinish => 100,
+    ContractKind.cleanFlights => 75,
+    ContractKind.personalBest => 100,
+    ContractKind.earnStars => 150,
+    ContractKind.quickDelivery => 100,
+    ContractKind.dailyChallenge => 75,
+    ContractKind.destroyTurrets => 100,
+    ContractKind.salvageDelivery => 75,
+    ContractKind.cursedDelivery => 100,
+  };
 
   /// Coins on completion: a quarter of the XP, to the nearest 5.
   int get coins => (xp / 20).round() * 5;
 
-  String get description => switch (kind) {
-        ContractKind.deliverInWorld =>
-          'Deliver $target cargos in ${LevelRegistry.worlds[param].name}',
-        ContractKind.fuelFinish =>
-          target == 1 ? 'Land with ≥ $param% fuel' : 'Land $target times with ≥ $param% fuel',
-        ContractKind.cleanFlights => '$target deliveries without crashing',
-        ContractKind.personalBest => 'Beat a personal best time',
-        ContractKind.earnStars => 'Earn $target new stars',
-        ContractKind.quickDelivery => 'Deliver in under ${param}s',
-        ContractKind.dailyChallenge => "Complete today's daily challenge",
-        ContractKind.destroyTurrets => 'Destroy $target turrets and deliver',
-        ContractKind.salvageDelivery => target == 1
-            ? 'Open a mystery cache and deliver'
-            : 'Open a mystery cache and deliver, $target times',
-        ContractKind.cursedDelivery => 'Deliver after a salvage curse',
-      };
+  /// The task in English (see [describe]).
+  String get description => describe();
+
+  /// The task as the player reads it, in [strings] (English if null).
+  String describe({AppLocalizations? strings}) {
+    final s = strings ?? kEnglishStrings;
+    return switch (kind) {
+      ContractKind.deliverInWorld => s.contractDeliverInWorld(
+        target,
+        LevelRegistry.worlds[param].name,
+      ),
+      ContractKind.fuelFinish => s.contractFuelFinish(target, param),
+      ContractKind.cleanFlights => s.contractCleanFlights(target),
+      ContractKind.personalBest => s.contractPersonalBest,
+      ContractKind.earnStars => s.contractEarnStars(target),
+      ContractKind.quickDelivery => s.contractQuickDelivery(param),
+      ContractKind.dailyChallenge => s.contractDailyChallenge,
+      ContractKind.destroyTurrets => s.contractDestroyTurrets(target),
+      ContractKind.salvageDelivery => s.contractSalvageDelivery(target),
+      ContractKind.cursedDelivery => s.contractCursedDelivery,
+    };
+  }
 
   String encode() => '${kind.name}|$target|$param';
 
   static Contract? decode(String raw) {
     final parts = raw.split('|');
     if (parts.length != 3) return null;
-    final kind = ContractKind.values.where((k) => k.name == parts[0]).firstOrNull;
+    final kind = ContractKind.values
+        .where((k) => k.name == parts[0])
+        .firstOrNull;
     final target = int.tryParse(parts[1]);
     final param = int.tryParse(parts[2]);
     if (kind == null || target == null || param == null) return null;
@@ -119,17 +128,17 @@ class DeliveryEvent {
 
 /// Progress a single delivery adds to [c] (pure).
 int contractProgress(Contract c, DeliveryEvent e) => switch (c.kind) {
-      ContractKind.deliverInWorld => e.worldIndex == c.param ? 1 : 0,
-      ContractKind.fuelFinish => e.fuelFraction * 100 >= c.param ? 1 : 0,
-      ContractKind.cleanFlights => e.clean ? 1 : 0,
-      ContractKind.personalBest => e.personalBest ? 1 : 0,
-      ContractKind.earnStars => e.newStars,
-      ContractKind.quickDelivery => e.seconds < c.param ? 1 : 0,
-      ContractKind.dailyChallenge => e.challenge ? 1 : 0,
-      ContractKind.destroyTurrets => e.turretsDestroyed,
-      ContractKind.salvageDelivery => e.salvageOpened > 0 ? 1 : 0,
-      ContractKind.cursedDelivery => e.cursed ? 1 : 0,
-    };
+  ContractKind.deliverInWorld => e.worldIndex == c.param ? 1 : 0,
+  ContractKind.fuelFinish => e.fuelFraction * 100 >= c.param ? 1 : 0,
+  ContractKind.cleanFlights => e.clean ? 1 : 0,
+  ContractKind.personalBest => e.personalBest ? 1 : 0,
+  ContractKind.earnStars => e.newStars,
+  ContractKind.quickDelivery => e.seconds < c.param ? 1 : 0,
+  ContractKind.dailyChallenge => e.challenge ? 1 : 0,
+  ContractKind.destroyTurrets => e.turretsDestroyed,
+  ContractKind.salvageDelivery => e.salvageOpened > 0 ? 1 : 0,
+  ContractKind.cursedDelivery => e.cursed ? 1 : 0,
+};
 
 /// Deterministic pick of 3 contracts for [date] (pure). Only offers what the
 /// player can actually do: unlocked worlds, stars still left to earn, and a
@@ -149,13 +158,22 @@ List<Contract> generateContracts(
         target: 2 + rng.nextInt(2),
         param: unlockedWorlds[rng.nextInt(unlockedWorlds.length)],
       ),
-    Contract(ContractKind.fuelFinish, target: 1, param: [60, 70, 80][rng.nextInt(3)]),
+    Contract(
+      ContractKind.fuelFinish,
+      target: 1,
+      param: [60, 70, 80][rng.nextInt(3)],
+    ),
     Contract(ContractKind.cleanFlights, target: 2 + rng.nextInt(2)),
     const Contract(ContractKind.personalBest, target: 1),
     if (starsRemaining >= 2) const Contract(ContractKind.earnStars, target: 2),
-    Contract(ContractKind.quickDelivery, target: 1, param: [40, 45, 50][rng.nextInt(3)]),
+    Contract(
+      ContractKind.quickDelivery,
+      target: 1,
+      param: [40, 45, 50][rng.nextInt(3)],
+    ),
     if (!dailyDone) const Contract(ContractKind.dailyChallenge, target: 1),
-    if (armedUnlocked) Contract(ContractKind.destroyTurrets, target: 4 + rng.nextInt(3)),
+    if (armedUnlocked)
+      Contract(ContractKind.destroyTurrets, target: 4 + rng.nextInt(3)),
     // Mystery caches turn up in the cave worlds (index 0 is the tutorial).
     if (unlockedWorlds.any((w) => w > 0)) ...[
       Contract(ContractKind.salvageDelivery, target: 1 + rng.nextInt(2)),
@@ -191,29 +209,35 @@ abstract final class ContractsService {
       raw = generateContracts(
         DateTime.now(),
         unlockedWorlds: unlocked,
-        starsRemaining: LevelRegistry.careerLevels * 3 - LevelRegistry.totalStars(),
+        starsRemaining:
+            LevelRegistry.careerLevels * 3 - LevelRegistry.totalStars(),
         dailyDone: progress.isDailyChallengeComplete(),
-        armedUnlocked: LevelRegistry.worlds.any((w) =>
-            shipById(w.defaultShipId).armed && LevelRegistry.isWorldUnlocked(w)),
+        armedUnlocked: LevelRegistry.worlds.any(
+          (w) =>
+              shipById(w.defaultShipId).armed &&
+              LevelRegistry.isWorldUnlocked(w),
+        ),
       ).map((c) => c.encode()).toList();
       progress.setTodayContracts(raw);
     }
     final result = <ContractStatus>[];
     for (int i = 0; i < raw.length; i++) {
       final c = Contract.decode(raw[i]);
-      if (c != null) result.add(ContractStatus(c, progress.getContractProgress(i)));
+      if (c != null) {
+        result.add(ContractStatus(c, progress.getContractProgress(i)));
+      }
     }
     return result;
   }
 
-  /// Applies a delivery to today's contracts. Returns XP lines for contracts
-  /// it completed (plus the bonus), and whether it finished the day's set.
   /// Applies a delivery to today's contracts: the XP lines of the ones it
   /// finished (plus the all-done bonus), whether that finished them all,
-  /// and the coins they pay.
+  /// and the coins they pay. The lines are in [strings] (English if null).
   static Future<(List<XpLine>, bool allDone, int coins)> recordDelivery(
-    DeliveryEvent event,
-  ) async {
+    DeliveryEvent event, {
+    AppLocalizations? strings,
+  }) async {
+    final text = strings ?? kEnglishStrings;
     final statuses = today();
     if (statuses.isEmpty) return (const <XpLine>[], false, 0);
     final progress = ProgressService.instance;
@@ -227,13 +251,18 @@ abstract final class ContractsService {
       final next = min(s.progress + add, s.contract.target);
       await progress.setContractProgress(i, next);
       if (next >= s.contract.target) {
-        lines.add(XpLine('Contract: ${s.contract.description}', s.contract.xp));
+        lines.add(
+          XpLine(
+            text.contractXpLine(s.contract.describe(strings: text)),
+            s.contract.xp,
+          ),
+        );
         coins += s.contract.coins;
       }
     }
     final allDone = lines.isNotEmpty && today().every((s) => s.done);
     if (allDone) {
-      lines.add(const XpLine('All contracts done', kAllContractsBonusXp));
+      lines.add(XpLine(text.contractAllDoneXp, kAllContractsBonusXp));
       coins += kAllContractsBonusCoins;
     }
     return (lines, allDone, coins);

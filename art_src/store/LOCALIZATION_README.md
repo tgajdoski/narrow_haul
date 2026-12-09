@@ -3,9 +3,13 @@
 Texts: `listing_de.md`, `listing_fr.md`, `listing_es.md`, `listing_pt-BR.md`,
 `listing_ja.md`, `listing_ko.md` (English source: `listing_en.md`). Every
 length is checked with `python3`, and the count sits after each limit.
-**The game itself stays English only.** Each description ends with a line that
-says so, in that language. Keep it: it heads off 1★ "not in my language"
-reviews.
+**The game is no longer English only for de, fr, es and pt-BR:** its menus,
+HUD, controls and in-flight guidance are translated (`lib/l10n/app_*.arb`,
+see CLAUDE.md → Localization). The story, world, ship, rank, cosmetic and
+achievement names are still English. The de/fr/es/pt-BR descriptions end with
+a line that says exactly that, in that language. `ja` and `ko` stay English
+only and keep their "the game is in English" line. Keep these lines: they
+head off 1★ "not in my language" reviews.
 
 Featuring and events texts: `featuring_nomination.md`, `in_app_events.md`.
 
@@ -37,8 +41,9 @@ Promotional text can change at any time.
    - Description
    - Keywords (paste the line exactly, no spaces after commas)
    - Support URL and Marketing URL (same URLs as English)
-   - Screenshots and previews: leave them empty. Each locale falls back to the
-     English (primary) media, which is right for an English-only game.
+   - Screenshots and previews: leave them empty for now. Each locale falls
+     back to the English (primary) media. Localised screenshots (the
+     capture test with the device language set) are a later option.
 4. **What's New:** the release notes need a text in each locale too. Use the
    English text if you have no translation; Apple accepts that.
 5. Submit 1.0.1 as usual. All the localisations go into review with it.
@@ -99,6 +104,11 @@ Play has no keyword field. It indexes the title, short description and full
 description, so those carry the search terms.
 
 ## Before pasting
+
+- [ ] The de/fr/es/pt-BR closing line ("menus and controls in <language>,
+  story in English") is only true from the first build with the l10n pass.
+  Paste it with that release, not before (the live 1.0.1 build is English
+  only).
 
 - [ ] Decide the tilt wording (see the note in the handoff): every
   translation says "steer with the on-screen stick **or** tilt your phone like
