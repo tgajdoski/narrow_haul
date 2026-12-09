@@ -19,13 +19,13 @@ O portal apagou e sete colônias precisam de suprimentos. Acelere, reboque e pou
 ### Keywords [100, comma-separated, no spaces] (98)
 thrust,lander,gravidade,física,nave,espacial,retrô,arcade,piloto,combustível,resgate,foguete,pouso
 
-### Description [4000] (3697)
+### Description [4000] (3696)
 Alguém precisa levar.
 
 O portal de salto apagou e sete colônias ficaram isoladas, no fundo do subsolo, onde nenhum cargueiro consegue chegar. Você é o piloto mais novo da Operação Lifeline. Pilote um rebocador minúsculo por cavernas apertadas, engate uma cápsula pesada num cabo e leve os dois para casa. Cada cápsula balança, cada batida forte é a última e cada gota de combustível conta.
 
 EMPUXO, RUMO, REBOQUE
-Física de verdade, controles simples. Pilote com o stick na tela ou incline o celular como um volante e o bico da nave acompanha (escolha em Settings). Dose o empuxo e lute contra a gravidade enquanto a cápsula balança atrás de você. Seu escudo defletor aguenta um raspão leve e brilha quando a rocha chega perto, mas uma batida forte encerra o voo. Pouse a nave e a cápsula na plataforma para entregar.
+Física de verdade, controles simples. Pilote com o stick na tela ou incline o celular como um volante e o bico da nave acompanha (escolha em Ajustes). Dose o empuxo e lute contra a gravidade enquanto a cápsula balança atrás de você. Seu escudo defletor aguenta um raspão leve e brilha quando a rocha chega perto, mas uma batida forte encerra o voo. Pouse a nave e a cápsula na plataforma para entregar.
 
 60 MISSÕES FEITAS À MÃO EM 7 MUNDOS
 • Training Grounds: aprenda a voar e rebocar
@@ -69,6 +69,6 @@ Menus e controles em português; a história, em inglês.
 ### Short description [80] (76)
 Reboque uma cápsula que balança por cavernas apertadas. 68 missões, 6 naves.
 
-### Full description [4000] (3697)
+### Full description [4000] (3696)
 Paste the App Store description above unchanged. Play takes the same plain
 text and bullets (same length, under 4000).

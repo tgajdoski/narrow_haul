@@ -19,13 +19,13 @@ Das Sprungtor ist dunkel, sieben Siedlungen brauchen Nachschub. Schlepp eine sch
 ### Keywords [100, comma-separated, no spaces] (100)
 thrust,lander,schwerkraft,physik,raumschiff,retro,arcade,pilot,treibstoff,höhle,gravitation,weltraum
 
-### Description [4000] (3995)
+### Description [4000] (3993)
 Irgendwer muss es ja hinfliegen.
 
 Das Sprungtor ist erloschen, und sieben Siedlungen sind abgeschnitten, tief unter der Oberfläche, wo kein Frachter hinkommt. Du bist der neueste Pilot der Operation Lifeline. Steuere einen winzigen Frachtschlepper durch enge Höhlen, häng eine schwere Kapsel an die Leine und bring beides heil nach Hause. Jede Kapsel schwingt, jeder harte Stoß ist dein letzter, und jeder Tropfen Treibstoff zählt.
 
 SCHUB, STEUERN, SCHLEPPEN
-Echte Physik, einfache Steuerung. Lenke mit dem Stick auf dem Bildschirm oder neige dein Handy wie ein Lenkrad, die Nase des Schiffs folgt (wählbar unter Settings). Dosiere den Schub und kämpfe gegen die Schwerkraft, während die Kapsel hinter dir pendelt. Dein Deflektorschild steckt ein leichtes Streifen weg und leuchtet auf, wenn Fels nahe kommt, doch ein harter Treffer beendet den Flug. Setze Schiff und Kapsel auf dem Landefeld ab, um zu liefern.
+Echte Physik, einfache Steuerung. Lenke mit dem Stick auf dem Bildschirm oder neige dein Handy wie ein Lenkrad, die Nase des Schiffs folgt (in den Einstellungen). Dosiere den Schub und kämpfe gegen die Schwerkraft, während die Kapsel hinter dir pendelt. Dein Deflektorschild steckt ein leichtes Streifen weg und leuchtet auf, wenn Fels nahe kommt, doch ein harter Treffer beendet den Flug. Setze Schiff und Kapsel auf dem Landefeld ab, um zu liefern.
 
 60 HANDGEBAUTE MISSIONEN IN 7 WELTEN
 • Training Grounds: Fliegen und Schleppen lernen
@@ -69,6 +69,6 @@ Menüs und Steuerung sind auf Deutsch, die Story auf Englisch.
 ### Short description [80] (80)
 Zieh eine schwingende Kapsel durch enge Höhlen. 68 Missionen, 6 Schiffe, Physik.
 
-### Full description [4000] (3995)
+### Full description [4000] (3993)
 Paste the App Store **Description** above unchanged. Play takes the same plain
 text and bullets (same length, under 4000).

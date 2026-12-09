@@ -29,7 +29,7 @@ Il faut bien que quelqu’un y aille.
 Le portail de saut s’est éteint et sept colonies sont coupées du monde, loin sous la surface, là où aucun cargo ne passe. Vous êtes le dernier pilote recruté par l’opération Lifeline. Pilotez un minuscule remorqueur dans des cavernes étroites, accrochez une lourde capsule au bout d’un câble et ramenez les deux à bon port. Chaque capsule balance, chaque choc violent est le dernier, et chaque goutte de carburant compte.
 
 POUSSÉE, PILOTAGE, REMORQUAGE
-Une vraie physique, des commandes simples. Pilotez avec le stick à l’écran, ou inclinez votre téléphone comme un volant et le nez du vaisseau suit (au choix dans Settings). Dosez la poussée et luttez contre la gravité pendant que la capsule se balance derrière vous. Votre bouclier encaisse un léger frottement et s’illumine quand la roche approche, mais un choc violent met fin au vol. Posez le vaisseau et la capsule sur la plateforme pour livrer.
+Une vraie physique, des commandes simples. Pilotez avec le stick à l’écran, ou inclinez votre téléphone comme un volant et le nez du vaisseau suit (au choix dans Réglages). Dosez la poussée et luttez contre la gravité pendant que la capsule se balance derrière vous. Votre bouclier encaisse un léger frottement et s’illumine quand la roche approche, mais un choc violent met fin au vol. Posez le vaisseau et la capsule sur la plateforme pour livrer.
 
 60 MISSIONS FAITES MAIN DANS 7 MONDES
 • Training Grounds : apprendre à voler et à remorquer

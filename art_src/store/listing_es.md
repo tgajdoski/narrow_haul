@@ -23,13 +23,13 @@ El portal se apagó y siete colonias necesitan suministros. Impulsa, remolca y a
 ### Keywords [100, comma-separated, no spaces] (94)
 thrust,lander,gravedad,física,nave,espacial,retro,arcade,piloto,combustible,rescate,aterrizaje
 
-### Description [4000] (3848)
+### Description [4000] (3847)
 Alguien tiene que llevarlo.
 
 El portal de salto se apagó y siete colonias quedaron aisladas, en lo profundo del subsuelo, donde ningún carguero puede llegar. Eres el piloto más nuevo de la Operación Lifeline. Vuela un diminuto remolcador por cuevas estrechas, engancha una cápsula pesada a un cable y lleva ambas a casa. Cada cápsula se balancea, cada golpe fuerte es el último y cada gota de combustible cuenta.
 
 IMPULSO, RUMBO, REMOLQUE
-Física real, controles sencillos. Dirige con el stick en pantalla o inclina el teléfono como un volante y la nariz de la nave lo sigue (se elige en Settings). Dosifica el impulso y lucha contra la gravedad mientras la cápsula se balancea detrás de ti. Tu escudo deflector aguanta un roce suave y brilla cuando la roca se acerca, pero un golpe fuerte termina el vuelo. Posa la nave y la cápsula en la plataforma para entregar.
+Física real, controles sencillos. Dirige con el stick en pantalla o inclina el teléfono como un volante y la nariz de la nave lo sigue (se elige en Ajustes). Dosifica el impulso y lucha contra la gravedad mientras la cápsula se balancea detrás de ti. Tu escudo deflector aguanta un roce suave y brilla cuando la roca se acerca, pero un golpe fuerte termina el vuelo. Posa la nave y la cápsula en la plataforma para entregar.
 
 60 MISIONES HECHAS A MANO EN 7 MUNDOS
 • Training Grounds: aprende a volar y remolcar
@@ -59,7 +59,7 @@ DOMINA CADA VUELO
 Consigue hasta 3 estrellas por misión según el combustible y el tiempo. Supera tus mejores tiempos, acepta un nuevo desafío cada día y completa los contratos diarios. ¿Atascado? Mira un vuelo de demostración o sigue la guía de ruta.
 
 HAZ CARRERA DE PILOTO
-Sube por 10 rangos reales de aviación, de Student Pilot a Chief Pilot. Desbloquea logros y equipa tu nave en el Garage: pinturas, estelas de motor, equipo de remolque con ventajas y desventajas reales (de una cadena pesada a un rayo tractor), kits de manejo y un arsenal de armas.
+Sube por 10 rangos reales de aviación, de Student Pilot a Chief Pilot. Desbloquea logros y equipa tu nave en el Garaje: pinturas, estelas de motor, equipo de remolque con ventajas y desventajas reales (de una cadena pesada a un rayo tractor), kits de manejo y un arsenal de armas.
 
 EL SONIDO DEL ESPACIO
 Una banda sonora espacial que cambia de un vuelo a otro, un tema de batalla en The Redoubt y sonidos nítidos de motor, cable y cañón.
@@ -73,6 +73,6 @@ Menús y controles en español; la historia, en inglés.
 ### Short description [80] (73)
 Remolca una cápsula oscilante por cuevas estrechas. 68 misiones, 6 naves.
 
-### Full description [4000] (3848)
+### Full description [4000] (3847)
 Paste the App Store description above unchanged. Play takes the same plain
 text and bullets (same length, under 4000).
