@@ -10,6 +10,7 @@ import 'package:narrow_haul/firebase_options.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
 import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/error_reporter.dart';
+import 'package:narrow_haul/game/services/first_start.dart';
 import 'package:narrow_haul/game/services/games_service.dart';
 import 'package:narrow_haul/game/services/monetization_service.dart';
 
@@ -48,10 +49,12 @@ void startServicesAfterCredits(NarrowHaulGame game) {
     unawaited(MonetizationService.instance.init());
     // Play Games / Game Center sign-in after the consent form and the iOS
     // tracking prompt: its sheet on screen makes iOS drop the ATT request.
+    // A fresh install waits longer, for its first delivery (or Settings),
+    // so a new pilot reaches the controls without a sign-in sheet.
     unawaited(
       MonetizationService.instance.privacyPromptsDone
           .timeout(const Duration(seconds: 60), onTimeout: () {})
-          .then((_) => GamesService.init()),
+          .then((_) => startGamesService()),
     );
   }
 
@@ -66,6 +69,14 @@ void startServicesAfterCredits(NarrowHaulGame game) {
   // Safety net: the credits never take this long.
   Timer(const Duration(seconds: 20), start);
 }
+
+/// Play Games / Game Center sign-in: now for a returning pilot, after the
+/// first delivery or Settings on a fresh career ([FirstStart]). [backend]
+/// is for tests.
+Future<void> startGamesService({GamesBackend? backend}) =>
+    FirstStart.isFreshCareer()
+    ? GamesService.initDeferred(backend: backend)
+    : GamesService.init(backend: backend);
 
 /// Firebase (Android / iOS only). Crashlytics: native crashes are captured by
 /// the SDK, Dart errors arrive through [ErrorReporter.sink]. Analytics:
@@ -100,9 +111,25 @@ Future<void> _connectFirebase() async {
     fatal: context == 'uncaught',
   );
   final analytics = FirebaseAnalytics.instance;
-  await analytics.setAnalyticsCollectionEnabled(_firebaseCollect);
+  // Firebase Test Lab / Play pre-launch robots: no Analytics (they'd skew
+  // the first-session funnel), crash reports stay on.
+  final robot = await _isTestLabDevice();
+  await analytics.setAnalyticsCollectionEnabled(_firebaseCollect && !robot);
   Analytics.sink = (name, params) =>
       analytics.logEvent(name: name, parameters: params);
   Analytics.userPropertySink = (name, value) =>
       analytics.setUserProperty(name: name, value: value);
+}
+
+const _deviceChannel = MethodChannel('narrow_haul/device');
+
+/// Android: `Settings.System` "firebase.test.lab" is "true" on Firebase Test
+/// Lab and Play pre-launch report devices. Any error means a real device.
+Future<bool> _isTestLabDevice() async {
+  if (!Platform.isAndroid) return false;
+  try {
+    return await _deviceChannel.invokeMethod<bool>('isTestLab') ?? false;
+  } catch (_) {
+    return false;
+  }
 }

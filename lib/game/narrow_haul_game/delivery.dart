@@ -13,6 +13,8 @@ extension GameDelivery on NarrowHaulGame {
     lastRunReward = null;
     try {
       await _bookDelivery();
+      // A fresh install signs in to Play Games / Game Center only now.
+      unawaited(GamesService.releaseDeferredInit());
       GamesService.progressChanged();
       if (isChallengeMode) {
         GamesService.dailyDelivered(NarrowHaulGame.dispatchTier(), lastLevelTimeSeconds);

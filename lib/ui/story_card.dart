@@ -168,7 +168,8 @@ class _ChapterCardState extends State<ChapterCard> {
 }
 
 /// Overlay `story`: the chapter outro of [NarrowHaulGame.storyOutroWorld]
-/// over the result screen.
+/// over the result screen (its intro with
+/// [NarrowHaulGame.storyChapterIntro]: a fresh pilot's first delivery).
 class StoryChapterOverlay extends StatelessWidget {
   const StoryChapterOverlay({super.key, required this.game});
 
@@ -177,7 +178,11 @@ class StoryChapterOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final world = game.storyOutroWorld;
-    final chapter = world == null ? null : Chapter.outro(world);
+    final chapter = world == null
+        ? null
+        : game.storyChapterIntro
+        ? Chapter.intro(world)
+        : Chapter.outro(world);
     if (chapter == null) return const SizedBox.shrink();
     return ChapterCard(chapter: chapter, onDone: game.closeStoryOutro);
   }

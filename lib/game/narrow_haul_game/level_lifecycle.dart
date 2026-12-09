@@ -3,10 +3,12 @@ part of '../narrow_haul_game.dart';
 /// Level entry points, load / spawn, teardown and the start countdown.
 extension GameLevelLifecycle on NarrowHaulGame {
   /// Menu LAUNCH: flies the career's next mission, after its briefing when
-  /// it's a first attempt ([needsBriefing]).
+  /// it's a first attempt ([needsBriefing]). A fresh career flies tut_01
+  /// straight away: its chapter card follows the first delivery
+  /// ([FirstStart]).
   Future<void> beginPlay() async {
     final next = LevelRegistry.nextLevelIndex();
-    if (needsBriefing(next)) {
+    if (needsBriefing(next) && !FirstStart.launchesWithoutBriefing(next)) {
       openBriefing(next, from: 'hangar_launch');
       return;
     }
@@ -191,6 +193,9 @@ extension GameLevelLifecycle on NarrowHaulGame {
       mode: _analyticsMode,
       attempt: _attempt,
       guided: routeGuideOn,
+      fresh: levelIndex == 0 && !isChallengeMode && !demoMode
+          ? FirstStart.isFreshCareer()
+          : null,
     );
   }
 

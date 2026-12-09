@@ -131,12 +131,15 @@ extension GameNavigation on NarrowHaulGame {
   /// Hangar → a sub-screen ('levelSelect', 'cosmetics', 'settings'…).
   void openScreen(String key) {
     MonetizationService.instance.refreshIfNeeded();
+    // Settings holds the sign-in row: a deferred sign-in starts now.
+    if (key == OverlayIds.settings) unawaited(GamesService.releaseDeferredInit());
     overlays.remove(OverlayIds.menu);
     overlays.add(key);
   }
 
   /// Pause menu → Settings.
   void openSettingsFromPause() {
+    unawaited(GamesService.releaseDeferredInit());
     overlays.remove(OverlayIds.pause);
     overlays.add(OverlayIds.settings);
   }
@@ -153,17 +156,31 @@ extension GameNavigation on NarrowHaulGame {
   void closeRankUp() => overlays.remove(OverlayIds.rankUp);
 
   /// After the result screen's entrance: the world's story outro, the first
-  /// time its last mission is delivered (never in a daily). Returns false
-  /// when there's none, so the caller shows the rank-up card instead.
+  /// time its last mission is delivered (never in a daily). A fresh pilot
+  /// flies tut_01 before any story, so its first delivery brings the
+  /// Training Grounds chapter card (prologue + intro) here instead. Returns
+  /// false when there's none, so the caller shows the rank-up card instead.
   bool showStoryOutroIfDue() {
     if (isChallengeMode || runState != RunState.won) return false;
     final (world, inWorld) = LevelRegistry.worldOf(levelIndex);
+    final introKey = FirstStart.trainingIntroKey;
+    if (levelIndex == 0 &&
+        worldStoryFor(world.id) != null &&
+        !ProgressService.instance.storySeen(introKey)) {
+      // Seen once shown: Back closes it without the card's own button.
+      unawaited(ProgressService.instance.markStorySeen(introKey));
+      storyOutroWorld = world;
+      storyChapterIntro = true;
+      overlays.add(OverlayIds.story);
+      return true;
+    }
     if (inWorld != world.levels.length - 1) return false;
     final key = 'outro_${world.id}';
     if (worldStoryFor(world.id) == null || ProgressService.instance.storySeen(key)) {
       return false;
     }
     storyOutroWorld = world;
+    storyChapterIntro = false;
     overlays.add(OverlayIds.story);
     return true;
   }
@@ -172,6 +189,7 @@ extension GameNavigation on NarrowHaulGame {
   void closeStoryOutro() {
     overlays.remove(OverlayIds.story);
     storyOutroWorld = null;
+    storyChapterIntro = false;
     if (overlays.isActive(OverlayIds.levelComplete) && (lastRunReward?.rankedUp ?? false)) {
       showRankUp();
     }

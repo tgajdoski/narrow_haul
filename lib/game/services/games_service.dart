@@ -84,6 +84,35 @@ class GamesService {
     await sync(force: true);
   }
 
+  static bool _initWaiting = false;
+  static bool _initReleased = false;
+  static GamesBackend? _deferredBackend;
+
+  /// A fresh install (`FirstStart.isFreshCareer`): sign in only once
+  /// [releaseDeferredInit] runs (the first delivery, or Settings), so no
+  /// sign-in sheet stands between a new pilot and the first flight. If it
+  /// already ran, signs in now. [backend] is for tests.
+  static Future<void> initDeferred({GamesBackend? backend}) async {
+    if (_initReleased) return init(backend: backend);
+    _initWaiting = true;
+    _deferredBackend = backend;
+  }
+
+  /// The first delivery or Settings: a deferred sign-in starts. Later calls
+  /// (and calls without a deferral) do nothing more.
+  static Future<void> releaseDeferredInit() async {
+    if (_initReleased) return;
+    _initReleased = true;
+    if (!_initWaiting) return;
+    _initWaiting = false;
+    final backend = _deferredBackend;
+    _deferredBackend = null;
+    await init(backend: backend);
+  }
+
+  /// Waiting for [releaseDeferredInit].
+  static bool get initDeferredPending => _initWaiting;
+
   /// Interactive sign-in from Settings (after the player declined or it
   /// failed at start).
   static Future<bool> signIn() async {
@@ -230,6 +259,9 @@ class GamesService {
     _syncAgain = false;
     _lastUploadMs = 0;
     onSaveMerged = null;
+    _initWaiting = false;
+    _initReleased = false;
+    _deferredBackend = null;
   }
 }
 

@@ -136,6 +136,8 @@ void main() {
     game.overlays
       ..clear()
       ..add('menu');
+    // Not a fresh career (that flies tut_01 at once: first_start_test).
+    await ProgressService.instance.markStorySeen('intro_tutorial');
     final next = LevelRegistry.nextLevelIndex();
     expect(game.needsBriefing(next), isTrue, reason: 'never flown');
 
