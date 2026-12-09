@@ -7,7 +7,7 @@ extension GameLevelLifecycle on NarrowHaulGame {
   Future<void> beginPlay() async {
     final next = LevelRegistry.nextLevelIndex();
     if (needsBriefing(next)) {
-      openBriefing(next);
+      openBriefing(next, from: 'hangar_launch');
       return;
     }
     overlays.remove(OverlayIds.menu);

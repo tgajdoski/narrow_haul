@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:isolate';
-import 'dart:ui' show FragmentProgram;
+import 'dart:ui' show FragmentProgram, PlatformDispatcher;
 import 'dart:math' as math;
 
 import 'package:flame/components.dart';
@@ -137,7 +137,10 @@ class NarrowHaulGame extends Forge2DGame
     return (h / _referenceViewHeight).clamp(0.8, 3.0);
   }
 
-  NarrowHaulGame() : super(gravity: narrowHaulGravity(), zoom: _baseZoom);
+  NarrowHaulGame() : super(gravity: narrowHaulGravity(), zoom: _baseZoom) {
+    // Every overlay add/remove notifies the game's state listeners.
+    addGameStateListener(_trackScreens);
+  }
 
   RunState runState = RunState.menu;
 
@@ -512,6 +515,17 @@ class NarrowHaulGame extends Forge2DGame
   final introVisible = ValueNotifier<bool>(
     ProgressService.instance.creditsSeen,
   );
+
+  /// `intro_done` goes out once per process, for the start-up cover only
+  /// (not a credits replay from Settings).
+  bool _introLogged = false;
+
+  /// A tap closed the credits / intro early.
+  bool _introSkipped = false;
+
+  /// Overlays already reported as `screen_view` (so a re-add without a
+  /// removal isn't logged twice).
+  final Set<String> _screensShown = {};
 
   // Crash sequence: explosion + shake play out before the gameOver overlay.
   static const double _crashDelay = 0.9;

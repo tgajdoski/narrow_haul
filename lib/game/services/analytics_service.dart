@@ -42,6 +42,18 @@ class Analytics {
     }
   }
 
+  /// Time since the app started ([markAppStart] in `main`, else since this
+  /// class was first used).
+  static final Stopwatch _sinceStart = Stopwatch()..start();
+
+  /// Starts the app clock that [introDone] measures from.
+  static void markAppStart() {
+    if (!_sinceStart.isRunning) _sinceStart.start();
+  }
+
+  /// Seconds since [markAppStart].
+  static double get secondsSinceStart => _sinceStart.elapsedMicroseconds / 1e6;
+
   /// `flutter test` (incl. the autopilot) keeps quiet; tests read [debugLog].
   static bool get _underTest => kInFlutterTest;
 
@@ -125,6 +137,7 @@ class Analytics {
     String ship = '',
     int noseDownWarnings = 0,
     String steer = '',
+    String camera = '',
   }) => log('level_end', {
     'level_name': levelId,
     'ship': ship,
@@ -141,6 +154,7 @@ class Analytics {
     'mode': mode,
     'nose_down_warnings': noseDownWarnings,
     'steer': steer,
+    'camera': camera,
   });
 
   /// The player left a flight in progress ([reason]: `menu` or `restart`).
@@ -171,6 +185,41 @@ class Analytics {
 
   static void worldUnlocked(String worldId) =>
       log('world_unlocked', {'world': worldId});
+
+  // ── First session & screens ───────────────────────────────────────────────
+
+  /// The start-up cover closed: the first-launch credits or the launch
+  /// intro ([kind]), [seconds] after the app started; [skipped] when a tap
+  /// or the back key closed it early.
+  static void introDone({required String kind, required double seconds, required bool skipped}) =>
+      log('intro_done', {
+        'kind': kind,
+        'seconds': (seconds * 10).roundToDouble() / 10,
+        'skipped': skipped,
+      });
+
+  /// A mission briefing opened ([from]: `map`, `hangar_launch`,
+  /// `next_mission` or `daily`).
+  static void briefingOpened(String levelId, String from) =>
+      log('briefing_opened', {'level_name': levelId, 'from': from});
+
+  /// A purchase offer came on screen ([placement]: `briefing_full_game`,
+  /// `ship_offer`, `result_soft_offer`, `settings_buy`, `armory`).
+  static void offerShown(String placement) =>
+      log('offer_shown', {'placement': placement});
+
+  /// A rewarded-ad button became visible (its [placement] as in
+  /// `rewarded_ad`).
+  static void rewardedOffered(String placement) =>
+      log('rewarded_offered', {'placement': placement});
+
+  /// A setting changed ([key] / [value]: short enum names, `on` / `off`).
+  static void settingChanged(String key, String value) =>
+      log('setting_changed', {'key': key, 'value': value});
+
+  /// A screen (Flame overlay id) came up.
+  static void screenView(String screen) =>
+      log('screen_view', {'screen_name': screen, 'screen_class': screen});
 
   // ── Career & economy ──────────────────────────────────────────────────────
 

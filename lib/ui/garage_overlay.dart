@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/level/level_registry.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
+import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
 import 'package:narrow_haul/game/services/cosmetics_service.dart';
 import 'package:narrow_haul/game/services/fleet_service.dart';
@@ -279,7 +280,10 @@ class _GarageOverlayState extends State<GarageOverlay> {
                       ? ShipHangar(
                           accent: _garageAccent,
                           news: _shipNews,
-                          onOffer: (s) => setState(() => _shipOffer = s),
+                          onOffer: (s) {
+                            if (_shipOffer == null) Analytics.offerShown('ship_offer');
+                            setState(() => _shipOffer = s);
+                          },
                           onChanged: () => setState(() {}),
                         )
                       : LayoutBuilder(

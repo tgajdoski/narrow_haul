@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/monetization_service.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 
@@ -27,6 +28,9 @@ class RewardedButton extends StatefulWidget {
 class _RewardedButtonState extends State<RewardedButton> {
   bool _busy = false;
 
+  /// `rewarded_offered` once, the first time the button is visible.
+  bool _offered = false;
+
   Future<void> _watch() async {
     setState(() => _busy = true);
     await MonetizationService.instance.showRewarded(
@@ -42,6 +46,10 @@ class _RewardedButtonState extends State<RewardedButton> {
       valueListenable: MonetizationService.instance.rewardedReady,
       builder: (context, ready, _) {
         if (!ready && !_busy) return const SizedBox.shrink();
+        if (!_offered) {
+          _offered = true;
+          Analytics.rewardedOffered(widget.placement);
+        }
         return HoloButton(
           label: widget.label,
           subtitle: widget.note,

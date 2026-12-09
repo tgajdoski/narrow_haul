@@ -73,7 +73,7 @@ extension GameNavigation on NarrowHaulGame {
       // A mission never flown: brief it over the hangar (Back stays there).
       if (needsBriefing(next)) {
         backToMenu();
-        openBriefing(next);
+        openBriefing(next, from: 'next_mission');
         return;
       }
     }
@@ -224,11 +224,15 @@ extension GameNavigation on NarrowHaulGame {
 
   /// Star chart / LAUNCH / NEXT MISSION → the mission briefing popup (over
   /// the map or the hangar).
-  void openBriefing(int index) {
+  /// [from] says what opened it, for analytics: `map`, `hangar_launch` or
+  /// `next_mission`.
+  void openBriefing(int index, {String from = 'map'}) {
     briefingLevel = index;
     briefingDaily = false;
-    _briefed.add(LevelRegistry.defAt(index).saveId);
+    final id = LevelRegistry.defAt(index).saveId;
+    _briefed.add(id);
     overlays.add(OverlayIds.briefing);
+    Analytics.briefingOpened(id, from);
   }
 
   /// Hangar Daily → today's challenge briefing (over the hangar).
@@ -236,6 +240,32 @@ extension GameNavigation on NarrowHaulGame {
     briefingLevel = DailyChallengeConfig.peekToday(NarrowHaulGame.dailyLevelIndices()).$1;
     briefingDaily = true;
     overlays.add(OverlayIds.briefing);
+    Analytics.briefingOpened(LevelRegistry.defAt(briefingLevel).saveId, 'daily');
+  }
+
+  /// Game state listener: logs `screen_view` for each overlay that came up
+  /// since the last call (an overlay re-added without a removal isn't new).
+  void _trackScreens() {
+    final active = overlays.activeOverlays.toSet();
+    _screensShown.removeWhere((id) => !active.contains(id));
+    for (final id in active) {
+      if (_screensShown.add(id)) Analytics.screenView(id);
+    }
+  }
+
+  /// A tap on the credits / launch intro closed it early.
+  void markIntroSkipped() => _introSkipped = true;
+
+  /// The start-up cover ([kind]: `credits` or `intro`) closed: `intro_done`,
+  /// once per app start (a credits replay from Settings isn't logged).
+  void introClosed(String kind, {bool skipped = false}) {
+    if (_introLogged) return;
+    _introLogged = true;
+    Analytics.introDone(
+      kind: kind,
+      seconds: Analytics.secondsSinceStart,
+      skipped: skipped || _introSkipped,
+    );
   }
 
   void closeBriefing() => overlays.remove(OverlayIds.briefing);
@@ -255,6 +285,7 @@ extension GameNavigation on NarrowHaulGame {
     if (!covered && active.contains(OverlayIds.menu)) return false;
     AudioService.playUi(UiSound.back);
     if (covered) {
+      introClosed(creditsVisible.value ? 'credits' : 'intro', skipped: true);
       creditsVisible.value = false;
       introVisible.value = false;
     } else if (active.contains(OverlayIds.rankUp)) {
@@ -306,6 +337,7 @@ extension GameNavigation on NarrowHaulGame {
     MusicService.setEnabled(p.musicEnabled);
     _hudControls?.leftHanded = p.leftHanded;
     _minimap?.refreshLayout();
+    _syncAnalyticsUser();
   }
 
   /// The cloud save brought progress from another device: redraw the

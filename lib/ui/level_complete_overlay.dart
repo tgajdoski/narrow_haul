@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/level/level_registry.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
+import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
 import 'package:narrow_haul/game/services/cosmetics_service.dart';
 import 'package:narrow_haul/game/services/games_service.dart';
@@ -93,6 +94,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
       return false;
     }
     p.setRemoveAdsOfferMs(now);
+    Analytics.offerShown('result_soft_offer');
     return true;
   }
 

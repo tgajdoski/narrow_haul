@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/level/level_registry.dart';
 import 'package:narrow_haul/game/level/theme_spec.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
+import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
 import 'package:narrow_haul/game/services/cosmetics_service.dart';
 import 'package:narrow_haul/game/services/daily_challenge.dart';
@@ -51,6 +52,9 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
 
   /// The chapter card was read (or skipped) on this briefing.
   bool _chapterRead = false;
+
+  /// The mission whose Full Game sell was logged (`offer_shown`).
+  int? _offerLoggedFor;
 
   Future<void> _pick(int index, ShipSpec ship) async {
     await FleetService.setChoice(index, ship.id);
@@ -285,6 +289,10 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
     // A paid Expedition sells the Full Game here; once owned, one the
     // previous Expedition hasn't opened yet says so.
     final paywalled = !daily && LevelRegistry.needsFullGame(index);
+    if (paywalled && _offerLoggedFor != index) {
+      _offerLoggedFor = index; // once per mission shown, not per rebuild
+      Analytics.offerShown('briefing_full_game');
+    }
     final waiting = !daily &&
         !paywalled &&
         LevelRegistry.isExpedition(index) &&

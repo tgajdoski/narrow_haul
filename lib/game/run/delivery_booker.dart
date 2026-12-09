@@ -95,6 +95,7 @@ class DeliveryFacts {
     required this.shipId,
     required this.noseDownWarnings,
     required this.steer,
+    this.camera = '',
     required this.retried,
     required this.turretsDestroyed,
     required this.salvageOpened,
@@ -134,6 +135,9 @@ class DeliveryFacts {
   final String shipId;
   final int noseDownWarnings;
   final String steer;
+
+  /// The `CameraMode` name flown with.
+  final String camera;
 
   /// The level was retried this session (no clean-flight bonus).
   final bool retried;
@@ -200,6 +204,7 @@ abstract final class DeliveryBooker {
       ship: f.shipId,
       noseDownWarnings: f.noseDownWarnings,
       steer: f.steer,
+      camera: f.camera,
     );
     if (f.noseDownWarnings == 0) {
       final clean = progress.noseDownCleanFlights;

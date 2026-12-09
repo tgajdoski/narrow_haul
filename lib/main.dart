@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
 import 'package:narrow_haul/game/perf/perf_monitor.dart';
+import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/error_reporter.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/services/reminder_service.dart';
@@ -18,6 +19,7 @@ import 'package:narrow_haul/app/bootstrap.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   PerfMonitor.mark('main');
+  Analytics.markAppStart();
   PerfMonitor.install();
   ErrorReporter.install();
   // Firebase and the save load don't depend on each other: start both.

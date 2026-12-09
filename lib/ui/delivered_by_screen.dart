@@ -50,11 +50,15 @@ class DeliveredByScreen extends StatefulWidget {
     super.key,
     required this.ready,
     required this.onDone,
+    this.onSkip,
     this.crew = kDeliveredBy,
   });
 
   final Future<void> ready;
   final VoidCallback onDone;
+
+  /// A tap closes it early (before [onDone]).
+  final VoidCallback? onSkip;
   final List<DeliveredByCrew> crew;
 
   /// Length of the entrance animation for [count] people.
@@ -152,6 +156,7 @@ class _DeliveredByScreenState extends State<DeliveredByScreen>
 
   void _onTap() {
     if (!_ready) return; // the game underneath isn't there yet
+    if (!_leaving) widget.onSkip?.call();
     _leave();
   }
 

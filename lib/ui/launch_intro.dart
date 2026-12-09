@@ -30,10 +30,18 @@ const _orbitTilt = -0.2;
 /// and the entrance has played (~1 s): it never holds a loaded game back
 /// longer than that. A tap skips it, but only after [ready].
 class LaunchIntro extends StatefulWidget {
-  const LaunchIntro({super.key, required this.ready, required this.onDone});
+  const LaunchIntro({
+    super.key,
+    required this.ready,
+    required this.onDone,
+    this.onSkip,
+  });
 
   final Future<void> ready;
   final VoidCallback onDone;
+
+  /// A tap closes it early (before [onDone]).
+  final VoidCallback? onSkip;
 
   /// Tests: pins the orbit clock (seconds), since looping animations are off
   /// under `flutter test`.
@@ -111,7 +119,9 @@ class _LaunchIntroState extends State<LaunchIntro>
   }
 
   void _onTap() {
-    if (_ready) _leave(); // the game underneath isn't there before that
+    if (!_ready) return; // the game underneath isn't there before that
+    if (!_leaving) widget.onSkip?.call();
+    _leave();
   }
 
   @override

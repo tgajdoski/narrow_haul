@@ -114,6 +114,7 @@ extension GameDelivery on NarrowHaulGame {
         shipId: s2?.spec.id ?? '',
         noseDownWarnings: _noseDown.warnings,
         steer: FlightTuning.tilt ? 'tilt' : FlightTuning.steer.name,
+        camera: FlightTuning.camera.name,
         retried: _currentLevelRetried,
         turretsDestroyed: _turretsDestroyed,
         salvageOpened: _salvageOpenedThisRun,
@@ -174,7 +175,22 @@ extension GameDelivery on NarrowHaulGame {
     Analytics.setUserProperty('pilot_rank', '${rankFor(p.getXp()).index}');
     Analytics.setUserProperty('total_stars', '${LevelRegistry.totalStars()}');
     Analytics.setUserProperty('payer', p.hasPurchased ? '1' : '0');
+    Analytics.setUserProperty('steer_mode', _steerName);
+    Analytics.setUserProperty('camera_mode', FlightTuning.camera.name);
+    final locale = PlatformDispatcher.instance.locale.toLanguageTag();
+    Analytics.setUserProperty(
+      'ui_locale',
+      locale.length > 36 ? locale.substring(0, 36) : locale,
+    );
   }
+
+  /// The steering in use: the joystick's [SteerMode] name, or
+  /// `tilt_angle` / `tilt_speed`.
+  String get _steerName => !FlightTuning.tilt
+      ? FlightTuning.steer.name
+      : FlightTuning.tiltMode == TiltMode.heading
+      ? 'tilt_angle'
+      : 'tilt_speed';
 
   /// The fuel fraction the stars rate: another ship than the level's own
   /// has its fuel scaled by range (fleet.dart).

@@ -115,7 +115,11 @@ class NarrowHaulApp extends StatelessWidget {
                     builder: (context, visible, _) => visible
                         ? LaunchIntro(
                             ready: game.loaded,
-                            onDone: () => game.introVisible.value = false,
+                            onSkip: game.markIntroSkipped,
+                            onDone: () {
+                              game.introClosed('intro');
+                              game.introVisible.value = false;
+                            },
                           )
                         : const SizedBox.shrink(),
                   ),
@@ -130,7 +134,9 @@ class NarrowHaulApp extends StatelessWidget {
                     builder: (context, visible, _) => visible
                         ? DeliveredByScreen(
                             ready: game.loaded,
+                            onSkip: game.markIntroSkipped,
                             onDone: () {
+                              game.introClosed('credits');
                               game.creditsVisible.value = false;
                               ProgressService.instance.markCreditsSeen();
                             },

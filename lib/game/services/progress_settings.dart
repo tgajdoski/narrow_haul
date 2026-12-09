@@ -51,8 +51,10 @@ extension ProgressSettings on ProgressService {
   /// Return reminders (local notifications): null until the player answers
   /// the in-game question, then their choice (Settings can change it).
   bool? get remindersEnabled => _bool(_Keys.remindersEnabled);
-  Future<void> setRemindersEnabled(bool v) async =>
-      _prefs.setBool(_Keys.remindersEnabled, v);
+  Future<void> setRemindersEnabled(bool v) async {
+    _settingChanged('reminders', remindersEnabled, v);
+    await _prefs.setBool(_Keys.remindersEnabled, v);
+  }
 
   /// How often, and when last (ms), the reminder question was shown.
   int get reminderAsks => _read(_reminderAsks);
@@ -87,28 +89,48 @@ extension ProgressSettings on ProgressService {
   Future<void> setRaceGhostOn(bool v) => _write(_raceGhost, v);
 
   bool get minimapEnabled => _read(_minimapEnabled);
-  Future<void> setMinimapEnabled(bool v) => _write(_minimapEnabled, v);
+  Future<void> setMinimapEnabled(bool v) {
+    _settingChanged('minimap', minimapEnabled, v);
+    return _write(_minimapEnabled, v);
+  }
 
   bool get soundEnabled => _read(_soundEnabled);
-  Future<void> setSoundEnabled(bool v) => _write(_soundEnabled, v);
+  Future<void> setSoundEnabled(bool v) {
+    _settingChanged('sound', soundEnabled, v);
+    return _write(_soundEnabled, v);
+  }
 
   bool get musicEnabled => _read(_musicEnabled);
-  Future<void> setMusicEnabled(bool v) => _write(_musicEnabled, v);
+  Future<void> setMusicEnabled(bool v) {
+    _settingChanged('music', musicEnabled, v);
+    return _write(_musicEnabled, v);
+  }
 
   bool get hapticsEnabled => _read(_hapticsEnabled);
-  Future<void> setHapticsEnabled(bool v) => _write(_hapticsEnabled, v);
+  Future<void> setHapticsEnabled(bool v) {
+    _settingChanged('vibration', hapticsEnabled, v);
+    return _write(_hapticsEnabled, v);
+  }
 
   /// Mirrors the touch controls: thrust on the left, joystick on the right.
   bool get leftHanded => _read(_leftHanded);
-  Future<void> setLeftHanded(bool v) => _write(_leftHanded, v);
+  Future<void> setLeftHanded(bool v) {
+    _settingChanged('left_handed', leftHanded, v);
+    return _write(_leftHanded, v);
+  }
 
   /// Steering and camera presets (`SteerMode` / `CameraMode` names).
   String? get steerMode => _string(_Keys.steerMode);
-  Future<void> setSteerMode(String v) async =>
-      _prefs.setString(_Keys.steerMode, v);
+  Future<void> setSteerMode(String v) async {
+    _settingChanged('steer_mode', steerMode, v);
+    await _prefs.setString(_Keys.steerMode, v);
+  }
+
   String? get cameraMode => _string(_Keys.cameraMode);
-  Future<void> setCameraMode(String v) async =>
-      _prefs.setString(_Keys.cameraMode, v);
+  Future<void> setCameraMode(String v) async {
+    _settingChanged('camera_mode', cameraMode, v);
+    await _prefs.setString(_Keys.cameraMode, v);
+  }
 
   /// The player's pinch zoom (× the camera mode's); null = never pinched.
   double? get cameraZoom => _double(_Keys.cameraZoom);
@@ -118,12 +140,31 @@ extension ProgressSettings on ProgressService {
   /// Tilt steering on/off (null = never chosen: on wherever the phone has
   /// the sensor) and its `TiltSensitivity` name.
   bool? get tiltSteer => _bool(_Keys.tiltSteer);
-  Future<void> setTiltSteer(bool v) async =>
-      _prefs.setBool(_Keys.tiltSteer, v);
+  Future<void> setTiltSteer(bool v) async {
+    _settingChanged('tilt', tiltSteer, v);
+    await _prefs.setBool(_Keys.tiltSteer, v);
+  }
+
   String? get tiltSensitivity => _string(_Keys.tiltSensitivity);
-  Future<void> setTiltSensitivity(String v) async =>
-      _prefs.setString(_Keys.tiltSensitivity, v);
+  Future<void> setTiltSensitivity(String v) async {
+    _settingChanged('tilt_sensitivity', tiltSensitivity, v);
+    await _prefs.setString(_Keys.tiltSensitivity, v);
+  }
+
   String? get tiltMode => _string(_Keys.tiltMode);
-  Future<void> setTiltMode(String v) async =>
-      _prefs.setString(_Keys.tiltMode, v);
+  Future<void> setTiltMode(String v) async {
+    _settingChanged('tilt_mode', tiltMode, v);
+    await _prefs.setString(_Keys.tiltMode, v);
+  }
+
+  /// `setting_changed` analytics, only when the value really changes. Every
+  /// settings write goes through these setters, so none is missed.
+  void _settingChanged(String key, Object? before, Object v) {
+    if (before == v) return;
+    Analytics.settingChanged(key, switch (v) {
+      true => 'on',
+      false => 'off',
+      _ => '$v',
+    });
+  }
 }

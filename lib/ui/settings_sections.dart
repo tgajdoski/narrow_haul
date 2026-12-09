@@ -3,96 +3,117 @@ part of 'settings_overlay.dart';
 /// Remove-ads / Supporter Pack, Restore purchases and the UMP privacy entry
 /// point (only shown where consent rules require it).
 class _PurchasesSection extends StatelessWidget {
-  const _PurchasesSection({required this.onChanged});
+  const _PurchasesSection({
+    required this.onChanged,
+    required this.onOfferShown,
+  });
 
   final VoidCallback onChanged;
+
+  /// A buy row is on screen (the overlay logs it once per visit).
+  final VoidCallback onOfferShown;
 
   @override
   Widget build(BuildContext context) {
     final m = MonetizationService.instance;
     return ValueListenableBuilder<int>(
       valueListenable: m.entitlements,
-      builder: (context, _, _) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (!ProgressService.instance.hasFullGame && m.canBuy(ProductIds.fullGame))
-            _row(
-              icon: Icons.all_inclusive_rounded,
-              title: 'Full Game',
-              subtitle:
-                  'Every Expedition, and no ads between missions. '
-                  'Yours for good.',
-              trailing: m.priceOf(ProductIds.fullGame),
-              onTap: () => buyWithFeedback(context, ProductIds.fullGame),
+      builder: (context, _, _) {
+        final fullGame =
+            !ProgressService.instance.hasFullGame &&
+            m.canBuy(ProductIds.fullGame);
+        final supporter =
+            m.canBuy(ProductIds.supporterPack) &&
+            !ProgressService.instance.isProductGranted(
+              ProductIds.supporterPack,
+            );
+        final fleet =
+            (m.canBuy(ProductIds.fleetPass) || kFleetPreview) &&
+            !FleetService.ownsAll;
+        if (fullGame || supporter || fleet) onOfferShown();
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (fullGame)
+              _row(
+                icon: Icons.all_inclusive_rounded,
+                title: 'Full Game',
+                subtitle:
+                    'Every Expedition, and no ads between missions. '
+                    'Yours for good.',
+                trailing: m.priceOf(ProductIds.fullGame),
+                onTap: () => buyWithFeedback(context, ProductIds.fullGame),
+              ),
+            if (supporter)
+              _row(
+                icon: Icons.diamond_outlined,
+                title: 'Supporter Pack',
+                subtitle: ProgressService.instance.hasFullGame
+                    ? 'Supporter Livery + ${ProductIds.supporterCoins} 💰 '
+                          '(you already own the Full Game)'
+                    : 'Full Game + Supporter Livery + '
+                          '${ProductIds.supporterCoins} 💰',
+                trailing: m.priceOf(ProductIds.supporterPack),
+                onTap: () => buyWithFeedback(context, ProductIds.supporterPack),
+              ),
+            if (fleet)
+              _row(
+                icon: Icons.flight_rounded,
+                title: 'Fleet Pass',
+                subtitle:
+                    'Every ship now, and every ship to come. '
+                    'Each one is also earned by play.',
+                trailing: m.priceOf(ProductIds.fleetPass),
+                onTap: () => buyWithFeedback(context, ProductIds.fleetPass),
+              ),
+            if (m.adsRemoved)
+              _row(
+                icon: Icons.favorite_rounded,
+                title: ProgressService.instance.hasFullGame
+                    ? 'Full Game'
+                    : 'Ads removed',
+                subtitle: 'Thanks for supporting Narrow Haul!',
+              ),
+            if (m.adFreeUntil case final until?)
+              _row(
+                icon: Icons.favorite_rounded,
+                title:
+                    'Ad-free until '
+                    '${MaterialLocalizations.of(context).formatShortMonthDay(until)}',
+                subtitle: 'Thanks for your support!',
+              ),
+            if (m.storeAvailable)
+              _row(
+                icon: Icons.restore_rounded,
+                title: 'Restore purchases',
+                onTap: () => restoreWithFeedback(context),
+              ),
+            // Dev builds only: drop sandbox test purchases so ads show again.
+            if (!kReleaseMode && ProgressService.instance.hasPurchased)
+              _row(
+                icon: Icons.bug_report_outlined,
+                title: 'Reset purchases (dev)',
+                subtitle: 'Forget test purchases on this device',
+                onTap: () async {
+                  await ProgressService.instance.debugClearPurchases();
+                  m.entitlements.value++;
+                  onChanged();
+                },
+              ),
+            ValueListenableBuilder<bool>(
+              valueListenable: m.privacyOptionsRequired,
+              builder: (context, required, _) => !required
+                  ? const SizedBox.shrink()
+                  : _row(
+                      icon: Icons.privacy_tip_outlined,
+                      title: 'Privacy options',
+                      subtitle: 'Change your ad consent choices',
+                      onTap: m.showPrivacyOptions,
+                    ),
             ),
-          if (m.canBuy(ProductIds.supporterPack) &&
-              !ProgressService.instance.isProductGranted(
-                ProductIds.supporterPack,
-              ))
-            _row(
-              icon: Icons.diamond_outlined,
-              title: 'Supporter Pack',
-              subtitle: ProgressService.instance.hasFullGame
-                  ? 'Supporter Livery + ${ProductIds.supporterCoins} 💰 '
-                      '(you already own the Full Game)'
-                  : 'Full Game + Supporter Livery + '
-                      '${ProductIds.supporterCoins} 💰',
-              trailing: m.priceOf(ProductIds.supporterPack),
-              onTap: () => buyWithFeedback(context, ProductIds.supporterPack),
-            ),
-          if ((m.canBuy(ProductIds.fleetPass) || kFleetPreview) && !FleetService.ownsAll)
-            _row(
-              icon: Icons.flight_rounded,
-              title: 'Fleet Pass',
-              subtitle: 'Every ship now, and every ship to come. '
-                  'Each one is also earned by play.',
-              trailing: m.priceOf(ProductIds.fleetPass),
-              onTap: () => buyWithFeedback(context, ProductIds.fleetPass),
-            ),
-          if (m.adsRemoved)
-            _row(
-              icon: Icons.favorite_rounded,
-              title: ProgressService.instance.hasFullGame ? 'Full Game' : 'Ads removed',
-              subtitle: 'Thanks for supporting Narrow Haul!',
-            ),
-          if (m.adFreeUntil case final until?)
-            _row(
-              icon: Icons.favorite_rounded,
-              title: 'Ad-free until '
-                  '${MaterialLocalizations.of(context).formatShortMonthDay(until)}',
-              subtitle: 'Thanks for your support!',
-            ),
-          if (m.storeAvailable)
-            _row(
-              icon: Icons.restore_rounded,
-              title: 'Restore purchases',
-              onTap: () => restoreWithFeedback(context),
-            ),
-          // Dev builds only: drop sandbox test purchases so ads show again.
-          if (!kReleaseMode && ProgressService.instance.hasPurchased)
-            _row(
-              icon: Icons.bug_report_outlined,
-              title: 'Reset purchases (dev)',
-              subtitle: 'Forget test purchases on this device',
-              onTap: () async {
-                await ProgressService.instance.debugClearPurchases();
-                m.entitlements.value++;
-                onChanged();
-              },
-            ),
-          ValueListenableBuilder<bool>(
-            valueListenable: m.privacyOptionsRequired,
-            builder: (context, required, _) => !required
-                ? const SizedBox.shrink()
-                : _row(
-                    icon: Icons.privacy_tip_outlined,
-                    title: 'Privacy options',
-                    subtitle: 'Change your ad consent choices',
-                    onTap: m.showPrivacyOptions,
-                  ),
-          ),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
 

@@ -40,6 +40,9 @@ class ArmoryList extends StatefulWidget {
 class _ArmoryListState extends State<ArmoryList> {
   final _p = ProgressService.instance;
 
+  /// The ammo packs' `offer_shown` went out on this visit.
+  bool _offerLogged = false;
+
   Future<void> _buyWithCoins(WeaponSpec w) async {
     if (_p.getCosmeticCurrency() < w.coinCost) return;
     await _p.spendCosmeticCurrency(w.coinCost);
@@ -70,6 +73,10 @@ class _ArmoryListState extends State<ArmoryList> {
           for (final id in ProductIds.consumables)
             if (m.canBuy(id)) id,
         ];
+        if (packs.isNotEmpty && !_offerLogged) {
+          _offerLogged = true; // once per visit to the tab
+          Analytics.offerShown('armory');
+        }
         return ListView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           children: [

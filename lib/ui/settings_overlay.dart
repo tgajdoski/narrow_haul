@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
+import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/cosmetics_service.dart';
 import 'package:narrow_haul/game/services/fleet_service.dart';
 import 'package:narrow_haul/game/services/games_service.dart';
@@ -55,6 +56,14 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
         ));
     }
     if (mounted) setState(() {});
+  }
+
+  /// `offer_shown` once per Settings visit, when a buy row is on screen.
+  bool _offerLogged = false;
+  void _offerShown() {
+    if (_offerLogged) return;
+    _offerLogged = true;
+    Analytics.offerShown('settings_buy');
   }
 
   void _back() {
@@ -119,6 +128,7 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
             onChanged: (v) {
               setState(() => FlightTuning.tilt = v);
               _p.setTiltSteer(v);
+              widget.game.applySettings();
             },
           ),
         if (!FlightTuning.tilt || !MotionInput.available)
@@ -132,6 +142,7 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
             onChanged: (m) {
               setState(() => FlightTuning.steer = m);
               _p.setSteerMode(m.name);
+              widget.game.applySettings();
             },
           ),
         if (FlightTuning.tilt && MotionInput.available) ...[
@@ -145,6 +156,7 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
             onChanged: (m) {
               setState(() => FlightTuning.tiltMode = m);
               _p.setTiltMode(m.name);
+              widget.game.applySettings();
             },
           ),
           _PresetRow<TiltSensitivity>(
@@ -157,6 +169,7 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
             onChanged: (m) {
               setState(() => FlightTuning.tiltSensitivity = m);
               _p.setTiltSensitivity(m.name);
+              widget.game.applySettings();
             },
           ),
         ],
@@ -170,6 +183,7 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
           onChanged: (m) {
             setState(() => FlightTuning.camera = m);
             _p.setCameraMode(m.name);
+            widget.game.applySettings();
           },
         ),
         HoloListRow(
@@ -257,6 +271,7 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
                                       children: [
                                         _PurchasesSection(
                                           onChanged: () => setState(() {}),
+                                          onOfferShown: _offerShown,
                                         ),
                                         _AboutSection(game: widget.game),
                                       ],

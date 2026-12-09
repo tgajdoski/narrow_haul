@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/cloud_save.dart';
 import 'package:narrow_haul/game/services/dispatch.dart';
 import 'package:narrow_haul/game/services/error_reporter.dart';
