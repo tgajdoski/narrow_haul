@@ -71,13 +71,13 @@ User properties (set at launch, after each delivery and after a settings change)
 4. **Funnels** (Analytics → Explore → Funnel): `first_open` → `level_start` (tut_01) → `tutorial_complete` → `world_unlocked` → `in_app_purchase`.
 5. **DebugView** to check a build: Android `adb shell setprop debug.firebase.analytics.app com.zafrk.narrowhaul`; iOS: `flutter run` can't pass launch arguments, so build with `flutter build ios --profile`, install with `xcrun devicectl device install app --device <id> build/ios/iphoneos/Runner.app`, then launch once with `xcrun devicectl device process launch --terminate-existing --device <id> com.zafrk.narrowhaul -- -FIRDebugEnabled` (the `--` is required; the flag persists until `-- -FIRDebugDisabled`). Collection is on only in release builds: for a DebugView check on a profile build, build it with `--dart-define=FIREBASE_COLLECT=true` (e.g. `flutter build ios --profile --dart-define=FIREBASE_COLLECT=true`). Analytics never collects the advertising ID or IDFV (`google_analytics_adid_collection_enabled` in the Android manifest, `GOOGLE_ANALYTICS_ADID/IDFV_COLLECTION_ENABLED` in `Info.plist`); AdMob still uses the ad ID.
 
-### Register in console (still to do)
+### Register in console (done 2026-12-09)
 
 Firebase → Analytics → Custom definitions. Params sent but not registered yet (the reports hide them until they are; BigQuery has them anyway):
 
-- [ ] Event-scoped dimensions: `step`, `crash_kind`, `steer`, `camera`, `source`, `where`, `kind`, `target`, `placement` (listed as registered above; check it's there), `key`, `setting_value`, `from`, `screen_name`
-- [ ] Event-scoped metric: `skipped` (or leave it as a dimension: 0 / 1)
-- [ ] User-scoped dimensions: `steer_mode`, `camera_mode`, `ui_locale`
+- [x] Event-scoped dimensions: `step`, `crash_kind`, `steer`, `camera`, `source`, `where`, `kind`, `target`, `placement` (listed as registered above; check it's there), `key`, `setting_value`, `from`, `screen_name`
+- [x] `skipped` and `fresh` registered as event dimensions (0 / 1)
+- [x] User-scoped dimensions: `steer_mode`, `camera_mode`, `ui_locale`
 
 GA4 allows 50 event-scoped and 25 user-scoped custom dimensions per property; this brings us to about 23 and 6.
 
