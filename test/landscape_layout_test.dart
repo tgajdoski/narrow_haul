@@ -23,6 +23,7 @@ import 'package:narrow_haul/ui/level_select_overlay.dart';
 import 'package:narrow_haul/ui/menu_overlay.dart';
 import 'package:narrow_haul/ui/mission_briefing.dart';
 import 'package:narrow_haul/game/ship/flight_tuning.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/pause_settings_overlays.dart';
 import 'package:narrow_haul/ui/result_overlays.dart';
 import 'package:narrow_haul/ui/story_card.dart';
@@ -57,6 +58,11 @@ Map<String, Object> _career({bool dailyDone = false}) {
 }
 
 void main() {
+  /// The app language the screens are pumped in (the German pass at the
+  /// end sets `de`).
+  var locale = const Locale('en');
+  var sizes = _sizes;
+
   Future<void> pump(
     WidgetTester tester,
     Size size,
@@ -71,6 +77,9 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: ThemeData.dark(),
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: child),
       ),
     );
@@ -98,7 +107,7 @@ void main() {
     Widget Function() build, {
     bool mustNotScroll = true,
   }) async {
-    for (final size in _sizes) {
+    for (final size in sizes) {
       for (final scale in [1.0, 1.3]) {
         await pump(tester, size, scale, build());
         expect(
@@ -150,7 +159,9 @@ void main() {
     );
   });
 
-  testWidgets('settings with tilt steering lays out (no joystick row)', (tester) async {
+  testWidgets('settings with tilt steering lays out (no joystick row)', (
+    tester,
+  ) async {
     FlightTuning.tilt = true;
     addTearDown(() => FlightTuning.tilt = false);
     await each(
@@ -161,7 +172,11 @@ void main() {
     );
     expect(find.text('Tilt mode'), findsOneWidget);
     expect(find.text('Steer with'), findsOneWidget);
-    expect(find.text('Joystick'), findsNothing, reason: 'no stick settings under tilt');
+    expect(
+      find.text('Joystick'),
+      findsNothing,
+      reason: 'no stick settings under tilt',
+    );
   });
 
   testWidgets('crash screen with every help option fits', (tester) async {
@@ -245,13 +260,20 @@ void main() {
     }
   });
 
-  testWidgets("a world's first briefing opens its chapter, once", (tester) async {
+  testWidgets("a world's first briefing opens its chapter, once", (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({'save_v2': true, 'save_v3': true});
     await ProgressService.init();
-    Widget briefing() => MissionBriefingOverlay(game: NarrowHaulGame()..briefingLevel = 0);
+    Widget briefing() =>
+        MissionBriefingOverlay(game: NarrowHaulGame()..briefingLevel = 0);
     await pump(tester, _sizes.first, 1, briefing());
     expect(find.byKey(const ValueKey('chapter-card')), findsOneWidget);
-    expect(find.text('// OPERATION LIFELINE'), findsOneWidget, reason: 'prologue first');
+    expect(
+      find.text('// OPERATION LIFELINE'),
+      findsOneWidget,
+      reason: 'prologue first',
+    );
     await tester.tap(find.text('SKIP'));
     await tester.pumpAndSettle();
     expect(find.text('LAUNCH'), findsOneWidget);
@@ -264,11 +286,24 @@ void main() {
 
   testWidgets('the logbook mission log replays a read chapter', (tester) async {
     await ProgressService.instance.markStorySeen('intro_tutorial');
-    await pump(tester, _sizes.first, 1, PilotLogbookOverlay(game: NarrowHaulGame()));
-    final log = find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first;
+    await pump(
+      tester,
+      _sizes.first,
+      1,
+      PilotLogbookOverlay(game: NarrowHaulGame()),
+    );
+    final log = find
+        .descendant(
+          of: find.byType(ListView).first,
+          matching: find.byType(Scrollable),
+        )
+        .first;
     final row = find.text('Training Grounds');
     await tester.scrollUntilVisible(row, 100, scrollable: log);
-    expect(find.text('// MISSION LOG  1/${LevelRegistry.worlds.length * 2}'), findsOneWidget);
+    expect(
+      find.text('// MISSION LOG  1/${LevelRegistry.worlds.length * 2}'),
+      findsOneWidget,
+    );
     await tester.tap(row);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('chapter-card')), findsOneWidget);
@@ -277,7 +312,9 @@ void main() {
     expect(find.byKey(const ValueKey('chapter-card')), findsNothing);
   });
 
-  testWidgets('a paid Expedition briefing sells the Full Game and fits', (tester) async {
+  testWidgets('a paid Expedition briefing sells the Full Game and fits', (
+    tester,
+  ) async {
     final paid = [
       for (var i = 0; i < LevelRegistry.totalLevels; i++)
         if (LevelRegistry.needsFullGame(i)) i,
@@ -288,7 +325,9 @@ void main() {
     await each(
       tester,
       'briefing (Full Game)',
-      () => MissionBriefingOverlay(game: NarrowHaulGame()..briefingLevel = paid.first),
+      () => MissionBriefingOverlay(
+        game: NarrowHaulGame()..briefingLevel = paid.first,
+      ),
     );
     expect(find.byKey(const ValueKey('buy-full-game')), findsOneWidget);
     expect(find.text('LAUNCH'), findsNothing);
@@ -334,22 +373,34 @@ void main() {
     expect(find.text('LAUNCH'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('ship-picker')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('pick-more')), findsNothing, reason: 'owns all');
+    expect(
+      find.byKey(const ValueKey('pick-more')),
+      findsNothing,
+      reason: 'owns all',
+    );
     expect(find.byKey(const ValueKey('pick-mule')), findsOneWidget);
   });
 
-  testWidgets('Garage ships tab fits and buys a ship with coins', (tester) async {
+  testWidgets('Garage ships tab fits and buys a ship with coins', (
+    tester,
+  ) async {
     await each(
       tester,
       'garage ships',
-      () => GarageOverlay(game: NarrowHaulGame(), initialTab: GarageOverlay.shipsTab),
+      () => GarageOverlay(
+        game: NarrowHaulGame(),
+        initialTab: GarageOverlay.shipsTab,
+      ),
       mustNotScroll: false,
     );
     expect(find.text('Mission ship'), findsOneWidget);
     final coins = ProgressService.instance.getCosmeticCurrency();
     // The cheapest ship this pilot doesn't own yet.
-    final locked = FleetService.fleet.where((s) => !FleetService.owns(s.id)).toList()
-      ..sort((a, b) => kShipCoinPrice[a.id]!.compareTo(kShipCoinPrice[b.id]!));
+    final locked =
+        FleetService.fleet.where((s) => !FleetService.owns(s.id)).toList()
+          ..sort(
+            (a, b) => kShipCoinPrice[a.id]!.compareTo(kShipCoinPrice[b.id]!),
+          );
     final ship = locked.first;
     final price = kShipCoinPrice[ship.id]!;
     expect(coins, greaterThanOrEqualTo(price));
@@ -417,30 +468,40 @@ void main() {
     expect(map.pixels, lessThan(50), reason: '${first.name} at the start');
   });
 
-  testWidgets('every Garage tab lays out (liveries, tow gear, handling, armory)', (
-    tester,
-  ) async {
-    for (final size in _sizes) {
-      for (final scale in [1.0, 1.3]) {
-        await pump(tester, size, scale, GarageOverlay(game: NarrowHaulGame()));
-        expect(tester.takeException(), isNull, reason: 'garage at $size ×$scale');
-        for (final (tab, icon) in const [
-          ('tow gear', Icons.link_rounded),
-          ('handling', Icons.tune_rounded),
-          ('plumes', Icons.local_fire_department_outlined),
-          ('armory', Icons.gps_fixed_rounded),
-        ]) {
-          await tester.tap(find.byIcon(icon).first);
-          await tester.pump(const Duration(milliseconds: 400));
+  testWidgets(
+    'every Garage tab lays out (liveries, tow gear, handling, armory)',
+    (tester) async {
+      for (final size in _sizes) {
+        for (final scale in [1.0, 1.3]) {
+          await pump(
+            tester,
+            size,
+            scale,
+            GarageOverlay(game: NarrowHaulGame()),
+          );
           expect(
             tester.takeException(),
             isNull,
-            reason: 'garage $tab at $size ×$scale',
+            reason: 'garage at $size ×$scale',
           );
+          for (final (tab, icon) in const [
+            ('tow gear', Icons.link_rounded),
+            ('handling', Icons.tune_rounded),
+            ('plumes', Icons.local_fire_department_outlined),
+            ('armory', Icons.gps_fixed_rounded),
+          ]) {
+            await tester.tap(find.byIcon(icon).first);
+            await tester.pump(const Duration(milliseconds: 400));
+            expect(
+              tester.takeException(),
+              isNull,
+              reason: 'garage $tab at $size ×$scale',
+            );
+          }
         }
       }
-    }
-  });
+    },
+  );
 
   testWidgets('full-screen menus lay out', (tester) async {
     await each(
@@ -513,7 +574,8 @@ void main() {
     tester,
   ) async {
     await pump(tester, _sizes.first, 1, MenuOverlay(game: NarrowHaulGame()));
-    int newsCount() => GarageNotices.current().fresh.length + FleetService.fresh.length;
+    int newsCount() =>
+        GarageNotices.current().fresh.length + FleetService.fresh.length;
     final news = newsCount();
     expect(news, greaterThan(0));
     expect(find.text('$news NEW'), findsOneWidget);
@@ -536,39 +598,50 @@ void main() {
     expect(find.textContaining(' NEW'), findsNothing);
   });
 
-  testWidgets('Garage asks before spending coins, and says why when it can\'t', (
-    tester,
-  ) async {
-    await pump(tester, _sizes.first, 1, GarageOverlay(game: NarrowHaulGame()));
-    await tester.tap(find.byIcon(Icons.link_rounded).first);
-    await tester.pump(const Duration(milliseconds: 400));
-    // Tow Chain: affordable → confirm first, nothing spent yet.
-    await tester.tap(find.text('Tow Chain'));
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(find.textContaining('BUY · 80'), findsOneWidget);
-    expect(ProgressService.instance.getCosmeticCurrency(), 1240);
-    await tester.tap(find.textContaining('BUY · 80'));
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(ProgressService.instance.getCosmeticCurrency(), 1160);
-    expect(
-      CosmeticsService.getSavedEquippedId(CosmeticsService.catRope),
-      'rope_chain',
-    );
+  testWidgets(
+    'Garage asks before spending coins, and says why when it can\'t',
+    (tester) async {
+      await pump(
+        tester,
+        _sizes.first,
+        1,
+        GarageOverlay(game: NarrowHaulGame()),
+      );
+      await tester.tap(find.byIcon(Icons.link_rounded).first);
+      await tester.pump(const Duration(milliseconds: 400));
+      // Tow Chain: affordable → confirm first, nothing spent yet.
+      await tester.tap(find.text('Tow Chain'));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.textContaining('BUY · 80'), findsOneWidget);
+      expect(ProgressService.instance.getCosmeticCurrency(), 1240);
+      await tester.tap(find.textContaining('BUY · 80'));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(ProgressService.instance.getCosmeticCurrency(), 1160);
+      expect(
+        CosmeticsService.getSavedEquippedId(CosmeticsService.catRope),
+        'rope_chain',
+      );
 
-    // Out of coins: the tap explains the shortfall.
-    await ProgressService.instance.spendCosmeticCurrency(1160 - 10);
-    await pump(tester, _sizes.first, 1, GarageOverlay(game: NarrowHaulGame()));
-    await tester.tap(find.byIcon(Icons.link_rounded).first);
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.scrollUntilVisible(
-      find.text('Magnetic Grapple'),
-      120,
-      scrollable: find.byType(Scrollable).last,
-    );
-    await tester.tap(find.text('Magnetic Grapple'));
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(find.textContaining('Need 190 more'), findsOneWidget);
-  });
+      // Out of coins: the tap explains the shortfall.
+      await ProgressService.instance.spendCosmeticCurrency(1160 - 10);
+      await pump(
+        tester,
+        _sizes.first,
+        1,
+        GarageOverlay(game: NarrowHaulGame()),
+      );
+      await tester.tap(find.byIcon(Icons.link_rounded).first);
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.scrollUntilVisible(
+        find.text('Magnetic Grapple'),
+        120,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.text('Magnetic Grapple'));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.textContaining('Need 190 more'), findsOneWidget);
+    },
+  );
 
   testWidgets('briefing shows the loadout and nudges unfitted gear', (
     tester,
@@ -583,5 +656,202 @@ void main() {
     expect(find.textContaining('Loadout: Steel Winch Cable'), findsOneWidget);
     expect(find.text('You own Long Line: not fitted'), findsOneWidget);
     expect(find.text('FIT GEAR'), findsOneWidget);
+  });
+
+  // German runs ~30% longer than English: every screen again in `de` on the
+  // phone sizes, with the same no-overflow / no-scroll rules.
+  group('German', () {
+    setUp(() {
+      locale = const Locale('de');
+      sizes = const [Size(844, 390), Size(667, 375), Size(568, 320)];
+    });
+    tearDown(() {
+      locale = const Locale('en');
+      sizes = _sizes;
+    });
+
+    testWidgets('hangar, pause and settings', (tester) async {
+      await each(tester, 'de menu', () => MenuOverlay(game: NarrowHaulGame()));
+      expect(find.text('LAUNCH'), findsNothing, reason: 'in German');
+      await each(
+        tester,
+        'de pause',
+        () => PauseOverlay(game: NarrowHaulGame()),
+      );
+      await each(
+        tester,
+        'de settings',
+        () => SettingsOverlay(game: NarrowHaulGame()),
+        mustNotScroll: false,
+      );
+      FlightTuning.tilt = true;
+      addTearDown(() => FlightTuning.tilt = false);
+      await each(
+        tester,
+        'de settings tilt',
+        () => SettingsOverlay(game: NarrowHaulGame()),
+        mustNotScroll: false,
+      );
+    });
+
+    testWidgets('crash and result screens', (tester) async {
+      final caveIndex = LevelRegistry.flat.indexWhere((d) => d is CaveLevelDef);
+      final def = LevelRegistry.defAt(caveIndex);
+      final json =
+          jsonDecode(
+                File('assets/routes/${def.saveId}.json').readAsStringSync(),
+              )
+              as Map<String, dynamic>;
+      NarrowHaulGame crashed() {
+        final g = NarrowHaulGame()
+          ..levelIndex = caveIndex
+          ..runState = RunState.gameOver
+          ..lastCrashKind = CrashKind.noseDown
+          ..currentRoute = FlightRoute.fromJson(json);
+        g.text.setLocale(locale);
+        for (var i = 0; i < 3; i++) {
+          g.crashStreak.onCrash(def.saveId);
+        }
+        return g;
+      }
+
+      await each(tester, 'de gameOver', () => GameOverOverlay(game: crashed()));
+      final t = lookupAppLocalizations(locale);
+      NarrowHaulGame won() => NarrowHaulGame()
+        ..levelIndex = 3
+        ..runState = RunState.won
+        ..lastLevelStars = 2
+        ..lastLevelTimeSeconds = 74.2
+        ..lastLevelFuelFraction = 0.31
+        ..lastRunReward = RunReward(
+          xp: XpBreakdown([
+            XpLine(t.xpFirstDelivery, 60),
+            XpLine(t.xpNewStars(2), 60),
+            XpLine(t.xpCleanFlight, 15),
+            XpLine(t.xpPersonalBest, 20),
+            XpLine(t.xpAchievement('First Flight'), 100),
+            XpLine(t.xpAchievement('First Delivery'), 100),
+          ]),
+          xpBefore: 6000,
+          xpAfter: 6355,
+          currency: 45,
+          newAchievements: [AchievementService.all.first],
+          personalBest: true,
+          previousBestTime: 81.9,
+          newFlawless: true,
+        );
+      await each(
+        tester,
+        'de levelComplete',
+        () => LevelCompleteOverlay(game: won()),
+      );
+      await ProgressService.instance.setXp(2600);
+      await each(
+        tester,
+        'de rankUp',
+        () => RankUpOverlay(
+          game: NarrowHaulGame()
+            ..lastRunReward = RunReward(
+              xp: XpBreakdown([XpLine(t.xpFirstDelivery, 200)]),
+              xpBefore: 2400,
+              xpAfter: 2600,
+              currency: 50,
+              newAchievements: const [],
+            ),
+        ),
+      );
+    });
+
+    testWidgets('briefings', (tester) async {
+      var busiest = 0;
+      for (var i = 0; i < LevelRegistry.totalLevels; i++) {
+        if (briefingFacts(i).length > briefingFacts(busiest).length) {
+          busiest = i;
+        }
+      }
+      final def = LevelRegistry.defAt(busiest);
+      await ProgressService.instance.setRouteUnlocked(def.saveId);
+      await ProgressService.instance.saveStarsById(def.saveId, 2);
+      await each(
+        tester,
+        'de briefing',
+        () => MissionBriefingOverlay(
+          game: NarrowHaulGame()..briefingLevel = busiest,
+        ),
+      );
+      await each(
+        tester,
+        'de daily briefing',
+        () => MissionBriefingOverlay(
+          game: NarrowHaulGame()
+            ..briefingDaily = true
+            ..briefingLevel = DailyChallengeConfig.peekToday(
+              NarrowHaulGame.dailyLevelIndices(),
+            ).$1,
+        ),
+      );
+      final paid = [
+        for (var i = 0; i < LevelRegistry.totalLevels; i++)
+          if (LevelRegistry.needsFullGame(i)) i,
+      ];
+      await ProgressService.instance.markStorySeen('intro_expeditions');
+      await each(
+        tester,
+        'de briefing (Full Game)',
+        () => MissionBriefingOverlay(
+          game: NarrowHaulGame()..briefingLevel = paid.first,
+        ),
+      );
+    });
+
+    testWidgets('full-screen menus and every Garage tab', (tester) async {
+      await each(
+        tester,
+        'de levelSelect',
+        () => LevelSelectOverlay(game: NarrowHaulGame()),
+      );
+      await each(
+        tester,
+        'de achievements',
+        () => AchievementsOverlay(game: NarrowHaulGame()),
+        mustNotScroll: false,
+      );
+      await each(
+        tester,
+        'de logbook',
+        () => PilotLogbookOverlay(game: NarrowHaulGame()),
+        mustNotScroll: false,
+      );
+      for (final size in sizes) {
+        for (final scale in [1.0, 1.3]) {
+          await pump(
+            tester,
+            size,
+            scale,
+            GarageOverlay(game: NarrowHaulGame()),
+          );
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: 'de garage at $size ×$scale',
+          );
+          for (final icon in const [
+            Icons.flight_rounded,
+            Icons.link_rounded,
+            Icons.tune_rounded,
+            Icons.local_fire_department_outlined,
+            Icons.gps_fixed_rounded,
+          ]) {
+            await tester.tap(find.byIcon(icon).first);
+            await tester.pump(const Duration(milliseconds: 400));
+            expect(
+              tester.takeException(),
+              isNull,
+              reason: 'de garage $icon at $size ×$scale',
+            );
+          }
+        }
+      }
+    });
   });
 }

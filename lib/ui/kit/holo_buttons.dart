@@ -454,7 +454,12 @@ class HoloChip extends StatelessWidget {
           ?leading,
           if (icon case final icon?) Icon(icon, size: 15, color: color),
           if (leading != null || icon != null) const SizedBox(width: 6),
-          Text(label, style: hudLabel(11.5, color: color, spacing: 1.2)),
+          Flexible(
+            child: MarqueeText(
+              label,
+              style: hudLabel(11.5, color: color, spacing: 1.2),
+            ),
+          ),
           if (onTap != null) ...[
             const SizedBox(width: 2),
             Icon(Icons.expand_more_rounded, size: 14, color: color),
