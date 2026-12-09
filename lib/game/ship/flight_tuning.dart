@@ -92,6 +92,17 @@ enum CameraMode {
       podFraming: true,
       zoomMul: 0.85,
     ),
+  ),
+
+  /// The 80s cave-flyer camera (Thrust, Oids): one zoom, no lead, and a
+  /// window about 30% of the reference view (≈ 30 × 14 m): the ship moves
+  /// freely inside it and the view scrolls only by what it pushes past an
+  /// edge, so hovering and tow swing never move the cave. Still, like
+  /// Centred, so it gets no close-ups.
+  classic(
+    'Classic',
+    'Still view, scrolls only at the screen edge',
+    CameraProfile(windowX: 4.5, windowY: 2.1),
   );
 
   const CameraMode(this.label, this.blurb, this.profile);

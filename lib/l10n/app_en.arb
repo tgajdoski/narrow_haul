@@ -133,6 +133,11 @@
     "description": "Camera mode name, short chip label."
   },
   "settingsCameraWideBlurb": "See more of the cave, smaller ship",
+  "settingsCameraClassic": "Classic",
+  "@settingsCameraClassic": {
+    "description": "Camera mode name, short chip label. The 80s cave-flyer camera: a still view that scrolls only when the ship nears the screen edge."
+  },
+  "settingsCameraClassicBlurb": "Still view, scrolls only at the screen edge",
   "settingsZoom": "Zoom",
   "settingsZoomBlurb": "Pinch with two fingers in flight (mouse wheel or + / −)",
   "settingsZoomBlurbReset": "Tap to reset · pinch with two fingers in flight",
@@ -2352,5 +2357,255 @@
   "garageEarnedOnly": "Earned",
   "@garageEarnedOnly": {
     "description": "Garage tile tag on an item that can't be bought, only earned (e.g. the Dispatch Ace livery). Short, after a lock icon."
+  },
+  "reminderChannelName": "Mission reminders",
+  "@reminderChannelName": {
+    "description": "Android notification channel name (Settings → Notifications) for return reminders. Short."
+  },
+  "reminderChannelDesc": "Daily dispatch, streaks and the next relief run",
+  "@reminderChannelDesc": {
+    "description": "Android notification channel description. 'Daily dispatch' is the daily challenge; a 'relief run' is a mission."
+  },
+  "reminderStreakTitle": "{days}-day streak",
+  "@reminderStreakTitle": {
+    "description": "Reminder notification title after 'OPS · ': the daily-challenge streak, {days} days in a row (always 3 or more).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderStreakBodyA": "Today's dispatch keeps it alive. One flight.",
+  "@reminderStreakBodyA": {
+    "description": "Reminder body: flying today's daily challenge keeps the streak going."
+  },
+  "reminderStreakBodyB": "One dispatch today and the streak holds at {next}.",
+  "@reminderStreakBodyB": {
+    "description": "Reminder body: {next} is the streak length after today's daily.",
+    "placeholders": {
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderStalledRoute": "Still waiting on that run, pilot. The route guide is ready when you are.",
+  "@reminderStalledRoute": {
+    "description": "Reminder body for a mission the player tried and hasn't cleared; its route guide is unlocked."
+  },
+  "reminderStalledRetry": "Still waiting on that run, pilot. Tank's full for another try.",
+  "@reminderStalledRetry": {
+    "description": "Reminder body for a mission the player tried and hasn't cleared."
+  },
+  "reminderGateTitle": "{count, plural, =1{1 star} other{{count} stars}} to {place}",
+  "@reminderGateTitle": {
+    "description": "Reminder title after 'OPS · ': stars still needed to open the next world; {place} is its settlement name (stays English).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderGateBodyA": "Fly a cleared mission again on less fuel and {place} opens.",
+  "@reminderGateBodyA": {
+    "description": "Reminder body: replaying a finished mission with less fuel earns stars that open {place} (a settlement name).",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderGateBodyB": "A better score on any cleared mission and {place} opens up.",
+  "@reminderGateBodyB": {
+    "description": "Reminder body: a better star rating on a finished mission opens {place} (a settlement name).",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderGearTitle": "Hangar note",
+  "@reminderGearTitle": {
+    "description": "Reminder title after 'OPS · ': a note about gear in the Garage."
+  },
+  "reminderGearBodyA": "You have the coins for the {gear}. The Garage is holding it for you.",
+  "@reminderGearBodyA": {
+    "description": "Reminder body: {gear} is a tow gear or handling kit name (stays English).",
+    "placeholders": {
+      "gear": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderGearBodyB": "The {gear} is in reach. The Garage is holding it for you.",
+  "@reminderGearBodyB": {
+    "description": "Reminder body: {gear} is a tow gear or handling kit name (stays English).",
+    "placeholders": {
+      "gear": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderContractsTitle": "Relief requests",
+  "@reminderContractsTitle": {
+    "description": "Reminder title after 'OPS · ': the three daily tasks (contracts). Same term as menuReliefRequests."
+  },
+  "reminderContractsBodyA": "Three new requests on the board. Bonus XP for all three.",
+  "@reminderContractsBodyA": {
+    "description": "Reminder body about the three daily tasks."
+  },
+  "reminderContractsBodyB": "New relief requests are up. Clear all three for a bonus.",
+  "@reminderContractsBodyB": {
+    "description": "Reminder body about the three daily tasks."
+  },
+  "reminderDailyTitle": "Daily dispatch",
+  "@reminderDailyTitle": {
+    "description": "Reminder title after 'OPS · ': the daily challenge. Same term as hudDailyDispatch."
+  },
+  "reminderDailyBodyA": "A new relief run is posted. One flight, today only.",
+  "@reminderDailyBodyA": {
+    "description": "Reminder body about the daily challenge."
+  },
+  "reminderDailyBodyB": "Today's dispatch is up: one run, one twist, today only.",
+  "@reminderDailyBodyB": {
+    "description": "Reminder body about the daily challenge ('twist' = today's modifier)."
+  },
+  "reminderExpeditionBody": "Expedition: {brief}",
+  "@reminderExpeditionBody": {
+    "description": "Reminder body for the free Expedition; {brief} is its story brief (stays English).",
+    "placeholders": {
+      "brief": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderFarewellBodyA": "{place} is holding your next run: {cargo}.",
+  "@reminderFarewellBodyA": {
+    "description": "Last reminder: {place} is a settlement, {cargo} the next mission's cargo (both stay English).",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "cargo": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderFarewellBodyB": "The Narrows still need pilots. {cargo} is waiting at {place}.",
+  "@reminderFarewellBodyB": {
+    "description": "Last reminder: 'the Narrows' is the game's setting (proper name). {cargo} and {place} stay English.",
+    "placeholders": {
+      "cargo": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "storySkip": "Skip",
+  "@storySkip": {
+    "description": "Story chapter card button: skip the remaining pages. Very short."
+  },
+  "storyNext": "Next",
+  "@storyNext": {
+    "description": "Story chapter card button: next page. Very short."
+  },
+  "storyContinue": "Continue",
+  "@storyContinue": {
+    "description": "Story chapter card button on the last page. Short."
+  },
+  "storyChapter": "Chapter {n}",
+  "@storyChapter": {
+    "description": "Story chapter card kicker: the world's chapter number.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "storyChapterComplete": "Chapter {n} complete",
+  "@storyChapterComplete": {
+    "description": "Story chapter card kicker on a world's ending.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "storyActTwo": "Act II",
+  "@storyActTwo": {
+    "description": "Story chapter card kicker for the Expeditions (the story's second act). Roman numeral."
+  },
+  "storyActTwoComplete": "Act II complete",
+  "@storyActTwoComplete": {
+    "description": "Story chapter card kicker at the end of the second act."
+  },
+  "storyOperationLifeline": "Operation Lifeline",
+  "@storyOperationLifeline": {
+    "description": "Story chapter card kicker on the first chapter: the story's name. 'Lifeline' is a proper name: keep it, translate 'Operation'."
+  },
+  "dailyStandardRun": "Standard Run",
+  "@dailyStandardRun": {
+    "description": "Daily challenge modifier name: no modifier. Short."
+  },
+  "dailyStandardRunDesc": "Normal physics.",
+  "@dailyStandardRunDesc": {
+    "description": "Daily challenge modifier description."
+  },
+  "dailyLowGravity": "Low Gravity",
+  "@dailyLowGravity": {
+    "description": "Daily challenge modifier name. Short."
+  },
+  "dailyLowGravityDesc": "Half gravity — floatier flight.",
+  "@dailyLowGravityDesc": {
+    "description": "Daily challenge modifier description."
+  },
+  "dailyHeavyHaul": "Heavy Haul",
+  "@dailyHeavyHaul": {
+    "description": "Daily challenge modifier name (stronger gravity). Short."
+  },
+  "dailyHeavyHaulDesc": "Extra gravity — heavier control.",
+  "@dailyHeavyHaulDesc": {
+    "description": "Daily challenge modifier description."
+  },
+  "dailyFuelCrisis": "Fuel Crisis",
+  "@dailyFuelCrisis": {
+    "description": "Daily challenge modifier name. Short."
+  },
+  "dailyFuelCrisisDesc": "Twice the fuel burn rate.",
+  "@dailyFuelCrisisDesc": {
+    "description": "Daily challenge modifier description."
+  },
+  "dailyFuelRich": "Fuel Rich",
+  "@dailyFuelRich": {
+    "description": "Daily challenge modifier name (fuel lasts longer). Short."
+  },
+  "dailyFuelRichDesc": "Half the fuel burn rate.",
+  "@dailyFuelRichDesc": {
+    "description": "Daily challenge modifier description."
+  },
+  "dailyTestFlight": "Test Flight",
+  "@dailyTestFlight": {
+    "description": "Daily challenge type: fly a different ship. A game term, kept as 'Test Flight' in factsTestFlight."
+  },
+  "dailyTestFlightDesc": "Fly the {ship} today.",
+  "@dailyTestFlightDesc": {
+    "description": "Test Flight daily description; {ship} is a ship name (stays English). The ship's blurb follows.",
+    "placeholders": {
+      "ship": {
+        "type": "String"
+      }
+    }
+  },
+  "dailySalvageChaos": "Salvage Chaos",
+  "@dailySalvageChaos": {
+    "description": "Daily challenge modifier name: three mystery caches. Short."
+  },
+  "dailySalvageChaosDesc": "Three mystery caches. Boon or curse: 50/50.",
+  "@dailySalvageChaosDesc": {
+    "description": "Daily challenge modifier description. Boon/curse as in hudSalvageBoon/hudSalvageCurse."
   }
 }

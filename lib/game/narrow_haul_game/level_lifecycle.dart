@@ -514,7 +514,7 @@ extension GameLevelLifecycle on NarrowHaulGame {
     _levelIntro?.show(
       title: currentLevelDef.name,
       subtitle: isChallengeMode
-          ? strings.hudDailyDispatch(activeChallengeConfig?.modifierName ?? '')
+          ? strings.hudDailyDispatch(activeChallengeConfig?.nameIn(strings) ?? '')
           : '${levelWorld.name} · ${indexInWorld + 1}/${levelWorld.levels.length}',
       accent: theme.uiAccent,
       note: [
@@ -528,7 +528,7 @@ extension GameLevelLifecycle on NarrowHaulGame {
     final info = _levelInfoHud;
     if (info == null) return;
     final challengeTag = isChallengeMode
-        ? ' [${activeChallengeConfig?.modifierName ?? ''}]'
+        ? ' [${activeChallengeConfig?.nameIn(strings) ?? ''}]'
         : '';
     final (world, indexInWorld) = LevelRegistry.worldOf(levelIndex);
     final leg = isExpeditionRun ? ' · ${strings.hudLeg(legIndex + 1, legCount)}' : '';

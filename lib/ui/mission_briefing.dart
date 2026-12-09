@@ -78,7 +78,7 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
     // A world's first mission opens its story chapter, once per save.
     final chapter = daily || inWorld != 0 || _chapterRead
         ? null
-        : Chapter.intro(world);
+        : Chapter.intro(world, strings: s);
     if (chapter != null && chapter.unseen) {
       return ChapterCard(
         chapter: chapter,
@@ -135,13 +135,11 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay> {
 
     final title = daily
         ? s.briefingDailyTitle(
-            testFlight
-                ? DailyChallengeConfig.testFlightName
-                : config!.modifierName,
+            testFlight ? s.dailyTestFlight : config!.nameIn(s),
           )
         : s.briefingMissionTitle(inWorld + 1, world.name);
     final note = daily
-        ? (testFlight ? s.briefingTestFlightNote : config!.modifierDesc)
+        ? (testFlight ? s.briefingTestFlightNote : config!.descIn(s))
         : newShip
         ? ship.blurb
         : null;

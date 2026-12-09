@@ -694,6 +694,20 @@ void main() {
       );
     });
 
+    testWidgets('story chapter card chrome', (tester) async {
+      final t = lookupAppLocalizations(locale);
+      final first = LevelRegistry.worlds.first;
+      final last = LevelRegistry.worlds.last;
+      for (final c in [
+        Chapter.intro(first, strings: t)!,
+        Chapter.outro(first, strings: t)!,
+        Chapter.outro(last, strings: t)!,
+      ]) {
+        await each(tester, 'de ${c.key}', () => ChapterCard(chapter: c, onDone: () {}));
+      }
+      expect(Chapter.outro(last, strings: t)!.kicker, 'Akt II abgeschlossen');
+    });
+
     testWidgets('crash and result screens', (tester) async {
       final caveIndex = LevelRegistry.flat.indexWhere((d) => d is CaveLevelDef);
       final def = LevelRegistry.defAt(caveIndex);

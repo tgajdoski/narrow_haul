@@ -219,7 +219,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
               const SizedBox(height: 3),
               Text(
                 isChallengeMode
-                    ? game.activeChallengeConfig?.modifierDesc ?? ''
+                    ? game.activeChallengeConfig?.descIn(s) ?? ''
                     : storyFor(game.currentLevelDef.saveId)?.debrief ??
                           s.resultDelivered(game.currentLevelDef.name),
                 // The story's debrief gets a second line where there's room.
@@ -653,15 +653,19 @@ class XpSummary extends StatelessWidget {
     AppLocalizations? strings,
   }) {
     final s = strings ?? kEnglishStrings;
-    const prefix = 'Achievement: ';
-    final achievements = lines.where((l) => l.label.startsWith(prefix));
+    // The lines were labelled with `xpAchievement` in the language of the
+    // delivery; match that prefix (and English, in case the language changed
+    // since), never a hardcoded English one.
+    final prefixes = {s.xpAchievement(''), kEnglishStrings.xpAchievement('')};
+    bool isAchievement(XpLine l) => prefixes.any(l.label.startsWith);
+    final achievements = lines.where(isAchievement);
     var out = lines;
     if (achievements.length >= 2) {
       final total = achievements.fold<int>(0, (sum, l) => sum + l.xp);
       out = <XpLine>[];
       var added = false;
       for (final l in lines) {
-        if (!l.label.startsWith(prefix)) {
+        if (!isAchievement(l)) {
           out.add(l);
         } else if (!added) {
           out.add(

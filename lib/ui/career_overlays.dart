@@ -172,8 +172,8 @@ class _PilotLogbookOverlayState extends State<PilotLogbookOverlay> {
     // The story so far: every world's intro and outro (docs/STORY.md).
     final chapters = [
       for (final w in LevelRegistry.worlds) ...[
-        ?Chapter.intro(w),
-        ?Chapter.outro(w),
+        ?Chapter.intro(w, strings: s),
+        ?Chapter.outro(w, strings: s),
       ],
     ];
 

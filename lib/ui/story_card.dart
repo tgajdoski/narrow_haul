@@ -7,6 +7,7 @@ import 'package:narrow_haul/game/services/audio_service.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/story/story.dart';
 import 'package:narrow_haul/game/story/story_act1.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 
 /// A story chapter card (docs/STORY.md): a world's intro before its first
@@ -30,25 +31,33 @@ class Chapter {
   final Color accent;
 
   /// Chapter [world]'s intro (Training Grounds opens with the prologue).
-  static Chapter? intro(WorldDef world) => _of(world, outro: false);
+  /// The kicker is in [strings]' language (default English).
+  static Chapter? intro(WorldDef world, {AppLocalizations? strings}) =>
+      _of(world, outro: false, strings: strings);
 
   /// Chapter [world]'s outro.
-  static Chapter? outro(WorldDef world) => _of(world, outro: true);
+  static Chapter? outro(WorldDef world, {AppLocalizations? strings}) =>
+      _of(world, outro: true, strings: strings);
 
-  static Chapter? _of(WorldDef world, {required bool outro}) {
+  static Chapter? _of(
+    WorldDef world, {
+    required bool outro,
+    AppLocalizations? strings,
+  }) {
     final story = worldStoryFor(world.id);
     if (story == null) return null;
+    final s = strings ?? kEnglishStrings;
     final n = LevelRegistry.worlds.indexOf(world) + 1;
     final first = n == 1 && !outro;
     return Chapter(
       key: '${outro ? 'outro' : 'intro'}_${world.id}',
       kicker: first
-          ? 'Operation Lifeline'
+          ? s.storyOperationLifeline
           : world.expedition
-          ? (outro ? 'Act II complete' : 'Act II')
+          ? (outro ? s.storyActTwoComplete : s.storyActTwo)
           : outro
-          ? 'Chapter $n complete'
-          : 'Chapter $n',
+          ? s.storyChapterComplete(n)
+          : s.storyChapter(n),
       title: world.name,
       byline: '${story.place} · ${story.contact}',
       pages: [if (first) ...kPrologue, ...(outro ? story.outro : story.intro)],
@@ -67,13 +76,14 @@ class ChapterCard extends StatefulWidget {
     super.key,
     required this.chapter,
     required this.onDone,
-    this.doneLabel = 'Continue',
+    this.doneLabel,
     @visibleForTesting this.initialPage = 0,
   });
 
   final Chapter chapter;
   final VoidCallback onDone;
-  final String doneLabel;
+  /// The last page's button (default *Continue*).
+  final String? doneLabel;
   final int initialPage;
 
   @override
@@ -93,12 +103,13 @@ class _ChapterCardState extends State<ChapterCard> {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.l10n;
     final footer = Row(
       children: [
         if (!_last) ...[
           Expanded(
             child: HoloButton(
-              label: 'Skip',
+              label: s.storySkip,
               variant: HoloVariant.ghost,
               sound: UiSound.back,
               onPressed: _done,
@@ -109,7 +120,7 @@ class _ChapterCardState extends State<ChapterCard> {
         Expanded(
           flex: 2,
           child: HoloButton.primary(
-            label: _last ? widget.doneLabel : 'Next',
+            label: _last ? widget.doneLabel ?? s.storyContinue : s.storyNext,
             icon: _last ? Icons.check_rounded : Icons.arrow_forward_rounded,
             accent: c.accent,
             height: 46,
@@ -181,8 +192,8 @@ class StoryChapterOverlay extends StatelessWidget {
     final chapter = world == null
         ? null
         : game.storyChapterIntro
-        ? Chapter.intro(world)
-        : Chapter.outro(world);
+        ? Chapter.intro(world, strings: context.l10n)
+        : Chapter.outro(world, strings: context.l10n);
     if (chapter == null) return const SizedBox.shrink();
     return ChapterCard(chapter: chapter, onDone: game.closeStoryOutro);
   }

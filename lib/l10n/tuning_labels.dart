@@ -52,6 +52,7 @@ String cameraLabel(AppLocalizations l, CameraMode m) => switch (m) {
   CameraMode.lookAhead => l.settingsCameraLookAhead,
   CameraMode.centered => l.settingsCameraCentred,
   CameraMode.wide => l.settingsCameraWide,
+  CameraMode.classic => l.settingsCameraClassic,
 };
 
 String cameraBlurb(AppLocalizations l, CameraMode m) => switch (m) {
@@ -59,4 +60,5 @@ String cameraBlurb(AppLocalizations l, CameraMode m) => switch (m) {
   CameraMode.lookAhead => l.settingsCameraLookAheadBlurb,
   CameraMode.centered => l.settingsCameraCentredBlurb,
   CameraMode.wide => l.settingsCameraWideBlurb,
+  CameraMode.classic => l.settingsCameraClassicBlurb,
 };

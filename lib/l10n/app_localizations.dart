@@ -405,6 +405,18 @@ abstract class AppLocalizations {
   /// **'See more of the cave, smaller ship'**
   String get settingsCameraWideBlurb;
 
+  /// Camera mode name, short chip label. The 80s cave-flyer camera: a still view that scrolls only when the ship nears the screen edge.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get settingsCameraClassic;
+
+  /// No description provided for @settingsCameraClassicBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Still view, scrolls only at the screen edge'**
+  String get settingsCameraClassicBlurb;
+
   /// No description provided for @settingsZoom.
   ///
   /// In en, this message translates to:
@@ -2810,6 +2822,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Earned'**
   String get garageEarnedOnly;
+
+  /// Android notification channel name (Settings → Notifications) for return reminders. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Mission reminders'**
+  String get reminderChannelName;
+
+  /// Android notification channel description. 'Daily dispatch' is the daily challenge; a 'relief run' is a mission.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily dispatch, streaks and the next relief run'**
+  String get reminderChannelDesc;
+
+  /// Reminder notification title after 'OPS · ': the daily-challenge streak, {days} days in a row (always 3 or more).
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day streak'**
+  String reminderStreakTitle(int days);
+
+  /// Reminder body: flying today's daily challenge keeps the streak going.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s dispatch keeps it alive. One flight.'**
+  String get reminderStreakBodyA;
+
+  /// Reminder body: {next} is the streak length after today's daily.
+  ///
+  /// In en, this message translates to:
+  /// **'One dispatch today and the streak holds at {next}.'**
+  String reminderStreakBodyB(int next);
+
+  /// Reminder body for a mission the player tried and hasn't cleared; its route guide is unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Still waiting on that run, pilot. The route guide is ready when you are.'**
+  String get reminderStalledRoute;
+
+  /// Reminder body for a mission the player tried and hasn't cleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Still waiting on that run, pilot. Tank\'s full for another try.'**
+  String get reminderStalledRetry;
+
+  /// Reminder title after 'OPS · ': stars still needed to open the next world; {place} is its settlement name (stays English).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}} to {place}'**
+  String reminderGateTitle(int count, String place);
+
+  /// Reminder body: replaying a finished mission with less fuel earns stars that open {place} (a settlement name).
+  ///
+  /// In en, this message translates to:
+  /// **'Fly a cleared mission again on less fuel and {place} opens.'**
+  String reminderGateBodyA(String place);
+
+  /// Reminder body: a better star rating on a finished mission opens {place} (a settlement name).
+  ///
+  /// In en, this message translates to:
+  /// **'A better score on any cleared mission and {place} opens up.'**
+  String reminderGateBodyB(String place);
+
+  /// Reminder title after 'OPS · ': a note about gear in the Garage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hangar note'**
+  String get reminderGearTitle;
+
+  /// Reminder body: {gear} is a tow gear or handling kit name (stays English).
+  ///
+  /// In en, this message translates to:
+  /// **'You have the coins for the {gear}. The Garage is holding it for you.'**
+  String reminderGearBodyA(String gear);
+
+  /// Reminder body: {gear} is a tow gear or handling kit name (stays English).
+  ///
+  /// In en, this message translates to:
+  /// **'The {gear} is in reach. The Garage is holding it for you.'**
+  String reminderGearBodyB(String gear);
+
+  /// Reminder title after 'OPS · ': the three daily tasks (contracts). Same term as menuReliefRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Relief requests'**
+  String get reminderContractsTitle;
+
+  /// Reminder body about the three daily tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Three new requests on the board. Bonus XP for all three.'**
+  String get reminderContractsBodyA;
+
+  /// Reminder body about the three daily tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'New relief requests are up. Clear all three for a bonus.'**
+  String get reminderContractsBodyB;
+
+  /// Reminder title after 'OPS · ': the daily challenge. Same term as hudDailyDispatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily dispatch'**
+  String get reminderDailyTitle;
+
+  /// Reminder body about the daily challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'A new relief run is posted. One flight, today only.'**
+  String get reminderDailyBodyA;
+
+  /// Reminder body about the daily challenge ('twist' = today's modifier).
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s dispatch is up: one run, one twist, today only.'**
+  String get reminderDailyBodyB;
+
+  /// Reminder body for the free Expedition; {brief} is its story brief (stays English).
+  ///
+  /// In en, this message translates to:
+  /// **'Expedition: {brief}'**
+  String reminderExpeditionBody(String brief);
+
+  /// Last reminder: {place} is a settlement, {cargo} the next mission's cargo (both stay English).
+  ///
+  /// In en, this message translates to:
+  /// **'{place} is holding your next run: {cargo}.'**
+  String reminderFarewellBodyA(String place, String cargo);
+
+  /// Last reminder: 'the Narrows' is the game's setting (proper name). {cargo} and {place} stay English.
+  ///
+  /// In en, this message translates to:
+  /// **'The Narrows still need pilots. {cargo} is waiting at {place}.'**
+  String reminderFarewellBodyB(String cargo, String place);
+
+  /// Story chapter card button: skip the remaining pages. Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get storySkip;
+
+  /// Story chapter card button: next page. Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get storyNext;
+
+  /// Story chapter card button on the last page. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get storyContinue;
+
+  /// Story chapter card kicker: the world's chapter number.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {n}'**
+  String storyChapter(int n);
+
+  /// Story chapter card kicker on a world's ending.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {n} complete'**
+  String storyChapterComplete(int n);
+
+  /// Story chapter card kicker for the Expeditions (the story's second act). Roman numeral.
+  ///
+  /// In en, this message translates to:
+  /// **'Act II'**
+  String get storyActTwo;
+
+  /// Story chapter card kicker at the end of the second act.
+  ///
+  /// In en, this message translates to:
+  /// **'Act II complete'**
+  String get storyActTwoComplete;
+
+  /// Story chapter card kicker on the first chapter: the story's name. 'Lifeline' is a proper name: keep it, translate 'Operation'.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation Lifeline'**
+  String get storyOperationLifeline;
+
+  /// Daily challenge modifier name: no modifier. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Run'**
+  String get dailyStandardRun;
+
+  /// Daily challenge modifier description.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal physics.'**
+  String get dailyStandardRunDesc;
+
+  /// Daily challenge modifier name. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Gravity'**
+  String get dailyLowGravity;
+
+  /// Daily challenge modifier description.
+  ///
+  /// In en, this message translates to:
+  /// **'Half gravity — floatier flight.'**
+  String get dailyLowGravityDesc;
+
+  /// Daily challenge modifier name (stronger gravity). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy Haul'**
+  String get dailyHeavyHaul;
+
+  /// Daily challenge modifier description.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra gravity — heavier control.'**
+  String get dailyHeavyHaulDesc;
+
+  /// Daily challenge modifier name. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel Crisis'**
+  String get dailyFuelCrisis;
+
+  /// Daily challenge modifier description.
+  ///
+  /// In en, this message translates to:
+  /// **'Twice the fuel burn rate.'**
+  String get dailyFuelCrisisDesc;
+
+  /// Daily challenge modifier name (fuel lasts longer). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel Rich'**
+  String get dailyFuelRich;
+
+  /// Daily challenge modifier description.
+  ///
+  /// In en, this message translates to:
+  /// **'Half the fuel burn rate.'**
+  String get dailyFuelRichDesc;
+
+  /// Daily challenge type: fly a different ship. A game term, kept as 'Test Flight' in factsTestFlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Flight'**
+  String get dailyTestFlight;
+
+  /// Test Flight daily description; {ship} is a ship name (stays English). The ship's blurb follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly the {ship} today.'**
+  String dailyTestFlightDesc(String ship);
+
+  /// Daily challenge modifier name: three mystery caches. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Salvage Chaos'**
+  String get dailySalvageChaos;
+
+  /// Daily challenge modifier description. Boon/curse as in hudSalvageBoon/hudSalvageCurse.
+  ///
+  /// In en, this message translates to:
+  /// **'Three mystery caches. Boon or curse: 50/50.'**
+  String get dailySalvageChaosDesc;
 }
 
 class _AppLocalizationsDelegate

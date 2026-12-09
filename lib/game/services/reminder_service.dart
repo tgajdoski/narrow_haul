@@ -13,6 +13,7 @@ import 'package:narrow_haul/game/services/reminder_plan.dart';
 import 'package:narrow_haul/game/story/story.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:narrow_haul/game/env.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 /// Return reminders as local notifications (Android/iOS only, no server).
 /// Opt-in: nothing is scheduled until the player says yes to the in-game
@@ -34,17 +35,25 @@ abstract final class ReminderService {
       (Platform.isAndroid || Platform.isIOS) &&
       !kInFlutterTest;
 
-  static const _channel = AndroidNotificationDetails(
-    'reminders',
-    'Mission reminders',
-    channelDescription: 'Daily dispatch, streaks and the next relief run',
-    importance: Importance.defaultImportance,
-    priority: Priority.defaultPriority,
-    icon: 'ic_stat_reminder',
+  /// The app's strings: the language picked in Settings, else the phone's.
+  static AppLocalizations get _strings => lookupAppLocalizations(
+    localeForCode(appLanguage.value) ??
+        resolveAppLocale(PlatformDispatcher.instance.locales),
   );
-  static const _details = NotificationDetails(
-    android: _channel,
-    iOS: DarwinNotificationDetails(),
+
+  /// The channel's name and description show in the phone's notification
+  /// settings, so they follow the app's language (Android updates them on
+  /// the next schedule).
+  static NotificationDetails _details(AppLocalizations s) => NotificationDetails(
+    android: AndroidNotificationDetails(
+      'reminders',
+      s.reminderChannelName,
+      channelDescription: s.reminderChannelDesc,
+      importance: Importance.defaultImportance,
+      priority: Priority.defaultPriority,
+      icon: 'ic_stat_reminder',
+    ),
+    iOS: const DarwinNotificationDetails(),
   );
 
   /// Once in `main()` after the save is loaded: notes the hour, picks up a
@@ -107,15 +116,18 @@ abstract final class ReminderService {
         _log('reschedule: off (enabled=${ProgressService.instance.remindersEnabled})');
         return;
       }
+      final strings = _strings;
+      final details = _details(strings);
       final plan = planReminders(
         _state(),
         debugSpacing: _debugSeconds > 0 ? const Duration(seconds: _debugSeconds) : null,
+        strings: strings,
       );
       for (final r in plan) {
         await _plugin.zonedSchedule(
           id: r.id,
           scheduledDate: tz.TZDateTime.from(r.at.toUtc(), tz.UTC),
-          notificationDetails: _details,
+          notificationDetails: details,
           // Inexact: no exact-alarm permission, the OS batches it.
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
           title: r.title,

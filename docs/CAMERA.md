@@ -40,6 +40,9 @@ To port it, copy `camera_director.dart`, build `CameraInputs` from your physics 
 | Look-ahead (default) | 0.4 s | – | – | – | – | 12% | yes | 1.0 |
 | Centred | – | – | – | – | – | – | – | 1.0 |
 | Wide | 0.3 s | – | 6% | – | – | 8% | yes | 0.85 |
+| Classic | – | – | – | – | – | – | – | 1.0 |
+
+**Classic** (2026-12-09) is the 80s cave-flyer camera (*Thrust*, *Oids*): one zoom, no lead and a camera window (`CameraProfile.windowX/Y`, 4.5 × 2.1 m half-size, about 30% of the reference view). The ship moves freely inside it and the view scrolls only by what the ship pushes past an edge, so hovering and tow swing never move the cave. It counts as still (`isStatic`), so like Centred it gets no close-ups. Tests: `test/camera_window_test.dart`.
 
 Tuned from the first iPhone test (2026-10-09): the first Dynamic numbers (22% / 15% out, 0.72 floor) felt too far out.
 

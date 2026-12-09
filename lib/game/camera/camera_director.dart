@@ -17,6 +17,8 @@ class CameraProfile {
     this.leadTime = 0.45,
     this.downBias = 0,
     this.deadZone = 0,
+    this.windowX = 0,
+    this.windowY = 0,
     this.speedLo = 1.0,
     this.speedHi = 3.5,
     this.speedZoomOut = 0,
@@ -46,6 +48,12 @@ class CameraProfile {
   /// Soft camera window: the ship can wander this far from the focus
   /// before the camera follows, so hover jitter doesn't move the view.
   final double deadZone;
+
+  /// Classic camera window (half-width / half-height, metres): the ship
+  /// moves freely inside this box and the view scrolls only by what it
+  /// pushes past an edge, as in the 80s cave flyers. 0 = no box.
+  final double windowX;
+  final double windowY;
 
   /// Speed band (m/s) over which [speedZoomOut] ramps in (smoothstep).
   final double speedLo;
@@ -260,6 +268,12 @@ class CameraDirector {
       final keep = len > p.deadZone ? (len - p.deadZone) / len : 0.0;
       ex *= keep;
       ey *= keep;
+    }
+    if (p.windowX > 0 || p.windowY > 0) {
+      double past(double e, double half) =>
+          e.abs() <= half ? 0 : e - half * e.sign;
+      ex = past(ex, p.windowX);
+      ey = past(ey, p.windowY);
     }
     final k = 1 - math.pow(1 - followPerFrame, dt * 60).toDouble();
     _x += ex * k;

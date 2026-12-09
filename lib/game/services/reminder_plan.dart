@@ -8,6 +8,8 @@
 // next mission's brief, the opening line of a world they've unlocked). Never
 // a debrief or a world's ending, never a purchase.
 
+import 'package:narrow_haul/l10n/l10n.dart';
+
 /// What a reminder is about. The name goes into analytics.
 enum ReminderKind {
   streak,
@@ -167,8 +169,14 @@ int reminderHour(List<int> playHours) {
 
 /// One reminder per slot in [kReminderDays], each about something different
 /// where possible. [debugSpacing] (device testing) fires slot k at
-/// (k + 1) × spacing from now instead.
-List<PlannedReminder> planReminders(ReminderState s, {Duration? debugSpacing}) {
+/// (k + 1) × spacing from now instead. The template text is in [strings]'
+/// language (default English); story lines stay as written.
+List<PlannedReminder> planReminders(
+  ReminderState s, {
+  Duration? debugSpacing,
+  AppLocalizations? strings,
+}) {
+  final t = strings ?? kEnglishStrings;
   final hour = reminderHour(s.playHours);
   final out = <PlannedReminder>[];
   final used = <ReminderKind>{};
@@ -184,9 +192,9 @@ List<PlannedReminder> planReminders(ReminderState s, {Duration? debugSpacing}) {
         if (fresh && used.contains(k)) continue;
         // A repeated kind tries its other wording.
         for (var variant = 0; variant < 2 && kind == null; variant++) {
-          final t = _text(s, k, slot, at, variant);
-          if (t == null || out.any((r) => r.title == t.$1 && r.body == t.$2)) continue;
-          (text, kind) = (t, k);
+          final line = _text(t, s, k, slot, at, variant);
+          if (line == null || out.any((r) => r.title == line.$1 && r.body == line.$2)) continue;
+          (text, kind) = (line, k);
         }
         if (kind != null) break;
       }
@@ -202,18 +210,22 @@ List<PlannedReminder> planReminders(ReminderState s, {Duration? debugSpacing}) {
 /// Title and body for [kind], or null when it doesn't apply. Kinds with
 /// several wordings pick one by date (so a regular doesn't see the same line
 /// every time), shifted by [variant] when that line is already in the plan.
-(String, String)? _text(ReminderState s, ReminderKind kind, int slot, DateTime at, int variant) {
+(String, String)? _text(
+  AppLocalizations t,
+  ReminderState s,
+  ReminderKind kind,
+  int slot,
+  DateTime at,
+  int variant,
+) {
   String pick(List<String> lines) => lines[(at.day + at.month * 31 + variant) % lines.length];
   switch (kind) {
     case ReminderKind.streak:
       final n = s.dailyStreak;
       if (slot != 0 || !s.dailyDoneToday || n < kReminderStreakMin) return null;
       return (
-        'OPS · $n-day streak',
-        pick([
-          "Today's dispatch keeps it alive. One flight.",
-          'One dispatch today and the streak holds at ${n + 1}.',
-        ]),
+        'OPS · ${t.reminderStreakTitle(n)}',
+        pick([t.reminderStreakBodyA, t.reminderStreakBodyB(n + 1)]),
       );
     case ReminderKind.stalled:
       final m = s.stalledMission;
@@ -221,11 +233,8 @@ List<PlannedReminder> planReminders(ReminderState s, {Duration? debugSpacing}) {
       return (
         '${m.from} · ${m.cargo}',
         s.stalledRouteReady
-            ? 'Still waiting on that run, pilot. The route guide is ready when you are.'
-            : pick([
-                "Still waiting on that run, pilot. Tank's full for another try.",
-                m.brief,
-              ]),
+            ? t.reminderStalledRoute
+            : pick([t.reminderStalledRetry, m.brief]),
       );
     case ReminderKind.mission:
       final m = s.nextMission;
@@ -238,45 +247,32 @@ List<PlannedReminder> planReminders(ReminderState s, {Duration? debugSpacing}) {
     case ReminderKind.gate:
       final g = s.gate;
       if (g == null || g.starsToGo < 1 || g.starsToGo > kReminderGateStars) return null;
-      final stars = g.starsToGo == 1 ? '1 star' : '${g.starsToGo} stars';
       return (
-        'OPS · $stars to ${g.place}',
-        pick([
-          'Fly a cleared mission again on less fuel and ${g.place} opens.',
-          'A better score on any cleared mission and ${g.place} opens up.',
-        ]),
+        'OPS · ${t.reminderGateTitle(g.starsToGo, g.place)}',
+        pick([t.reminderGateBodyA(g.place), t.reminderGateBodyB(g.place)]),
       );
     case ReminderKind.gear:
       final gear = s.affordableGear;
       if (gear == null) return null;
       return (
-        'OPS · Hangar note',
-        pick([
-          'You have the coins for the $gear. The Garage is holding it for you.',
-          'The $gear is in reach. The Garage is holding it for you.',
-        ]),
+        'OPS · ${t.reminderGearTitle}',
+        pick([t.reminderGearBodyA(gear), t.reminderGearBodyB(gear)]),
       );
     case ReminderKind.contracts:
       if (!s.contractsOpen) return null;
       return (
-        'OPS · Relief requests',
-        pick([
-          'Three new requests on the board. Bonus XP for all three.',
-          'New relief requests are up. Clear all three for a bonus.',
-        ]),
+        'OPS · ${t.reminderContractsTitle}',
+        pick([t.reminderContractsBodyA, t.reminderContractsBodyB]),
       );
     case ReminderKind.daily:
       return (
-        'OPS · Daily dispatch',
-        pick([
-          'A new relief run is posted. One flight, today only.',
-          "Today's dispatch is up: one run, one twist, today only.",
-        ]),
+        'OPS · ${t.reminderDailyTitle}',
+        pick([t.reminderDailyBodyA, t.reminderDailyBodyB]),
       );
     case ReminderKind.expedition:
       final e = s.expedition;
       if (e == null) return null;
-      return ('${e.from} · ${e.cargo}', 'Expedition: ${e.brief}');
+      return ('${e.from} · ${e.cargo}', t.reminderExpeditionBody(e.brief));
     case ReminderKind.farewell:
       final m = s.nextMission;
       if (m == null || m.place.isEmpty) return null;
@@ -284,8 +280,8 @@ List<PlannedReminder> planReminders(ReminderState s, {Duration? debugSpacing}) {
       return (
         '$who · ${m.place}',
         pick([
-          '${m.place} is holding your next run: ${m.cargo}.',
-          'The Narrows still need pilots. ${m.cargo} is waiting at ${m.place}.',
+          t.reminderFarewellBodyA(m.place, m.cargo),
+          t.reminderFarewellBodyB(m.cargo, m.place),
         ]),
       );
   }

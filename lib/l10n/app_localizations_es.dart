@@ -175,6 +175,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Más cueva a la vista, nave más pequeña';
 
   @override
+  String get settingsCameraClassic => 'Clásica';
+
+  @override
+  String get settingsCameraClassicBlurb =>
+      'Vista quieta, solo se desplaza en el borde';
+
+  @override
   String get settingsZoom => 'Zoom';
 
   @override
@@ -1762,4 +1769,177 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get garageEarnedOnly => 'Se gana';
+
+  @override
+  String get reminderChannelName => 'Recordatorios de misión';
+
+  @override
+  String get reminderChannelDesc =>
+      'Despacho diario, rachas y el próximo envío de socorro';
+
+  @override
+  String reminderStreakTitle(int days) {
+    return 'Racha de $days días';
+  }
+
+  @override
+  String get reminderStreakBodyA =>
+      'El despacho de hoy la mantiene viva. Un vuelo.';
+
+  @override
+  String reminderStreakBodyB(int next) {
+    return 'Un despacho hoy y la racha llega a $next.';
+  }
+
+  @override
+  String get reminderStalledRoute =>
+      'Ese envío sigue esperando, piloto. La guía de ruta está lista cuando tú lo estés.';
+
+  @override
+  String get reminderStalledRetry =>
+      'Ese envío sigue esperando, piloto. Depósito lleno para otro intento.';
+
+  @override
+  String reminderGateTitle(int count, String place) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count estrellas',
+      one: '1 estrella',
+    );
+    return '$_temp0 para $place';
+  }
+
+  @override
+  String reminderGateBodyA(String place) {
+    return 'Repite una misión superada con menos combustible y se abre $place.';
+  }
+
+  @override
+  String reminderGateBodyB(String place) {
+    return 'Mejora tu resultado en una misión superada y se abre $place.';
+  }
+
+  @override
+  String get reminderGearTitle => 'Nota del hangar';
+
+  @override
+  String reminderGearBodyA(String gear) {
+    return 'Tienes monedas para: $gear. El Garaje te lo guarda.';
+  }
+
+  @override
+  String reminderGearBodyB(String gear) {
+    return '$gear está a tu alcance. El Garaje te lo guarda.';
+  }
+
+  @override
+  String get reminderContractsTitle => 'Peticiones de socorro';
+
+  @override
+  String get reminderContractsBodyA =>
+      'Tres peticiones nuevas en el tablón. XP extra por las tres.';
+
+  @override
+  String get reminderContractsBodyB =>
+      'Hay nuevas peticiones de socorro. Completa las tres para un extra.';
+
+  @override
+  String get reminderDailyTitle => 'Despacho diario';
+
+  @override
+  String get reminderDailyBodyA =>
+      'Hay un nuevo envío de socorro. Un vuelo, solo hoy.';
+
+  @override
+  String get reminderDailyBodyB =>
+      'Ya está el despacho de hoy: un vuelo, un giro, solo hoy.';
+
+  @override
+  String reminderExpeditionBody(String brief) {
+    return 'Expedición: $brief';
+  }
+
+  @override
+  String reminderFarewellBodyA(String place, String cargo) {
+    return '$place te guarda tu próximo envío: $cargo.';
+  }
+
+  @override
+  String reminderFarewellBodyB(String cargo, String place) {
+    return 'Los Narrows aún necesitan pilotos. En $place espera: $cargo.';
+  }
+
+  @override
+  String get storySkip => 'Saltar';
+
+  @override
+  String get storyNext => 'Siguiente';
+
+  @override
+  String get storyContinue => 'Continuar';
+
+  @override
+  String storyChapter(int n) {
+    return 'Capítulo $n';
+  }
+
+  @override
+  String storyChapterComplete(int n) {
+    return 'Capítulo $n completado';
+  }
+
+  @override
+  String get storyActTwo => 'Acto II';
+
+  @override
+  String get storyActTwoComplete => 'Acto II completado';
+
+  @override
+  String get storyOperationLifeline => 'Operación Lifeline';
+
+  @override
+  String get dailyStandardRun => 'Vuelo estándar';
+
+  @override
+  String get dailyStandardRunDesc => 'Física normal.';
+
+  @override
+  String get dailyLowGravity => 'Gravedad baja';
+
+  @override
+  String get dailyLowGravityDesc => 'Media gravedad: vuelo más flotante.';
+
+  @override
+  String get dailyHeavyHaul => 'Carga pesada';
+
+  @override
+  String get dailyHeavyHaulDesc => 'Más gravedad: control más pesado.';
+
+  @override
+  String get dailyFuelCrisis => 'Crisis de combustible';
+
+  @override
+  String get dailyFuelCrisisDesc => 'El doble de consumo de combustible.';
+
+  @override
+  String get dailyFuelRich => 'Combustible de sobra';
+
+  @override
+  String get dailyFuelRichDesc => 'La mitad de consumo de combustible.';
+
+  @override
+  String get dailyTestFlight => 'Test Flight';
+
+  @override
+  String dailyTestFlightDesc(String ship) {
+    return 'Hoy vuelas: $ship.';
+  }
+
+  @override
+  String get dailySalvageChaos => 'Caos de reliquias';
+
+  @override
+  String get dailySalvageChaosDesc =>
+      'Tres contenedores misteriosos. Bendición o maldición: 50/50.';
 }

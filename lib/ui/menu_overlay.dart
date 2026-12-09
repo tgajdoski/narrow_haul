@@ -398,10 +398,10 @@ class _DailyButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final levels = NarrowHaulGame.dailyLevelIndices();
     final (_, testFlight) = DailyChallengeConfig.peekToday(levels);
-    final name = testFlight
-        ? DailyChallengeConfig.testFlightName
-        : DailyChallengeConfig.forToday(levels).modifierName;
     final s = context.l10n;
+    final name = testFlight
+        ? s.dailyTestFlight
+        : DailyChallengeConfig.forToday(levels).nameIn(s);
     return HoloButton(
       label: s.menuDaily,
       subtitle: streak > 0 ? s.menuDailyStreak(name, streak) : name,

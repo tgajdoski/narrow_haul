@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:narrow_haul/game/services/dispatch.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
 import 'package:narrow_haul/game/ship/ship_spec.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 /// Deterministic daily challenge generated from the current date.
 class DailyChallengeConfig {
@@ -37,6 +38,42 @@ class DailyChallengeConfig {
     (testFlightName, '', 1.0, 1.0),
     (chaosName, 'Three mystery caches. Boon or curse: 50/50.', 1.0, 1.0),
   ];
+
+  /// [modifierName] in [s]' language, for display ([modifierName] itself
+  /// is data: seeds and logs).
+  String nameIn(AppLocalizations s) => localizedName(modifierName, s);
+
+  /// [modifierDesc] in [s]' language (a Test Flight keeps the ship's blurb
+  /// in English).
+  String descIn(AppLocalizations s) {
+    if (modifierName == testFlightName) {
+      if (shipId == null) return modifierDesc;
+      final ship = shipById(shipId);
+      return '${s.dailyTestFlightDesc(ship.name)} ${ship.blurb}';
+    }
+    return switch (modifierName) {
+      'Standard Run' => s.dailyStandardRunDesc,
+      'Low Gravity' => s.dailyLowGravityDesc,
+      'Heavy Haul' => s.dailyHeavyHaulDesc,
+      'Fuel Crisis' => s.dailyFuelCrisisDesc,
+      'Fuel Rich' => s.dailyFuelRichDesc,
+      chaosName => s.dailySalvageChaosDesc,
+      _ => modifierDesc,
+    };
+  }
+
+  /// A modifier [name] (as in [_modifiers]) in [s]' language.
+  static String localizedName(String name, AppLocalizations s) =>
+      switch (name) {
+        'Standard Run' => s.dailyStandardRun,
+        'Low Gravity' => s.dailyLowGravity,
+        'Heavy Haul' => s.dailyHeavyHaul,
+        'Fuel Crisis' => s.dailyFuelCrisis,
+        'Fuel Rich' => s.dailyFuelRich,
+        testFlightName => s.dailyTestFlight,
+        chaosName => s.dailySalvageChaos,
+        _ => name,
+      };
 
   static const testFlightName = 'Test Flight';
   static const chaosName = 'Salvage Chaos';

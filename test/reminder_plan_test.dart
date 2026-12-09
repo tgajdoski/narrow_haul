@@ -1,8 +1,10 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:narrow_haul/game/services/reminder_plan.dart';
 import 'package:narrow_haul/game/story/story.dart';
 import 'package:narrow_haul/game/story/story_act1.dart';
 import 'package:narrow_haul/game/story/story_act2.dart';
+import 'package:narrow_haul/l10n/l10n.dart';
 
 void main() {
   final now = DateTime(2026, 10, 14, 20, 30);
@@ -186,6 +188,26 @@ void main() {
     test('a month end rolls over', () {
       final plan = planReminders(ReminderState(now: DateTime(2026, 10, 30, 9), nextMission: mission));
       expect(plan.map((r) => (r.at.month, r.at.day)), [(10, 31), (11, 2), (11, 6), (11, 13)]);
+    });
+
+    test('a German plan speaks German around the story lines', () {
+      final de = lookupAppLocalizations(const Locale('de'));
+      final state = ReminderState(
+        now: now,
+        dailyStreak: 5,
+        dailyDoneToday: true,
+        gate: const GateReminder(place: 'The Crucible', starsToGo: 2),
+        nextMission: mission,
+      );
+      final plan = planReminders(state, strings: de);
+      expect(plan.first.kind, ReminderKind.streak);
+      expect(plan.first.title, 'OPS · 5 Tage in Serie');
+      final gate = plan.firstWhere((r) => r.kind == ReminderKind.gate);
+      expect(gate.title, 'OPS · Noch 2 Sterne bis The Crucible');
+      // The story's own brief stays as written.
+      expect(plan.firstWhere((r) => r.kind == ReminderKind.mission).body, mission.brief);
+      // English stays the default.
+      expect(planReminders(state).first.title, 'OPS · 5-day streak');
     });
   });
 
