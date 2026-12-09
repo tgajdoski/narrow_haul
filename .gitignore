@@ -64,3 +64,6 @@ art_src/achievements/.noto/
 # Press kit downloads (built by tool/store/make_presskit.sh; deploy.sh rebuilds them)
 website/press/*.mp4
 website/press/*.zip
+
+# Captioned store screenshots (tool/store/make_captioned.py, ~220 MB; regenerate locally)
+art_src/store/captioned/

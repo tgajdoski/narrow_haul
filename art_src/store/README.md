@@ -30,6 +30,48 @@ Suggested screenshot order (store pages show the first 3 most): `01_alien_05`, `
 `05_orbit_02`, `06_redoubt_02`, `03_ice_03`, `10_level_complete`, `02_mine_03`, `08_missions`,
 `11_garage`, `12_logbook`. Skip `13_settings_iap` on the listing.
 
+## Captioned screenshots (per language)
+
+The raw captures above have no captions, so in search results a viewer can't
+tell what the game is. `tool/store/make_captioned.py` (Pillow) turns six of
+them into captioned store screenshots: the capture shrunk into the lower ~77%
+(rounded corners, cyan glow) under a caption band on `SpaceColors.bg`
+(`#050816`), headline in white, subline in `SpaceColors.cyanBright`. Each
+output is exactly its source's pixel size and RGB (no alpha).
+
+- **Captions:** `captions.json` (6 slides × `en, de, fr, es, pt-BR, ja, ko`;
+  en headline ≤ 26 chars, subline ≤ 40, checked by the script). Facts follow
+  `listing_en.md`, terms follow each `listing_<lang>.md`.
+- **Fonts:** RussoOne for Latin scripts. ja/ko need a local OFL CJK font
+  (Noto Sans CJK / JP / KR or Source Han Sans in `~/Library/Fonts`,
+  `/Library/Fonts`, `/opt/homebrew`, …, or `NH_CJK_FONT=<path>`); never
+  Apple's system fonts, nothing is downloaded. Without one, ja/ko are skipped.
+- **Regenerate** (from the repo root, ~8 min for everything):
+  ```bash
+  python3 tool/store/make_captioned.py                       # all languages, all targets
+  python3 tool/store/make_captioned.py --lang en,de --target play_1080
+  ```
+- **Output:** `captioned/<lang>/<target>/0N_<source>.png` (gitignored: ~220 MB,
+  regenerate locally).
+
+| Folder | Slot |
+|---|---|
+| `captioned/<lang>/play_1080/` | Play → store listing (or that language's translation) → **Phone screenshots** (and 7"/10" tablet) |
+| `captioned/<lang>/ios_69/` | App Store Connect → that localisation → **iPhone 6.9" Display** |
+| `captioned/<lang>/ios_ipad13/` | App Store Connect → that localisation → **iPad 13" Display** |
+
+Spanish goes into both es-ES and es-419 (Play) / Spain and Mexico (App Store).
+Note: `10_level_complete` on `ios_69` shows the Full Game price row ($4.99);
+swap the source in `captions.json` if Review objects to a price.
+
+**Test before replacing.** Run the captioned set as an A/B test first, with
+the current raw screenshots as control and the captioned set as the variant:
+Play Console → Grow users → **Store listing experiments** (default graphics
+experiment, 50/50, per language), and App Store Connect → **Product Page
+Optimization** (a treatment with the captioned screenshots). Let each run until
+the console calls a result (Play: ~7 days minimum; PPO: up to 90 days), then
+make the winner the default. Don't upload until the experiment is set up.
+
 ## App Store Connect → Narrow Haul → iOS App → 1.0 Prepare for Submission
 
 1. **Previews and Screenshots**
@@ -130,6 +172,7 @@ python tool/store/make_icon.py && dart run flutter_launcher_icons
 dart run flutter_native_splash:create        # then restore AndroidManifest.xml (see CLAUDE.md)
 tool/store/capture_screenshots.sh            # macOS sets; add "ipad" for the iPad set
 python tool/store/make_feature.py
+python3 tool/store/make_captioned.py          # captioned screenshots, every language (art_src/store/captioned/)
 python tool/store/make_header.py              # App Store header + search art from screenshots/key_art/
 tool/store/make_store_video.sh header       # header + search videos (4K, no HUD)
 tool/store/make_videos.sh art_src/store/video/raw/<file>.mov 0 28
