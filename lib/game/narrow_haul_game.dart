@@ -62,6 +62,7 @@ import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/l10n/tuning_labels.dart';
 import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/error_reporter.dart';
+import 'package:narrow_haul/game/services/first_start.dart';
 import 'package:narrow_haul/game/services/games_service.dart';
 import 'package:narrow_haul/game/services/fleet_service.dart';
 import 'package:narrow_haul/game/services/achievement_service.dart';
@@ -883,8 +884,11 @@ class NarrowHaulGame extends Forge2DGame
 
   // ── Screens ──────────────────────────────────────────────────────────────
 
-  /// The world whose story outro is showing (docs/STORY.md).
+  /// The world whose story chapter is showing over the results
+  /// (docs/STORY.md): its outro, or with [storyChapterIntro] its intro (the
+  /// Training Grounds card after a fresh pilot's first delivery).
   WorldDef? storyOutroWorld;
+  bool storyChapterIntro = false;
 
   /// Where the Garage returns to when opened from a mission briefing.
   ({String under, int level})? _garageReturn;

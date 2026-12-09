@@ -74,6 +74,7 @@ class Analytics {
 
   /// A flight begins (fresh load, retry, next level or daily). [attempt]
   /// counts loads of this level since the player last switched levels.
+  /// [fresh] (tut_01 only): a fresh career, flown before any story.
   static void levelStart({
     required String levelId,
     required String world,
@@ -83,6 +84,7 @@ class Analytics {
     required String mode,
     required int attempt,
     required bool guided,
+    bool? fresh,
   }) => log('level_start', {
     'level_name': levelId,
     'world': world,
@@ -92,6 +94,7 @@ class Analytics {
     'mode': mode,
     'attempt': attempt,
     'guided': guided,
+    'fresh': ?fresh,
   });
 
   /// The ship was lost. [x]/[y] are the wreck's position in whole metres, so

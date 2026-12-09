@@ -51,7 +51,9 @@ void main() {
 
     test('briefing_opened says where it came from', () async {
       final game = h.game;
-      // Fresh save: LAUNCH briefs tut_01 first.
+      // Training Grounds chapter read, nothing flown: LAUNCH briefs tut_01
+      // (a fresh career flies it at once, test/first_start_test.dart).
+      await ProgressService.instance.markStorySeen('intro_tutorial');
       await game.beginPlay();
       var e = _events(0, 'briefing_opened').single;
       expect(e['level_name'], LevelRegistry.defAt(0).saveId);

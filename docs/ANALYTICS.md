@@ -11,13 +11,15 @@
 | Hard levels, crash spots, drop-off, purchase funnel | Our events below → BigQuery queries below |
 | Crashes and bugs | Firebase → Crashlytics |
 
+Firebase Test Lab and Play pre-launch report devices (Android `Settings.System` "firebase.test.lab" = "true", read over the `narrow_haul/device` channel in `MainActivity.kt`) send no Analytics; Crashlytics stays on for them (`_connectFirebase` in `lib/app/bootstrap.dart`).
+
 ## Events the game logs (`lib/game/services/analytics_service.dart`)
 
 All of them are off in debug builds (collection disabled) and in tests (no sink). Debug builds print each one as `Analytics: <name> {…}`.
 
 | Event | When | Params |
 |---|---|---|
-| `level_start` | Every flight load (not demos) | `level_name` (saveId), `world`, `ship`, `rope`, `mode` (normal / daily / test_flight), `attempt`, `guided` |
+| `level_start` | Every flight load (not demos) | `level_name` (saveId), `world`, `ship`, `rope`, `mode` (normal / daily / test_flight), `attempt`, `guided`; on tut_01 also `fresh` (1 = a fresh career, flown before any story or briefing) |
 | `level_fail` | Ship lost | `level_name`, `cause` (wall / shot / meltdown), `crash_kind` (noseDown / hardLanding / wallHit / machinery / shot / meltdown), `tilt` (nose from local up, degrees), `attempt`, `seconds`, `fuel_left_pct`, `towing`, `x`, `y` (whole metres), `mode` |
 | `level_end` | Delivered | `level_name`, `success`=1, `stars`, `first_clear`, `new_stars`, `attempt`, `seconds`, `fuel_left_pct`, `guided`, `continued`, `carried_ammo`, `mode`, `nose_down_warnings`, `steer` (`tilt` or the steer mode), `camera` (the `CameraMode` name: dynamicZoom / lookAhead / centered / wide) |
 | `level_quit` | Restart or menu mid-flight | `level_name`, `reason`, `seconds`, `launched` |
@@ -85,11 +87,10 @@ GA4 allows 50 event-scoped and 25 user-scoped custom dimensions per property; th
 
 1. `first_open`
 2. `intro_done`
-3. `briefing_opened` where `level_name` = `tut_01`
-4. `level_start` where `level_name` = `tut_01`
-5. `tutorial_step` (then one step each for `step` = drill_1, drill_2, drill_3, drills_done)
-6. `level_end` where `level_name` = `tut_01` (`success` = 1)
-7. `tutorial_complete`
+3. `level_start` where `level_name` = `tut_01` (since the first-start change a fresh career flies tut_01 straight from LAUNCH, `fresh` = 1, with no `briefing_opened` before it; the Training Grounds chapter card follows the first delivery as `screen_view` `story`)
+4. `tutorial_step` (then one step each for `step` = drill_1, drill_2, drill_3, drills_done)
+5. `level_end` where `level_name` = `tut_01` (`success` = 1)
+6. `tutorial_complete`
 
 The same in BigQuery, players who reached each step (in order, within a day of `first_open`):
 
