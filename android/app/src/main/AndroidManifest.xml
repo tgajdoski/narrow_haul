@@ -31,6 +31,16 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Deep links narrowhaul://daily | event | hangar (app_links,
+                 lib/app/deep_link.dart). Flutter's own deep linking is off so
+                 the link doesn't become a Navigator route. -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="narrowhaul"/>
+            </intent-filter>
         </activity>
         <!-- Scheduled reminders, and restoring them after a reboot or update. -->
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />

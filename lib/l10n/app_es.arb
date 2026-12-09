@@ -61,7 +61,7 @@
   "settingsResetProgress": "Restablecer progreso",
   "settingsResetTitle": "¿Restablecer progreso?",
   "settingsResetButton": "Restablecer",
-  "settingsResetBody": "Esto borra tus estrellas, tiempos, rango, monedas, logros y objetos del Garaje. Las compras (sin anuncios, Supporter Livery) y los ajustes se conservan. No se puede deshacer.",
+  "settingsResetBody": "Esto borra tus estrellas, tiempos, rango, monedas, logros y objetos del Garaje. Las compras (sin anuncios, Supporter Livery), la librea Dispatch Ace y los ajustes se conservan. No se puede deshacer.",
   "settingsGamesAchievements": "Logros de {platform}",
   "settingsGamesAchievementsBlurb": "Progreso guardado en la nube",
   "settingsStarLeaderboard": "Clasificación de estrellas",
@@ -446,5 +446,9 @@
   "xpGrit": "Coraje: {curse}",
   "xpAchievement": "Logro: {title}",
   "garageGoalFreeAt": "{item} · gratis en {rank}",
-  "garageGoalCoinsToGo": "{item} · faltan {coins} 💰"
+  "garageGoalCoinsToGo": "{item} · faltan {coins} 💰",
+  "xpGritSeason": "Coraje ×{mul}: {curse}",
+  "toastAceKicker": "LIBREA GANADA · DISPATCH ACE",
+  "toastAceLine": "N.º {rank} en el ranking {tier} de hoy  ·  en el Garaje",
+  "garageEarnedOnly": "Se gana"
 }

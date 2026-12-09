@@ -112,6 +112,7 @@ class DeliveryFacts {
     required this.shipSizeMul,
     this.scrapes = 0,
     this.ratedFuel,
+    this.gritMul = 1,
   });
 
   final LevelDef level;
@@ -148,6 +149,9 @@ class DeliveryFacts {
   /// Curses flown this run (the last one names the Grit bonus).
   final List<SalvageSpec> curses;
   final int luckyCoins;
+
+  /// A salvage season's multiplier on the Grit bonus (XP and coins).
+  final int gritMul;
   final bool reactorEscape;
 
   /// Achievements unlocked mid-flight; their XP is paid with the delivery.
@@ -340,9 +344,8 @@ abstract final class DeliveryBooker {
 
     // Mystery salvage: flying a curse home pays a little grit bonus.
     if (f.curses.isNotEmpty) {
-      final curse = f.curses.last;
-      combatLines.add(XpLine(t.xpGrit(_titleCase(curse.name)), kSalvageGritXp));
-      currency += (kSalvageGritCoins * currencyMul).round();
+      combatLines.add(gritXpLine(f.curses.last, mul: f.gritMul, strings: t));
+      currency += (kSalvageGritCoins * f.gritMul * currencyMul).round();
       unawaited(progress.incrementStat(ProgressService.statSalvageGrit));
     }
     if (f.luckyCoins > 0) currency += (f.luckyCoins * currencyMul).round();
@@ -519,6 +522,21 @@ abstract final class DeliveryBooker {
     }
     return unlocked;
   }
+}
+
+/// The Grit bonus line for flying [curse] home; a season's [mul] shows in
+/// the label ("Grit ×2: Spore Trip").
+XpLine gritXpLine(
+  SalvageSpec curse, {
+  int mul = 1,
+  AppLocalizations? strings,
+}) {
+  final t = strings ?? kEnglishStrings;
+  final name = _titleCase(curse.name);
+  return XpLine(
+    mul > 1 ? t.xpGritSeason(mul, name) : t.xpGrit(name),
+    kSalvageGritXp * mul,
+  );
 }
 
 String _titleCase(String s) => s

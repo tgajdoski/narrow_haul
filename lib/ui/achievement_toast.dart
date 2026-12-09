@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/services/achievement_service.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
+import 'package:narrow_haul/game/services/dispatch_ace.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 
 /// Slides a banner in from the top when an achievement is announced
-/// mid-flight.
+/// mid-flight, or the Dispatch Ace livery is won (any screen).
 class AchievementToastHost extends StatefulWidget {
   const AchievementToastHost({super.key});
 
@@ -15,8 +16,11 @@ class AchievementToastHost extends StatefulWidget {
   State<AchievementToastHost> createState() => _AchievementToastHostState();
 }
 
+/// What the banner says.
+typedef _Toast = ({String icon, String kicker, String line});
+
 class _AchievementToastHostState extends State<AchievementToastHost> {
-  AchievementMeta? _shown;
+  _Toast? _shown;
   bool _visible = false;
   int _token = 0;
 
@@ -24,24 +28,45 @@ class _AchievementToastHostState extends State<AchievementToastHost> {
   void initState() {
     super.initState();
     AchievementService.announced.addListener(_onAnnounced);
+    DispatchAce.awarded.addListener(_onAce);
   }
 
   @override
   void dispose() {
     AchievementService.announced.removeListener(_onAnnounced);
+    DispatchAce.awarded.removeListener(_onAce);
     super.dispose();
   }
 
   void _onAnnounced() {
     final a = AchievementService.announced.value;
     if (a == null) return;
+    final t = context.l10n;
+    _show((
+      icon: a.icon,
+      kicker: t.miscAchievementUnlocked,
+      line: t.miscAchievementToastLine(a.title, 100),
+    ));
+  }
+
+  void _onAce() {
+    final a = DispatchAce.awarded.value;
+    if (a == null) return;
+    _show((
+      icon: '🏅',
+      kicker: context.l10n.toastAceKicker,
+      line: context.l10n.toastAceLine(a.rank, a.tier.title),
+    ));
+  }
+
+  void _show(_Toast t) {
     final token = ++_token;
     AudioService.playAchievement();
     setState(() {
-      _shown = a;
+      _shown = t;
       _visible = true;
     });
-    Future.delayed(const Duration(milliseconds: 2800), () {
+    Future.delayed(const Duration(milliseconds: 3200), () {
       if (mounted && token == _token) setState(() => _visible = false);
     });
   }
@@ -81,7 +106,7 @@ class _AchievementToastHostState extends State<AchievementToastHost> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  context.l10n.miscAchievementUnlocked,
+                                  a.kicker,
                                   style: const TextStyle(
                                     color: Color(0xFFFFD166),
                                     fontSize: 9,
@@ -90,10 +115,7 @@ class _AchievementToastHostState extends State<AchievementToastHost> {
                                   ),
                                 ),
                                 Text(
-                                  context.l10n.miscAchievementToastLine(
-                                    a.title,
-                                    100,
-                                  ),
+                                  a.line,
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 13,

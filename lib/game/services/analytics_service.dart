@@ -232,6 +232,10 @@ class Analytics {
   static void achievement(String id) =>
       log('unlock_achievement', {'achievement_id': id});
 
+  /// The Dispatch Ace livery won: top-10 [rank] on the [tier] daily board.
+  static void dispatchAce(String tier, int rank) =>
+      log('dispatch_ace', {'tier': tier, 'rank': rank});
+
   static void earnCoins(int amount, String source) => log(
     'earn_virtual_currency',
     {'virtual_currency_name': 'coins', 'value': amount, 'source': source},
@@ -257,9 +261,10 @@ class Analytics {
   static void crateCollected(String weaponId) =>
       log('crate_collected', {'weapon': weaponId});
 
-  /// A mystery salvage cache opened: what it rolled.
-  static void salvageOpened(String effect, {required bool good}) =>
-      log('salvage_opened', {'effect': effect, 'good': good});
+  /// A mystery salvage cache opened: what it rolled, and the salvage
+  /// season's id (`none` outside one).
+  static void salvageOpened(String effect, {required bool good, String? season}) =>
+      log('salvage_opened', {'effect': effect, 'good': good, 'season': season ?? 'none'});
 
   // ── Reminders ─────────────────────────────────────────────────────────────
 
@@ -272,15 +277,24 @@ class Analytics {
   /// mission).
   static void reminderOpened(String kind) => log('reminder_opened', {'kind': kind});
 
+  /// The app was opened by a `narrowhaul://` link (route name only: daily /
+  /// event / hangar).
+  static void deepLinkOpened(String target) =>
+      log('deep_link_opened', {'target': target});
+
   // ── Word of mouth ─────────────────────────────────────────────────────────
 
   /// The store's rating sheet was requested (the store may not show it).
   static void reviewAsked(String levelId, int ask) =>
       log('review_asked', {'level': levelId, 'ask': ask});
 
-  /// The result screen's Share was tapped; `daily` for a dispatch run.
-  static void runShared(String levelId, {required bool daily}) =>
-      log('run_shared', {'level': levelId, 'daily': daily});
+  /// The result screen's Share was tapped; `daily` for a dispatch run,
+  /// `image` when the share card went with the text.
+  static void runShared(
+    String levelId, {
+    required bool daily,
+    bool image = false,
+  }) => log('run_shared', {'level': levelId, 'daily': daily, 'image': image});
 
   // ── Ads & purchases ───────────────────────────────────────────────────────
 

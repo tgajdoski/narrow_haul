@@ -61,7 +61,7 @@
   "settingsResetProgress": "Fortschritt zurücksetzen",
   "settingsResetTitle": "Fortschritt zurücksetzen?",
   "settingsResetButton": "Zurücksetzen",
-  "settingsResetBody": "Das löscht deine Sterne, Zeiten, deinen Rang, Münzen, Erfolge und Garage-Gegenstände. Käufe (Werbefreiheit, Supporter Livery) und Einstellungen bleiben. Das lässt sich nicht rückgängig machen.",
+  "settingsResetBody": "Das löscht deine Sterne, Zeiten, deinen Rang, Münzen, Erfolge und Garage-Gegenstände. Käufe (Werbefreiheit, Supporter Livery), die Dispatch-Ace-Lackierung und Einstellungen bleiben. Das lässt sich nicht rückgängig machen.",
   "settingsGamesAchievements": "{platform}-Erfolge",
   "settingsGamesAchievementsBlurb": "Fortschritt in der Cloud gesichert",
   "settingsStarLeaderboard": "Sterne-Rangliste",
@@ -446,5 +446,9 @@
   "xpGrit": "Biss: {curse}",
   "xpAchievement": "Erfolg: {title}",
   "garageGoalFreeAt": "{item} · gratis ab {rank}",
-  "garageGoalCoinsToGo": "{item} · noch {coins} 💰"
+  "garageGoalCoinsToGo": "{item} · noch {coins} 💰",
+  "xpGritSeason": "Biss ×{mul}: {curse}",
+  "toastAceKicker": "LACKIERUNG VERDIENT · DISPATCH ACE",
+  "toastAceLine": "Platz {rank} im heutigen {tier}-Board  ·  in der Garage",
+  "garageEarnedOnly": "Verdient"
 }

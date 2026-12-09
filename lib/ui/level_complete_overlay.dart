@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/level/level_registry.dart';
@@ -15,6 +16,7 @@ import 'package:narrow_haul/game/services/rank_service.dart';
 import 'package:narrow_haul/game/services/review_ask.dart';
 import 'package:narrow_haul/ui/career_widgets.dart';
 import 'package:narrow_haul/ui/rewarded_button.dart';
+import 'package:narrow_haul/ui/share_card.dart';
 import 'package:narrow_haul/ui/share_run.dart';
 import 'package:narrow_haul/ui/space_ui.dart';
 import 'package:narrow_haul/ui/store_feedback.dart';
@@ -442,6 +444,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                 _shareText(),
                 levelId: game.currentLevelDef.saveId,
                 daily: isChallengeMode,
+                card: _shareCard(),
               ),
             ),
           ),
@@ -513,6 +516,32 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
       dailyTier: game.isChallengeMode
           ? NarrowHaulGame.dispatchTier().title
           : null,
+    );
+  }
+
+  /// The share card for this run (null outside a level).
+  Future<Uint8List> Function()? _shareCard() {
+    final game = widget.game;
+    final level = game.currentLevel;
+    if (level == null) return null;
+    final def = game.currentLevelDef;
+    final info = ShareCardInfo(
+      mission: def.name,
+      world: LevelRegistry.worldOf(game.levelIndex).$1.name,
+      stars: game.lastLevelStars,
+      time: formatFlightTime(game.lastLevelTimeSeconds),
+      fuelPct: (game.lastLevelFuelFraction * 100).round(),
+      badge: _badge(game.lastRunReward, kEnglishStrings),
+      dailyTier: game.isChallengeMode
+          ? NarrowHaulGame.dispatchTier().title
+          : null,
+      shipSprite: game.ship?.spec.sprite ?? 'ship.png',
+    );
+    final scene = ShareCardScene.fromLevel(level, route: game.lastFlightRoute);
+    return () async => renderShareCard(
+      info,
+      scene,
+      ship: await loadShareShip(info.shipSprite),
     );
   }
 

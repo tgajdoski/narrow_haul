@@ -339,7 +339,11 @@ class ShipBody extends BodyComponent with ContactCallbacks {
     'ship_ember': Color(0x88FF5A1F),
     'ship_orbit': Color(0x777B61FF),
     'ship_redoubt': Color(0x88556B2F),
+    kDispatchAceSkinId: Color(0xB8A8740A),
   };
+
+  @visibleForTesting
+  static Color? debugSkinTint(String id) => _skinTints[id];
 
   @override
   void render(Canvas canvas) {

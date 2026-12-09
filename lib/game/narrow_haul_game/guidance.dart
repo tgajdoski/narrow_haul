@@ -161,6 +161,16 @@ extension GameGuidance on NarrowHaulGame {
       comms.say(CommsLine(id: 'ship', callsign: 'OPS', text: shipHint), delay: afterIntro);
     }
     _sayStory(BeatCue.start, after: afterIntro);
+    // A salvage season is named once a session, on the first flight that
+    // can hold a cache (not during the onboarding hints).
+    final season = _flightSeason;
+    if (season != null && !_tutorialHints && !_seasonToldThisSession) {
+      _seasonToldThisSession = true;
+      comms.say(
+        CommsLine(id: 'season_${season.id}', callsign: season.callsign, text: season.line),
+        delay: afterIntro,
+      );
+    }
     if (_pickupHint() != null && !retry && !ProgressService.instance.canisterHintSeen) {
       comms.say(
         CommsLine(

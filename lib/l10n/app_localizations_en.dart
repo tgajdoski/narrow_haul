@@ -208,7 +208,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsResetBody =>
-      'This erases your stars, times, rank, coins, achievements and Garage items. Purchases (ad removal, Supporter Livery) and settings are kept. This cannot be undone.';
+      'This erases your stars, times, rank, coins, achievements and Garage items. Purchases (ad removal, Supporter Livery), the Dispatch Ace livery and settings are kept. This cannot be undone.';
 
   @override
   String settingsGamesAchievements(String platform) {
@@ -1740,4 +1740,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String garageGoalCoinsToGo(String item, int coins) {
     return '$item · $coins 💰 to go';
   }
+
+  @override
+  String xpGritSeason(int mul, String curse) {
+    return 'Grit ×$mul: $curse';
+  }
+
+  @override
+  String get toastAceKicker => 'LIVERY EARNED · DISPATCH ACE';
+
+  @override
+  String toastAceLine(int rank, String tier) {
+    return '#$rank on today\'s $tier board  ·  in the Garage';
+  }
+
+  @override
+  String get garageEarnedOnly => 'Earned';
 }

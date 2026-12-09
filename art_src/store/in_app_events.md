@@ -4,6 +4,23 @@ Ready-to-paste texts. Limits are in brackets, then the measured count.
 Checked 2026-11-09 against Apple's *In-App Events* page and Google's
 *Promotional content* help page (sources at the bottom).
 
+## Calendar (updated 2026-11-26; 1.0.1 is live on both stores)
+
+| Event | Dates (start 08:00 UTC) | Submit by | Images (`art_src/store/events/`) |
+|---|---|---|---|
+| Daily Dispatch Boards | any 7 days, now | anytime | `daily_dispatch_*` |
+| Salvage Chaos Weekend | **2026-12-05 → 2026-12-07** | **2026-11-28** (Apple reviews events; promotion can start 7 days ahead) | `salvage_chaos_*` (alt: `salvage_chaos_spores_*`) |
+| Salvage Chaos Weekend | 2027-01-02 → 2027-01-04 | 2026-12-19 | same |
+| Salvage Chaos Weekend | 2027-02-06 → 2027-02-08 | 2027-01-23 | same |
+| **Midwinter Airlift** (next build) | **2026-12-18 → 2027-01-03** | build live by ~2026-12-15, event submitted by 2026-12-11 | `midwinter_airlift_*` |
+| Relic Storm (next build) | 2027-10-24 → 2027-11-02 | 2027-10-10 | `relic_storm_*` (re-shoot: one cache in frame) |
+| The Long Night | only with an update that adds to the Expeditions (the launch window has passed) | — | `long_night_*` |
+
+The Chaos weekends are the first Saturday in days 1–7 and the Sunday after.
+Apple: create one event per weekend (an event can't repeat); duplicate the
+previous one and change the dates. Play: one card at a time, so submit the next
+weekend after the previous one ends.
+
 ## Read first: what each event needs from the game
 
 | Event | Works with today's game? |
@@ -22,7 +39,14 @@ Apple's rules that matter here:
 - Media: a card image 1920×1080 (16:9) and a details image 1080×1920 (9:16),
   JPG/PNG, or looping videos at the same sizes. No borders or gradients.
 - A deep link is optional. Without one, the event opens the app, which lands in
-  the hangar. That's fine for all three events.
+  the hangar. 1.0.1 has no URL scheme, so the Chaos weekend of 2026-12-05 used
+  `https://zafrk.com/narrow-haul/` as its *Event deep link*.
+- **From the build after 1.0.1** the app registers `narrowhaul://` (iOS
+  `CFBundleURLTypes`, Android intent filter): set every later event's *Event
+  deep link* (and Play promotional content's link) to `narrowhaul://event`,
+  which opens the Daily dispatch briefing over the hangar (`narrowhaul://daily`
+  does the same; `narrowhaul://hangar` just opens the app). Only use it on
+  events whose start is after that build is live.
 
 ## App Store Connect → Narrow Haul → In-App Events → +
 
@@ -104,6 +128,34 @@ Act II: eight long convoy hauls through the dark.
 #### Long description [120] (119)
 Haul pods pad to pad through giant caves, refuel and fly on. Crash and resume from the last pad. The first one is free.
 
+### Event 4: Midwinter Airlift (seasonal salvage, needs the build after 1.0.1)
+
+The season is in the game from the next build (`lib/game/salvage/seasons.dart`):
+caches on 60% of cave flights (normally 40%), 80% boons, Lucky Salvage and
+Top-off featured, Lucky Salvage pays double, frosted caches, an OPS line. It
+runs by the dispatch day: 2026-12-18 08:00 UTC → 2027-01-03 08:00 UTC. **Don't
+submit the event until that build is approved**: Apple checks the event against
+the live app.
+
+- **Reference name:** `midwinter-airlift-2026`
+- **Badge:** Special Event
+- **Event purpose:** Bring back lapsed users
+- **Priority:** High
+- **Duration:** 2026-12-18 08:00 UTC → 2027-01-03 08:00 UTC (16 days)
+- **Promotion start:** 7 days before (2026-12-11)
+- **Purchase requirement:** None
+- **Media:** card `midwinter_airlift_card_1920x1080.jpg`, details `midwinter_airlift_details_1080x1920.jpg`
+- **Event deep link:** `narrowhaul://event` (the scheme ships in the same build)
+
+#### Event name [30] (17)
+Midwinter Airlift
+
+#### Short description [50] (42)
+More relic caches. Lucky finds pay double.
+
+#### Long description [120] (117)
+Relief flights run all through the holidays: more "?" caches in the caves, more boons, and Lucky Salvage pays double.
+
 ## Google Play Console → Grow users → Promotional content → Create
 
 Google's rules (2026-11-09):
@@ -152,6 +204,21 @@ Salvage Chaos Weekend — three mystery relics on every daily run
 All weekend the Daily Dispatch carries three glowing "?" caches. Fly through a cache to open an alien relic: an overshield, an afterburner or slow time — or a bee in the engine, a fuel leak or crossed wires. It's 50/50 boon or curse.
 
 Open the Daily from the hangar to take part. Deliver after a curse to earn bonus Grit XP and coins.
+
+### Card 4: Midwinter Airlift (type: Time-limited event; needs the build after 1.0.1 live)
+
+- **Internal name:** Midwinter Airlift 2026
+- **Duration:** 2026-12-18 08:00 UTC → 2027-01-03 08:00 UTC
+- **Image:** `midwinter_airlift_card_1920x1080.jpg` (ship and caches sit in the middle, clear of the safe zone)
+- **Deep link** (if the form offers one): `narrowhaul://event`
+
+#### Tagline [80] (76)
+Midwinter Airlift — more relic caches and double lucky finds until 2 January
+
+#### Description [500] (349)
+From 18 December to 2 January the caves fill up with relic caches. Six flights in ten find one, most of them boons: an overshield, a top-off, an afterburner. Lucky Salvage pays double coins when you deliver.
+
+Fly any cave mission or the Daily Dispatch to take part. Caches wear frost while the airlift runs, and OPS calls it in on your first flight.
 
 ### Card 3 (optional, a dev decision): Full Game offer (type: Offer)
 

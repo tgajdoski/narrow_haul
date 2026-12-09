@@ -128,6 +128,7 @@ extension GameDelivery on NarrowHaulGame {
         salvageOpened: _salvageOpenedThisRun,
         curses: List.of(_cursesThisRun),
         luckyCoins: _luckyCoins,
+        gritMul: _flightSeason?.gritMul ?? 1,
         reactorEscape: reactorEscape,
         inFlightAchievements: List.of(_inFlightAchievements),
         heldFire: s2 != null &&

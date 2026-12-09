@@ -7,7 +7,7 @@ import 'package:narrow_haul/game/services/rank_service.dart';
 enum GarageMark {
   none,
 
-  /// Rank reached: free and owned, not looked at yet.
+  /// Rank reached (or an earned-only item won): owned, not looked at yet.
   newUnlock,
 
   /// Enough coins to buy it, not looked at since it became affordable.
@@ -74,12 +74,14 @@ class GarageSnapshot {
   /// Category → the player's own equipped id (trials excluded).
   final Map<String, String> equipped;
 
-  bool _isDefault(CosmeticItem i) => i.cost == 0 && i.rankRequired == 0;
+  bool _isDefault(CosmeticItem i) =>
+      i.cost == 0 && i.rankRequired == 0 && !i.notForSale;
 
   /// The notice-worthy state an item is in, or null when there's nothing
   /// to tell. A new state (affordable → rank-unlocked, ...) is a new key,
   /// so the item is flagged again.
   String? stateKey(CosmeticItem i) {
+    if (i.earnedOnly) return owned.contains(i.id) ? '${i.id}:earned' : null;
     if (i.supporterOnly || _isDefault(i)) return null;
     if (i.rankRequired > 0 && rankIndex >= i.rankRequired) {
       return '${i.id}:rank';
@@ -104,9 +106,7 @@ class GarageSnapshot {
 
   GarageMark markFor(CosmeticItem i) {
     if (isFresh(i)) {
-      return stateKey(i)!.endsWith(':rank')
-          ? GarageMark.newUnlock
-          : GarageMark.affordable;
+      return stateKey(i)!.endsWith(':afford') ? GarageMark.affordable : GarageMark.newUnlock;
     }
     if (isUnusedGear(i)) return GarageMark.notFitted;
     return GarageMark.none;
@@ -133,11 +133,7 @@ class GarageSnapshot {
     CosmeticItem? cheapest(bool Function(CosmeticItem) where) {
       CosmeticItem? best;
       for (final i in items) {
-        if (i.supporterOnly ||
-            owned.contains(i.id) ||
-            i.rankRequired > rankIndex) {
-          continue;
-        }
+        if (i.notForSale || owned.contains(i.id) || i.rankRequired > rankIndex) continue;
         if (i.cost <= coins || !where(i)) continue;
         if (best == null || i.cost < best.cost) best = i;
       }
@@ -178,7 +174,7 @@ List<CosmeticItem> newlyAffordable(
 }) {
   final out = [
     for (final i in items)
-      if (!i.supporterOnly &&
+      if (!i.notForSale &&
           !owned.contains(i.id) &&
           i.rankRequired <= rankIndex &&
           i.cost > before &&

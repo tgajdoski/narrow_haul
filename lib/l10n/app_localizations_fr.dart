@@ -210,7 +210,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsResetBody =>
-      'Tes étoiles, temps, grade, pièces, succès et objets du Garage seront effacés. Les achats (suppression des pubs, Supporter Livery) et les réglages sont conservés. Action irréversible.';
+      'Tes étoiles, temps, grade, pièces, succès et objets du Garage seront effacés. Les achats (suppression des pubs, Supporter Livery), la livrée Dispatch Ace et les réglages sont conservés. Action irréversible.';
 
   @override
   String settingsGamesAchievements(String platform) {
@@ -1749,4 +1749,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String garageGoalCoinsToGo(String item, int coins) {
     return '$item · encore $coins 💰';
   }
+
+  @override
+  String xpGritSeason(int mul, String curse) {
+    return 'Cran ×$mul : $curse';
+  }
+
+  @override
+  String get toastAceKicker => 'LIVRÉE GAGNÉE · DISPATCH ACE';
+
+  @override
+  String toastAceLine(int rank, String tier) {
+    return 'N°$rank du classement $tier du jour  ·  au Garage';
+  }
+
+  @override
+  String get garageEarnedOnly => 'À gagner';
 }

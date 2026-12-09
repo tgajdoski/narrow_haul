@@ -207,7 +207,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsResetBody =>
-      'Das löscht deine Sterne, Zeiten, deinen Rang, Münzen, Erfolge und Garage-Gegenstände. Käufe (Werbefreiheit, Supporter Livery) und Einstellungen bleiben. Das lässt sich nicht rückgängig machen.';
+      'Das löscht deine Sterne, Zeiten, deinen Rang, Münzen, Erfolge und Garage-Gegenstände. Käufe (Werbefreiheit, Supporter Livery), die Dispatch-Ace-Lackierung und Einstellungen bleiben. Das lässt sich nicht rückgängig machen.';
 
   @override
   String settingsGamesAchievements(String platform) {
@@ -1742,4 +1742,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String garageGoalCoinsToGo(String item, int coins) {
     return '$item · noch $coins 💰';
   }
+
+  @override
+  String xpGritSeason(int mul, String curse) {
+    return 'Biss ×$mul: $curse';
+  }
+
+  @override
+  String get toastAceKicker => 'LACKIERUNG VERDIENT · DISPATCH ACE';
+
+  @override
+  String toastAceLine(int rank, String tier) {
+    return 'Platz $rank im heutigen $tier-Board  ·  in der Garage';
+  }
+
+  @override
+  String get garageEarnedOnly => 'Verdient';
 }

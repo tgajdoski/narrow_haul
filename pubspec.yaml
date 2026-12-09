@@ -55,6 +55,7 @@ dependencies:
   in_app_review: ^2.0.12
   share_plus: ^13.3.1
   app_tracking_transparency: ^2.0.7
+  app_links: 7.0.0 # 7.1+ needs AGP 9; 7.0 has the iOS scene lifecycle
 
 dev_dependencies:
   flutter_test:

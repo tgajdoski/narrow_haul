@@ -61,7 +61,7 @@
   "settingsResetProgress": "Réinitialiser la progression",
   "settingsResetTitle": "Réinitialiser la progression ?",
   "settingsResetButton": "Réinitialiser",
-  "settingsResetBody": "Tes étoiles, temps, grade, pièces, succès et objets du Garage seront effacés. Les achats (suppression des pubs, Supporter Livery) et les réglages sont conservés. Action irréversible.",
+  "settingsResetBody": "Tes étoiles, temps, grade, pièces, succès et objets du Garage seront effacés. Les achats (suppression des pubs, Supporter Livery), la livrée Dispatch Ace et les réglages sont conservés. Action irréversible.",
   "settingsGamesAchievements": "Succès {platform}",
   "settingsGamesAchievementsBlurb": "Progression sauvegardée dans le cloud",
   "settingsStarLeaderboard": "Classement des étoiles",
@@ -446,5 +446,9 @@
   "xpGrit": "Cran : {curse}",
   "xpAchievement": "Succès : {title}",
   "garageGoalFreeAt": "{item} · gratuit au grade {rank}",
-  "garageGoalCoinsToGo": "{item} · encore {coins} 💰"
+  "garageGoalCoinsToGo": "{item} · encore {coins} 💰",
+  "xpGritSeason": "Cran ×{mul} : {curse}",
+  "toastAceKicker": "LIVRÉE GAGNÉE · DISPATCH ACE",
+  "toastAceLine": "N°{rank} du classement {tier} du jour  ·  au Garage",
+  "garageEarnedOnly": "À gagner"
 }

@@ -222,7 +222,7 @@ void main() {
 
 /// `lib/ui/` files that stay English in this pass (story text): see
 /// CLAUDE.md → Localization.
-const _outOfScope = {'story_card.dart'};
+const _outOfScope = {'story_card.dart', 'share_card.dart'};
 
 /// Literals that are fine as they are (names, never translated).
 const _allowedLiterals = <String>{

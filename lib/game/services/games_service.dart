@@ -7,6 +7,7 @@ import 'package:games_services/games_services.dart';
 import 'package:narrow_haul/game/services/achievement_service.dart';
 import 'package:narrow_haul/game/services/cloud_save.dart';
 import 'package:narrow_haul/game/services/dispatch.dart';
+import 'package:narrow_haul/game/services/dispatch_ace.dart';
 import 'package:narrow_haul/game/services/error_reporter.dart';
 import 'package:narrow_haul/game/services/games_ids.dart';
 import 'package:narrow_haul/game/services/progress_service.dart';
@@ -34,6 +35,12 @@ abstract class GamesBackend {
 
   /// Today's board of [tier].
   Future<void> showDailyLeaderboard(DispatchTier tier);
+
+  /// The signed-in player's rank (1 = fastest) on today's board of [tier]:
+  /// exact within the top [DispatchAce.topN], any number above it when
+  /// known to be lower, null when unknown (not on the board yet, not
+  /// signed in). May throw when offline.
+  Future<int?> dailyRank(DispatchTier tier);
 }
 
 /// Play Games Services (Android) and Game Center (iOS): sign-in, mirrored
@@ -209,11 +216,53 @@ class GamesService {
   /// the level list).
   static int Function() totalStars = () => 0;
 
-  /// A Daily dispatch delivered: its time goes on the stage's board.
+  /// Waits before each read of today's rank after a daily time goes up:
+  /// the boards take a few seconds to show a new score. Tests zero them.
+  static List<Duration> rankChecks = _defaultRankChecks;
+  static const _defaultRankChecks = [
+    Duration(seconds: 4),
+    Duration(seconds: 10),
+    Duration(seconds: 25),
+  ];
+
+  static Future<void>? _dailyCheck;
+
+  /// The submit + rank check of the last daily delivery (tests await it).
+  @visibleForTesting
+  static Future<void>? get debugDailyCheck => _dailyCheck;
+
+  /// A Daily dispatch delivered: its time goes on the stage's board, then
+  /// (in the background) a top-10 rank wins the Dispatch Ace livery.
   static void dailyDelivered(DispatchTier tier, double seconds) {
     if (!signedIn.value) return;
     final ms = (seconds * 1000).round();
-    unawaited(_guard('daily time', () => _backend!.submitDailyTime(tier, ms)));
+    _dailyCheck = () async {
+      await _guard('daily time', () => _backend!.submitDailyTime(tier, ms));
+      await _checkDispatchAce(tier);
+    }();
+    unawaited(_dailyCheck);
+  }
+
+  /// Reads today's rank after each of [rankChecks] until it is known and
+  /// in the top 10 (a late board may still show an older rank).
+  static Future<void> _checkDispatchAce(DispatchTier tier) async {
+    for (final wait in rankChecks) {
+      if (DispatchAce.earned || !signedIn.value || _backend == null) return;
+      await Future<void>.delayed(wait);
+      final backend = _backend;
+      if (backend == null || !signedIn.value) return;
+      int? rank;
+      try {
+        rank = await backend.dailyRank(tier).timeout(const Duration(seconds: 20));
+      } catch (e) {
+        // Offline or the board can't be read: try again, then give up quietly.
+        if (!kInFlutterTest) debugPrint('GamesService: daily rank failed: $e');
+      }
+      if (DispatchAce.qualifies(rank)) {
+        await DispatchAce.award(tier, rank);
+        return;
+      }
+    }
   }
 
   /// Whether today's board can open (signed in, and the board exists on
@@ -258,6 +307,8 @@ class GamesService {
     _sync = null;
     _syncAgain = false;
     _lastUploadMs = 0;
+    _dailyCheck = null;
+    rankChecks = _defaultRankChecks;
     onSaveMerged = null;
     _initWaiting = false;
     _initReleased = false;
@@ -349,6 +400,46 @@ class PluginGamesBackend implements GamesBackend {
         value: Platform.isIOS ? (ms / 10).round() : ms,
       ),
     );
+  }
+
+  @override
+  Future<int?> dailyRank(DispatchTier tier) async {
+    final play = kPlayDailyLeaderboards[tier.name] ?? '';
+    if (Platform.isAndroid && play.isEmpty) return null;
+    final gameCenter = gameCenterDailyLeaderboard(tier.name);
+    // Game Center gives no player id when scoped ids aren't persistent;
+    // then only the player's own entry below tells the rank.
+    String? me;
+    try {
+      me = await GamesServices.getPlayerID();
+    } catch (_) {}
+    if (me != null && me.isNotEmpty) {
+      // The top 10, refreshed past Play's cache. On a Game Center recurring
+      // board the time scope is ignored: it reads the current occurrence.
+      final top = await GamesServices.loadLeaderboardScores(
+        iOSLeaderboardID: gameCenter,
+        androidLeaderboardID: play,
+        scope: PlayerScope.global,
+        timeScope: TimeScope.today,
+        maxResults: DispatchAce.topN,
+        forceRefresh: true,
+      );
+      for (final s in top ?? const <LeaderboardScoreData>[]) {
+        if (s.scoreHolder.playerID == me && s.rank > 0) return s.rank;
+      }
+    }
+    // Not in the fresh top 10 (or no id): the player's own entry. Play may
+    // answer this one from its cache, so a top-10 rank from it is trusted
+    // only without an id to match.
+    final own = await Leaderboards.getPlayerScoreObject(
+      iOSLeaderboardID: gameCenter,
+      androidLeaderboardID: play,
+      scope: PlayerScope.global,
+      timeScope: TimeScope.today,
+    );
+    if (own == null || own.rank <= 0) return null;
+    if (me != null && me.isNotEmpty && own.rank <= DispatchAce.topN) return null;
+    return own.rank;
   }
 
   @override

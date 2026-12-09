@@ -474,7 +474,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsResetBody.
   ///
   /// In en, this message translates to:
-  /// **'This erases your stars, times, rank, coins, achievements and Garage items. Purchases (ad removal, Supporter Livery) and settings are kept. This cannot be undone.'**
+  /// **'This erases your stars, times, rank, coins, achievements and Garage items. Purchases (ad removal, Supporter Livery), the Dispatch Ace livery and settings are kept. This cannot be undone.'**
   String get settingsResetBody;
 
   /// {platform} is 'Game Center' or 'Play Games'.
@@ -2786,6 +2786,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{item} · {coins} 💰 to go'**
   String garageGoalCoinsToGo(String item, int coins);
+
+  /// XP line for a cursed delivery during a salvage season that multiplies grit; {curse} is the curse's English name.
+  ///
+  /// In en, this message translates to:
+  /// **'Grit ×{mul}: {curse}'**
+  String xpGritSeason(int mul, String curse);
+
+  /// Toast title when the pilot places top 10 on today's daily board and earns the Dispatch Ace livery.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVERY EARNED · DISPATCH ACE'**
+  String get toastAceKicker;
+
+  /// Toast line: board placing; {tier} is the dispatch tier's English name (Cadet, Line…).
+  ///
+  /// In en, this message translates to:
+  /// **'#{rank} on today\'s {tier} board  ·  in the Garage'**
+  String toastAceLine(int rank, String tier);
+
+  /// Garage tile tag on an item that can't be bought, only earned (e.g. the Dispatch Ace livery). Short, after a lock icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get garageEarnedOnly;
 }
 
 class _AppLocalizationsDelegate

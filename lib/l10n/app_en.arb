@@ -153,7 +153,7 @@
   "@settingsResetButton": {
     "description": "Button label in the reset confirmation."
   },
-  "settingsResetBody": "This erases your stars, times, rank, coins, achievements and Garage items. Purchases (ad removal, Supporter Livery) and settings are kept. This cannot be undone.",
+  "settingsResetBody": "This erases your stars, times, rank, coins, achievements and Garage items. Purchases (ad removal, Supporter Livery), the Dispatch Ace livery and settings are kept. This cannot be undone.",
   "settingsGamesAchievements": "{platform} achievements",
   "@settingsGamesAchievements": {
     "description": "{platform} is 'Game Center' or 'Play Games'.",
@@ -2320,5 +2320,37 @@
         "type": "int"
       }
     }
+  },
+  "xpGritSeason": "Grit ×{mul}: {curse}",
+  "@xpGritSeason": {
+    "description": "XP line for a cursed delivery during a salvage season that multiplies grit; {curse} is the curse's English name.",
+    "placeholders": {
+      "mul": {
+        "type": "int"
+      },
+      "curse": {
+        "type": "String"
+      }
+    }
+  },
+  "toastAceKicker": "LIVERY EARNED · DISPATCH ACE",
+  "@toastAceKicker": {
+    "description": "Toast title when the pilot places top 10 on today's daily board and earns the Dispatch Ace livery."
+  },
+  "toastAceLine": "#{rank} on today's {tier} board  ·  in the Garage",
+  "@toastAceLine": {
+    "description": "Toast line: board placing; {tier} is the dispatch tier's English name (Cadet, Line…).",
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "garageEarnedOnly": "Earned",
+  "@garageEarnedOnly": {
+    "description": "Garage tile tag on an item that can't be bought, only earned (e.g. the Dispatch Ace livery). Short, after a lock icon."
   }
 }

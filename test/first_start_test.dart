@@ -44,6 +44,9 @@ class _FakeBackend implements GamesBackend {
   Future<void> submitDailyTime(DispatchTier tier, int ms) async {}
   @override
   Future<void> showDailyLeaderboard(DispatchTier tier) async {}
+
+  @override
+  Future<int?> dailyRank(DispatchTier tier) async => null;
 }
 
 Future<void> _yield() async {

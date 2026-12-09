@@ -5,6 +5,10 @@ import 'package:narrow_haul/game/services/rank_service.dart';
 /// Exclusive ship skin granted by the Supporter Pack.
 const kSupporterSkinId = 'ship_supporter';
 
+/// Livery earned by a top-10 finish on a Daily dispatch board
+/// (`DispatchAce`); never sold.
+const kDispatchAceSkinId = 'ship_dispatch_ace';
+
 class CosmeticItem {
   const CosmeticItem({
     required this.id,
@@ -14,6 +18,7 @@ class CosmeticItem {
     required this.icon,
     this.rankRequired = 0,
     this.supporterOnly = false,
+    this.earnHow,
   });
 
   final String id;
@@ -27,6 +32,19 @@ class CosmeticItem {
 
   /// Granted only by the Supporter Pack IAP — never sold for currency.
   final bool supporterOnly;
+
+  /// How an earned-only item is won (e.g. the Dispatch Ace livery). Such
+  /// items are owned only once granted: never sold, never on trial.
+  final String? earnHow;
+
+  bool get earnedOnly => earnHow != null;
+
+  /// Not sold for coins: granted by a purchase or earned.
+  bool get notForSale => supporterOnly || earnedOnly;
+
+  /// Kept by a progress reset (a purchase, or a board result a reset
+  /// can't undo).
+  bool get keptOnReset => supporterOnly || earnedOnly;
 
   PilotRank get requiredRank => kRanks[rankRequired];
 }
@@ -54,6 +72,14 @@ class CosmeticsService {
     CosmeticItem(id: 'ship_orbit', name: 'Outer Ring', category: catShip, cost: 400, icon: '🪐'),
     CosmeticItem(id: 'ship_redoubt', name: 'Redoubt Olive', category: catShip, cost: 450, icon: '🎯'),
     CosmeticItem(id: kSupporterSkinId, name: 'Supporter Livery', category: catShip, cost: 0, icon: '💎', supporterOnly: true),
+    CosmeticItem(
+      id: kDispatchAceSkinId,
+      name: 'Dispatch Ace',
+      category: catShip,
+      cost: 0,
+      icon: '🏅',
+      earnHow: 'Finish top 10 on a Daily dispatch board',
+    ),
 
     // Tow gear: each one flies differently (stats in ship/loadout.dart).
     CosmeticItem(id: 'rope_cable', name: 'Steel Winch Cable', category: catRope, cost: 0, icon: '🪢'),
@@ -82,7 +108,7 @@ class CosmeticsService {
       CareerService.rank.index < item.rankRequired;
 
   static bool isUnlocked(CosmeticItem item) {
-    if (item.supporterOnly) {
+    if (item.notForSale) {
       return ProgressService.instance.isCosmeticUnlocked(item.id);
     }
     if (isRankLocked(item)) return false;
@@ -92,7 +118,7 @@ class CosmeticsService {
 
   static Future<bool> unlock(CosmeticItem item) async {
     if (isUnlocked(item)) return true;
-    if (isRankLocked(item) || item.supporterOnly) return false;
+    if (isRankLocked(item) || item.notForSale) return false;
     final balance = ProgressService.instance.getCosmeticCurrency();
     if (balance >= item.cost) {
       await ProgressService.instance.spendCosmeticCurrency(item.cost);

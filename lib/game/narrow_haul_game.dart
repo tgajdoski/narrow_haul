@@ -60,6 +60,7 @@ import 'package:narrow_haul/game/route/route_repository.dart';
 import 'package:narrow_haul/game/salvage/salvage.dart';
 import 'package:narrow_haul/l10n/l10n.dart';
 import 'package:narrow_haul/l10n/tuning_labels.dart';
+import 'package:narrow_haul/game/salvage/seasons.dart';
 import 'package:narrow_haul/game/services/analytics_service.dart';
 import 'package:narrow_haul/game/services/error_reporter.dart';
 import 'package:narrow_haul/game/services/first_start.dart';
@@ -89,6 +90,7 @@ import 'package:narrow_haul/game/ship/hull_contact.dart';
 import 'package:narrow_haul/game/ship/ship_spec.dart';
 import 'package:narrow_haul/game/ship/weapons.dart';
 import 'package:narrow_haul/game/tags.dart';
+import 'package:narrow_haul/app/deep_link.dart';
 import 'package:narrow_haul/game/overlay_ids.dart';
 import 'package:narrow_haul/game/run/delivery_booker.dart';
 import 'package:narrow_haul/game/run/snapshot_buffer.dart';
@@ -348,6 +350,18 @@ class NarrowHaulGame extends Forge2DGame
 
   /// The effect running this flight (one at a time).
   final ActiveSalvage salvage = ActiveSalvage();
+
+  /// The salvage season today (`seasons.dart`, dispatch day, `SEASON=`),
+  /// for the hangar. Flights read [flightSeason].
+  static SalvageSeason? salvageSeasonNow() => seasonAt(ProgressService.clock());
+
+  /// The season this flight's caches follow, fixed at level load (null on
+  /// TMX levels, in demos and for the autopilot).
+  SalvageSeason? get flightSeason => _flightSeason;
+  SalvageSeason? _flightSeason;
+
+  /// The season's radio line went out this app session.
+  bool _seasonToldThisSession = false;
 
   /// The caches on the current level (three on a chaos day; tests).
   List<SalvageCache> get salvageCaches => _salvageCaches;

@@ -239,7 +239,7 @@ class _AboutSection extends StatelessWidget {
     await ProgressService.instance.resetProgress(
       keepCosmeticIds: {
         for (final item in CosmeticsService.all)
-          if (item.supporterOnly) item.id,
+          if (item.keptOnReset) item.id,
       },
     );
     CosmeticsService.clearTrials();

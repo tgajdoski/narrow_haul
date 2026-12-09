@@ -208,7 +208,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsResetBody =>
-      'Isso apaga suas estrelas, tempos, patente, moedas, conquistas e itens da Garage. Compras (remoção de anúncios, Supporter Livery) e ajustes são mantidos. Não dá para desfazer.';
+      'Isso apaga suas estrelas, tempos, patente, moedas, conquistas e itens da Garage. Compras (remoção de anúncios, Supporter Livery), a pintura Dispatch Ace e ajustes são mantidos. Não dá para desfazer.';
 
   @override
   String settingsGamesAchievements(String platform) {
@@ -1742,6 +1742,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String garageGoalCoinsToGo(String item, int coins) {
     return '$item · faltam $coins 💰';
   }
+
+  @override
+  String xpGritSeason(int mul, String curse) {
+    return 'Garra ×$mul: $curse';
+  }
+
+  @override
+  String get toastAceKicker => 'PINTURA CONQUISTADA · DISPATCH ACE';
+
+  @override
+  String toastAceLine(int rank, String tier) {
+    return '#$rank no ranking $tier de hoje  ·  na Garage';
+  }
+
+  @override
+  String get garageEarnedOnly => 'Conquistável';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1948,7 +1964,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get settingsResetBody =>
-      'Isso apaga suas estrelas, tempos, patente, moedas, conquistas e itens da Garage. Compras (remoção de anúncios, Supporter Livery) e ajustes são mantidos. Não dá para desfazer.';
+      'Isso apaga suas estrelas, tempos, patente, moedas, conquistas e itens da Garage. Compras (remoção de anúncios, Supporter Livery), a pintura Dispatch Ace e ajustes são mantidos. Não dá para desfazer.';
 
   @override
   String settingsGamesAchievements(String platform) {
@@ -3482,4 +3498,20 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String garageGoalCoinsToGo(String item, int coins) {
     return '$item · faltam $coins 💰';
   }
+
+  @override
+  String xpGritSeason(int mul, String curse) {
+    return 'Garra ×$mul: $curse';
+  }
+
+  @override
+  String get toastAceKicker => 'PINTURA CONQUISTADA · DISPATCH ACE';
+
+  @override
+  String toastAceLine(int rank, String tier) {
+    return '#$rank no ranking $tier de hoje  ·  na Garage';
+  }
+
+  @override
+  String get garageEarnedOnly => 'Conquistável';
 }

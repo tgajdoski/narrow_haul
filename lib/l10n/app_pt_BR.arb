@@ -61,7 +61,7 @@
   "settingsResetProgress": "Zerar progresso",
   "settingsResetTitle": "Zerar progresso?",
   "settingsResetButton": "Zerar",
-  "settingsResetBody": "Isso apaga suas estrelas, tempos, patente, moedas, conquistas e itens da Garage. Compras (remoção de anúncios, Supporter Livery) e ajustes são mantidos. Não dá para desfazer.",
+  "settingsResetBody": "Isso apaga suas estrelas, tempos, patente, moedas, conquistas e itens da Garage. Compras (remoção de anúncios, Supporter Livery), a pintura Dispatch Ace e ajustes são mantidos. Não dá para desfazer.",
   "settingsGamesAchievements": "Conquistas do {platform}",
   "settingsGamesAchievementsBlurb": "Progresso salvo na nuvem",
   "settingsStarLeaderboard": "Ranking de estrelas",
@@ -446,5 +446,9 @@
   "xpGrit": "Garra: {curse}",
   "xpAchievement": "Conquista: {title}",
   "garageGoalFreeAt": "{item} · grátis em {rank}",
-  "garageGoalCoinsToGo": "{item} · faltam {coins} 💰"
+  "garageGoalCoinsToGo": "{item} · faltam {coins} 💰",
+  "xpGritSeason": "Garra ×{mul}: {curse}",
+  "toastAceKicker": "PINTURA CONQUISTADA · DISPATCH ACE",
+  "toastAceLine": "#{rank} no ranking {tier} de hoje  ·  na Garage",
+  "garageEarnedOnly": "Conquistável"
 }

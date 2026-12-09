@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:narrow_haul/game/level/level_registry.dart';
 import 'package:narrow_haul/game/narrow_haul_game.dart';
+import 'package:narrow_haul/game/salvage/seasons.dart';
+import 'package:narrow_haul/game/services/dispatch.dart';
 import 'package:narrow_haul/game/services/achievement_service.dart';
 import 'package:narrow_haul/game/services/audio_service.dart';
 import 'package:narrow_haul/game/services/career_goal.dart';
@@ -86,6 +88,8 @@ class _MenuOverlayState extends State<MenuOverlay> {
     final contracts = ContractsService.isUnlocked
         ? ContractsService.today()
         : null;
+    // A salvage season (store In-App Event): its name and days left.
+    final season = NarrowHaulGame.salvageSeasonNow();
 
     final topBar = Row(
       children: [
@@ -107,6 +111,10 @@ class _MenuOverlayState extends State<MenuOverlay> {
               fit: BoxFit.scaleDown,
               child: Row(
                 children: [
+                  if (season != null) ...[
+                    _SeasonChip(season: season),
+                    const SizedBox(width: 8),
+                  ],
                   HoloChip(
                     leading: const StarIcon(filled: true, size: 13),
                     label: '$totalStars/$maxStars',
@@ -622,6 +630,28 @@ class ContractsList extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// The salvage season's chip in the top bar: name and days left; the
+/// tooltip (long press) says what it changes.
+class _SeasonChip extends StatelessWidget {
+  const _SeasonChip({required this.season});
+  final SalvageSeason season;
+
+  @override
+  Widget build(BuildContext context) {
+    final days = season.daysLeft(dispatchDay(ProgressService.clock()));
+    final frost = season.look == CacheLook.frost;
+    return Tooltip(
+      message: season.blurb,
+      child: HoloChip(
+        icon: frost ? Icons.ac_unit_rounded : Icons.auto_awesome_rounded,
+        label: '${season.name.toUpperCase()}${days > 0 ? ' · ${days}D' : ''}',
+        color: frost ? SpaceColors.cyanBright : SpaceColors.green,
+        highlight: true,
+      ),
     );
   }
 }
