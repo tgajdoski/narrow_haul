@@ -11,6 +11,7 @@ import 'package:narrow_haul/game/route/flight_route.dart';
 import 'package:narrow_haul/game/services/achievement_service.dart';
 import 'package:narrow_haul/game/services/cosmetics_service.dart';
 import 'package:narrow_haul/game/services/daily_challenge.dart';
+import 'package:narrow_haul/game/services/dispatch.dart';
 import 'package:narrow_haul/game/services/fleet_service.dart';
 import 'package:narrow_haul/game/ship/fleet.dart';
 import 'package:narrow_haul/game/services/garage_notices.dart';
@@ -41,10 +42,9 @@ const _sizes = [
 
 /// Seeded mid-career save: contracts unlocked, coins, stars, awards.
 Map<String, Object> _career({bool dailyDone = false}) {
-  final now = DateTime.now();
-  final today =
-      '${now.year}-${now.month.toString().padLeft(2, '0')}-'
-      '${now.day.toString().padLeft(2, '0')}';
+  // The daily's save key is the shared dispatch day (08:00 UTC rollover),
+  // not the phone's date.
+  final today = dispatchKey(DateTime.now());
   return {
     for (final def in LevelRegistry.flat.take(14)) 'stars2_${def.saveId}': 3,
     'xp_total': 6000,
