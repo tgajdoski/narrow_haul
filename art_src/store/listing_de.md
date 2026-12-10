@@ -1,7 +1,7 @@
 # Store listing texts (German, de-DE)
 
-> **The game's menus, controls and guidance are in this language** (since the
-> l10n pass, `lib/l10n/`); the story, world, ship, rank and mode names stay in
+> **The whole game is in this language** since 1.2.0 (menus, guidance, gear
+> descriptions and the story); world, mission, ship, rank and mode names stay in
 > English, the way they appear in the game. The description ends by saying so.
 
 Limits are in brackets, then the measured count (`python3`, characters).
@@ -19,7 +19,7 @@ Das Sprungtor ist dunkel, sieben Siedlungen brauchen Nachschub. Schlepp eine sch
 ### Keywords [100, comma-separated, no spaces] (100)
 thrust,lander,schwerkraft,physik,raumschiff,retro,arcade,pilot,treibstoff,höhle,gravitation,weltraum
 
-### Description [4000] (3993)
+### Description [4000] (3992)
 Irgendwer muss es ja hinfliegen.
 
 Das Sprungtor ist erloschen, und sieben Siedlungen sind abgeschnitten, tief unter der Oberfläche, wo kein Frachter hinkommt. Du bist der neueste Pilot der Operation Lifeline. Steuere einen winzigen Frachtschlepper durch enge Höhlen, häng eine schwere Kapsel an die Leine und bring beides heil nach Hause. Jede Kapsel schwingt, jeder harte Stoß ist dein letzter, und jeder Tropfen Treibstoff zählt.
@@ -62,13 +62,13 @@ Ein sphärischer Soundtrack, der von Flug zu Flug wechselt, ein Kampfthema in Th
 
 Kostenlos spielbar mit wenig Werbung: gelegentlich eine Anzeige zwischen den Missionen, dazu freiwillige Belohnungsvideos für eine zweite Chance oder Bonusmünzen. Ein einziger Kauf, das Full Game, schaltet alle Expeditionen frei und entfernt die Werbung zwischen den Missionen für immer. Der Fleet Pass schaltet alle Schiffe auf einmal frei. Optionale Munitionspakete brauchst du nie, und ein Flug mit gekaufter Munition bringt höchstens zwei Sterne.
 
-Menüs und Steuerung sind auf Deutsch, die Story auf Englisch.
+Das ganze Spiel ist auf Deutsch, nur die Namen auf Englisch.
 
 ## Google Play
 
 ### Short description [80] (80)
 Zieh eine schwingende Kapsel durch enge Höhlen. 68 Missionen, 6 Schiffe, Physik.
 
-### Full description [4000] (3993)
+### Full description [4000] (3992)
 Paste the App Store **Description** above unchanged. Play takes the same plain
 text and bullets (same length, under 4000).

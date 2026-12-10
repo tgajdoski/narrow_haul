@@ -1,8 +1,8 @@
 # Store listing texts (Japanese, ja)
 
-> **The game itself is English only.** Only this store text is translated.
-> World, ship, rank and mode names stay in English, the way they appear in the
-> game, and the description ends by saying the game is in English.
+> **The whole game is in this language** since 1.2.0 (menus, guidance, gear
+> descriptions and the story). World, mission, ship, rank and mode names stay in
+> English, the way they appear in the game; the description ends by saying so.
 
 Limits are in brackets, then the measured count (`python3`, characters; Apple
 and Google count characters, not bytes). Source: `listing_en.md`. App Store
@@ -24,7 +24,7 @@ repeated.
 ### Keywords [100, comma-separated, no spaces] (94)
 宇宙船,重力,物理,ロープ,牽引,輸送,レトロ,アーケード,パイロット,燃料,着陸,救助,ランダー,スラスト,宇宙,飛行,操縦,シューティング,物理ゲーム,宇宙ゲーム,難しい,ルナランダー
 
-### Description [4000] (1744)
+### Description [4000] (1754)
 誰かが運ばなければならない。
 
 ジャンプゲートが沈黙し、七つの入植地が孤立した。貨物船も入れない、地下深くの世界だ。君は「オペレーション・ライフライン」に加わったばかりの新人パイロット。小さな貨物タグを操って狭い洞窟を進み、重いポッドをケーブルで吊るして、機体とポッドを無事に連れ帰ろう。ポッドは揺れ、強くぶつければそこで終わり。燃料は一滴たりとも無駄にできない。
@@ -67,13 +67,13 @@ Student PilotからChief Pilotまで、実在の航空界に基づく10の階級
 
 基本プレイ無料、広告は控えめ。ミッションの合間にたまに広告が入るほか、もう一度チャンスやボーナスコインがもらえる任意のリワード広告がある。一度の購入「Full Game」で、すべてのエクスペディションが解放され、ミッション間の広告もずっと表示されなくなる。「Fleet Pass」ではすべての機体をまとめて解放。弾薬パックは任意で、なくても遊べる。購入した弾薬を使った飛行で獲得できるスターは最大2つまで。
 
-ゲーム内のテキストは英語です。
+ゲームは日本語で遊べます（名称は英語のままです）。
 
 ## Google Play
 
 ### Short description [80] (36)
 揺れるポッドを吊るして狭い洞窟を飛べ。68ミッション、6機体、本格物理。
 
-### Full description [4000] (1744)
+### Full description [4000] (1754)
 Paste the App Store description above unchanged. Play takes the same plain
 text and bullets (same length, under 4000).

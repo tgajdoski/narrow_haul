@@ -1,7 +1,7 @@
 # Store listing texts (Spanish, neutral for Spain and Latin America)
 
-> **The game's menus, controls and guidance are in this language** (since the
-> l10n pass, `lib/l10n/`); the story, world, ship, rank and mode names stay in
+> **The whole game is in this language** since 1.2.0 (menus, guidance, gear
+> descriptions and the story); world, mission, ship, rank and mode names stay in
 > English, the way they appear in the game. The description ends by saying so.
 
 Limits are in brackets, then the measured count (`python3`, characters).
@@ -23,7 +23,7 @@ El portal se apagó y siete colonias necesitan suministros. Impulsa, remolca y a
 ### Keywords [100, comma-separated, no spaces] (94)
 thrust,lander,gravedad,física,nave,espacial,retro,arcade,piloto,combustible,rescate,aterrizaje
 
-### Description [4000] (3847)
+### Description [4000] (3843)
 Alguien tiene que llevarlo.
 
 El portal de salto se apagó y siete colonias quedaron aisladas, en lo profundo del subsuelo, donde ningún carguero puede llegar. Eres el piloto más nuevo de la Operación Lifeline. Vuela un diminuto remolcador por cuevas estrechas, engancha una cápsula pesada a un cable y lleva ambas a casa. Cada cápsula se balancea, cada golpe fuerte es el último y cada gota de combustible cuenta.
@@ -66,13 +66,13 @@ Una banda sonora espacial que cambia de un vuelo a otro, un tema de batalla en T
 
 Gratis con pocos anuncios: algún anuncio ocasional entre misiones y anuncios con recompensa opcionales para una segunda oportunidad o monedas extra. Una sola compra, el Full Game, desbloquea todas las expediciones y quita para siempre los anuncios entre misiones. El Fleet Pass desbloquea todas las naves de una vez. Los paquetes de munición opcionales nunca son necesarios, y un vuelo que usa munición comprada consigue como máximo dos estrellas.
 
-Menús y controles en español; la historia, en inglés.
+Todo el juego en español; los nombres, en inglés.
 
 ## Google Play
 
 ### Short description [80] (73)
 Remolca una cápsula oscilante por cuevas estrechas. 68 misiones, 6 naves.
 
-### Full description [4000] (3847)
+### Full description [4000] (3843)
 Paste the App Store description above unchanged. Play takes the same plain
 text and bullets (same length, under 4000).

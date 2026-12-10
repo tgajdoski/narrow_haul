@@ -1,8 +1,8 @@
 # Store listing texts (Korean, ko)
 
-> **The game itself is English only.** Only this store text is translated.
-> World, ship, rank and mode names stay in English, the way they appear in the
-> game, and the description ends by saying the game is in English.
+> **The whole game is in this language** since 1.2.0 (menus, guidance, gear
+> descriptions and the story). World, mission, ship, rank and mode names stay in
+> English, the way they appear in the game; the description ends by saying so.
 
 Limits are in brackets, then the measured count (`python3`, characters). Source:
 `listing_en.md`. App Store locale: **Korean**, which the US store also offers.
@@ -19,7 +19,7 @@ Play locale: **ko-KR**. The app name stays **Narrow Haul**.
 ### Keywords [100, comma-separated, no spaces] (86)
 우주선,중력,물리,로프,견인,레트로,아케이드,파일럿,연료,착륙,구조,우주,비행,슈팅,랜더,스러스트,수송,조종,물리게임,우주게임,비행게임,어려운게임,고전게임
 
-### Description [4000] (1829)
+### Description [4000] (1845)
 누군가는 날아가야 한다.
 
 점프 게이트가 꺼지고 일곱 정착지가 고립되었다. 화물선이 닿지 못하는 깊은 지하다. 당신은 '오퍼레이션 라이프라인'의 막내 파일럿. 작은 화물 예인선을 몰고 좁은 동굴을 지나, 무거운 포드를 케이블에 걸어 기체와 포드를 모두 무사히 데려오자. 포드는 흔들리고, 세게 부딪히면 끝이며, 연료는 한 방울도 아깝다.
@@ -62,13 +62,13 @@ Student Pilot부터 Chief Pilot까지, 실제 항공 계급 10단계를 올라�
 
 무료 플레이, 광고는 가볍게. 미션 사이에 가끔 광고가 나오고, 다시 도전하거나 보너스 코인을 받는 선택형 보상 광고가 있다. 단 한 번의 구매 'Full Game'으로 모든 원정이 열리고 미션 사이 광고가 영구히 사라진다. 'Fleet Pass'는 모든 기체를 한 번에 연다. 탄약 팩은 선택 사항으로 없어도 되며, 구매한 탄약을 쓴 비행은 별을 최대 2개까지만 받는다.
 
-게임은 영어로 제공됩니다.
+게임은 한국어로 제공됩니다(이름은 영어 그대로입니다).
 
 ## Google Play
 
 ### Short description [80] (48)
 흔들리는 화물 포드를 끌고 좁은 동굴을 날아라. 68개 미션, 6종 기체, 리얼 물리.
 
-### Full description [4000] (1829)
+### Full description [4000] (1845)
 Paste the App Store description above unchanged. Play takes the same plain
 text and bullets (same length, under 4000).

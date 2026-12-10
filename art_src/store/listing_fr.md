@@ -1,7 +1,7 @@
 # Store listing texts (French, fr-FR)
 
-> **The game's menus, controls and guidance are in this language** (since the
-> l10n pass, `lib/l10n/`); the story, world, ship, rank and mode names stay in
+> **The whole game is in this language** since 1.2.0 (menus, guidance, gear
+> descriptions and the story); world, mission, ship, rank and mode names stay in
 > English, the way they appear in the game. The description ends by saying so.
 
 Limits are in brackets, then the measured count (`python3`, characters).
@@ -23,7 +23,7 @@ Le portail est éteint, sept colonies attendent des vivres. Poussez, remorquez e
 ### Keywords [100, comma-separated, no spaces] (97)
 thrust,lander,gravité,physique,vaisseau,spatial,rétro,arcade,pilote,carburant,grotte,atterrissage
 
-### Description [4000] (3999)
+### Description [4000] (3989)
 Il faut bien que quelqu’un y aille.
 
 Le portail de saut s’est éteint et sept colonies sont coupées du monde, loin sous la surface, là où aucun cargo ne passe. Vous êtes le dernier pilote recruté par l’opération Lifeline. Pilotez un minuscule remorqueur dans des cavernes étroites, accrochez une lourde capsule au bout d’un câble et ramenez les deux à bon port. Chaque capsule balance, chaque choc violent est le dernier, et chaque goutte de carburant compte.
@@ -66,13 +66,13 @@ Une bande-son spatiale qui change d’un vol à l’autre, un thème de combat d
 
 Gratuit avec peu de pubs : une pub parfois entre deux missions, et des pubs récompensées facultatives pour une seconde chance ou des pièces en bonus. Un seul achat, le Full Game, débloque toutes les expéditions et supprime pour toujours les pubs entre les missions. Le Fleet Pass débloque tous les vaisseaux d’un coup. Les packs de munitions ne sont jamais nécessaires, et un vol qui utilise des munitions achetées rapporte au plus deux étoiles.
 
-Menus et commandes en français, histoire en anglais.
+Jeu en français ; noms propres en anglais.
 
 ## Google Play
 
 ### Short description [80] (74)
 Remorquez une capsule dans des grottes étroites. 68 missions, 6 vaisseaux.
 
-### Full description [4000] (3999)
+### Full description [4000] (3989)
 Paste the App Store description above unchanged. Play takes the same plain
 text and bullets (same length, under 4000).
