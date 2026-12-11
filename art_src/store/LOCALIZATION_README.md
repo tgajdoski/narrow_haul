@@ -116,3 +116,14 @@ description, so those carry the search terms.
 ## Sources
 - Apple, App Store localizations: https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations
 - Keyword stacking (third-party): https://www.mobileaction.co/blog/app-store-cross-localization/ · https://www.apptweak.com/aso-blog/how-to-benefit-from-cross-localization-on-the-app-store
+
+## Translated in-app purchase texts (App Store Connect)
+
+A new or changed IAP localisation does **not** go out with the app version.
+It stays *Prepare for Submission* until the purchase itself is submitted:
+open the IAP's page → **Add for Review** → the iOS draft → **Submit for
+Review** (once the app is live, IAPs can go without a new build). The 1.2.0
+translations (de, fr, es-ES, es-MX, pt-BR, ja, ko for all 5 IAPs) were
+submitted this way on 2026-12-11, after the version had already shipped.
+Game Center achievement and leaderboard localisations, by contrast, do go
+out with a version that has Game Center switched on.
